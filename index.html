@@ -113,6 +113,7 @@ button.go{border:0;font:inherit;cursor:pointer;width:100%}
 .brand-mark{animation:breathe 3.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.back{border:0;background:var(--white);color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;margin:0 0 14px 4px}
 footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 
 @media(max-width:820px){.grid3{grid-template-columns:1fr}.fix{grid-template-columns:1fr}.approaches{grid-template-columns:1fr}.rule{border-radius:20px}.grid4{grid-template-columns:1fr 1fr}}
@@ -121,10 +122,9 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
   body{background-attachment:scroll}
   .topbar{flex-wrap:wrap;row-gap:10px}
   .brand{order:1}.langs{order:2;margin-left:auto}
-  .views{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;background:var(--white);border-radius:999px;padding:4px;gap:2px}
+  .views{order:3;width:100%;margin:0;gap:6px}
   .views::-webkit-scrollbar{display:none}
-  .views .pillbtn{flex:1;white-space:nowrap;background:transparent;padding:9px 12px;min-height:40px}
-  .views .pillbtn.active{background:var(--ink)}
+  .views .pillbtn{flex:1;white-space:nowrap;padding:9px 12px;min-height:40px}
   .langs .pillbtn{padding:8px 12px}
   .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:999px;margin-left:-2px;margin-right:-2px;-webkit-overflow-scrolling:touch}
   .tabs::-webkit-scrollbar{display:none}
@@ -156,97 +156,15 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 <body>
 <div class="wrap">
 <header class="topbar">
-  <div class="brand"><span class="brand-mark"></span><span>Claude · Area Team</span></div>
-  <nav class="views"><button class="pillbtn active" data-view="install" data-ru="Установка" data-en="Install">Установка</button><button class="pillbtn" data-view="guide" data-ru="Как использовать" data-en="How to use">Как использовать</button><button class="pillbtn" data-view="tools" data-ru="Инструменты" data-en="Tools">Инструменты</button></nav>
+  <div class="brand" data-view="tools" role="button" tabindex="0" style="cursor:pointer"><span class="brand-mark"></span><span>Claude · Area Team</span></div>
+  <nav class="views"><button class="pillbtn" data-view="install" data-ru="Установка" data-en="Install">Установка</button><button class="pillbtn" data-view="guide" data-ru="Как пользоваться" data-en="How to use">Как пользоваться</button></nav>
   <div class="langs"><button class="pillbtn active" id="langRu">RU</button><button class="pillbtn" id="langEn">EN</button></div>
 </header>
 
-<div class="view active" id="view-install">
+<div class="view active" id="view-tools">
 <section class="titleblock">
-  <h1 data-ru="Установка Claude in Chrome" data-en="Install Claude in Chrome">Установка Claude in Chrome</h1>
-  <p data-ru="Расширение ставится один раз — дальше Claude всегда под рукой в браузере." data-en="Install the extension once and Claude is always at hand in your browser.">Расширение ставится один раз — дальше Claude всегда под рукой в браузере.</p>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2 data-ru="1. Шаги установки" data-en="1. Installation steps">1. Шаги установки</h2></div>
-  <a class="cta" style="margin-top:0" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть в Chrome Web Store" data-en="Open in Chrome Web Store">Открыть в Chrome Web Store</span></a>
-  <p class="cta-note" data-ru="Открывайте в Google Chrome. Издатель — Anthropic." data-en="Open in Google Chrome. Publisher: Anthropic.">Открывайте в Google Chrome. Издатель — Anthropic.</p>
-  <div class="grid3" style="margin-top:16px">
-    <div class="card"><span class="n">01</span><h4 data-ru="Компьютер" data-en="A computer">Компьютер</h4><p data-ru="Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude." data-en="The extension works on a laptop or desktop. On your phone, use the web version or the Claude app.">Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude.</p></div>
-    <div class="card"><span class="n">02</span><h4>Google Chrome</h4><p data-ru="Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку." data-en="It has to be Chrome. If it isn’t on your work computer, submit a Help Desk request to install it.">Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку.</p></div>
-    <div class="card"><span class="n">03</span><h4 data-ru="Аккаунт Claude" data-en="A Claude account">Аккаунт Claude</h4><p data-ru="Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах." data-en="The same account you use on claude.ai. The extension is available on paid plans.">Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах.</p></div>
-  </div>
-  <div class="stage-list" style="margin-top:12px">
-    <article class="stage"><div class="stage-num">1</div><div><h3 data-ru="Установите" data-en="Install">Установите</h3><p data-ru="Нажмите «Установить», затем «Установить расширение»." data-en="Click “Add to Chrome”, then “Add extension”.">Нажмите «Установить», затем «Установить расширение».</p></div></article>
-    <article class="stage"><div class="stage-num">2</div><div><h3 data-ru="Закрепите значок" data-en="Pin the icon">Закрепите значок</h3><p data-ru="Значок пазла справа от адресной строки → булавка рядом с Claude." data-en="Puzzle icon next to the address bar → pin next to Claude.">Значок пазла справа от адресной строки → булавка рядом с Claude.</p></div></article>
-    <article class="stage"><div class="stage-num">3</div><div><h3 data-ru="Войдите" data-en="Sign in">Войдите</h3><p data-ru="Нажмите значок Claude и войдите в аккаунт." data-en="Click the Claude icon and sign in.">Нажмите значок Claude и войдите в аккаунт.</p></div></article>
-    <article class="stage"><div class="stage-num">4</div><div><h3 data-ru="Дайте доступ" data-en="Allow access">Дайте доступ</h3><p data-ru="Подтверждайте только рабочие сайты: Power BI и отчёты." data-en="Approve only work sites: Power BI and reports.">Подтверждайте только рабочие сайты: Power BI и отчёты.</p></div></article>
-    <article class="stage"><div class="stage-num">5</div><div><h3 data-ru="Проверьте" data-en="Test it">Проверьте</h3><p data-ru="Откройте любой сайт и напишите в панели:" data-en="Open any site and type in the panel:">Откройте любой сайт и напишите в панели:</p><div class="start-box"><div class="label" data-ru="Тестовый запрос" data-en="Test prompt">Тестовый запрос</div><span data-ru="Перечисли разделы меню на этой странице. Ничего не нажимай." data-en="List the menu sections on this page. Don’t click anything.">Перечисли разделы меню на этой странице. Ничего не нажимай.</span></div></div></article>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2 data-ru="2. Если не получилось" data-en="2. Troubleshooting">2. Если не получилось</h2></div>
-  <div class="fix">
-    <div><b data-ru="Нет кнопки «Установить»" data-en="No “Add to Chrome” button">Нет кнопки «Установить»</b><span data-ru="Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk." data-en="Open the link in Chrome. If Chrome is missing or installation is blocked, submit a Help Desk request.">Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk.</span></div>
-    <div><b data-ru="Нет значка Claude" data-en="No Claude icon">Нет значка Claude</b><span data-ru="Закрепите через пазл (шаг 2)." data-en="Pin it via the puzzle icon (step 2).">Закрепите через пазл (шаг 2).</span></div>
-    <div><b data-ru="Не входит" data-en="Can’t sign in">Не входит</b><span data-ru="Тот же аккаунт, что на claude.ai, с платным тарифом." data-en="Same account as on claude.ai, on a paid plan.">Тот же аккаунт, что на claude.ai, с платным тарифом.</span></div>
-    <div><b data-ru="Не видит страницу" data-en="Can’t see the page">Не видит страницу</b><span data-ru="Обновите страницу и дайте доступ." data-en="Reload the page and allow access.">Обновите страницу и дайте доступ.</span></div>
-  </div>
-</section>
-</div>
-
-<div class="view" id="view-guide">
-<section class="titleblock">
-  <h1 data-ru="Claude: веб и Chrome" data-en="Claude: web and Chrome">Claude: веб и Chrome</h1>
-  <p data-ru="Две версии — для разных задач. Аккаунт один." data-en="Two versions for different tasks. One account.">Две версии — для разных задач. Аккаунт один.</p>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2 data-ru="1. Что для чего" data-en="1. Which one when">1. Что для чего</h2></div>
-  <div class="approaches">
-    <article class="approach">
-      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Работа с файлами" data-en="Working with files">Работа с файлами</h3>
-      <ul>
-        <li data-ru="Загрузить выгрузку Excel / CSV и посчитать" data-en="Upload an Excel / CSV export and calculate">Загрузить выгрузку Excel / CSV и посчитать</li>
-        <li data-ru="Сравнить магазины зоны, периоды, категории" data-en="Compare area stores, periods, categories">Сравнить магазины зоны, периоды, категории</li>
-        <li data-ru="Собрать таблицу, план, повестку встречи" data-en="Build a table, plan or meeting agenda">Собрать таблицу, план, повестку встречи</li>
-      </ul>
-      <p class="where" data-ru="Любой браузер, телефон, приложение" data-en="Any browser, phone, app">Любой браузер, телефон, приложение</p>
-      <a class="go" href="https://claude.ai" target="_blank" rel="noopener" data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</a>
-    </article>
-    <article class="approach sage">
-      <span class="approach-tag" data-ru="Расширение · Chrome" data-en="Extension · Chrome">Расширение · Chrome</span>
-      <h3 data-ru="Работа на странице" data-en="Working on the page">Работа на странице</h3>
-      <ul>
-        <li data-ru="Собрать цифры из Power BI без выгрузки" data-en="Collect numbers from Power BI without exporting">Собрать цифры из Power BI без выгрузки</li>
-        <li data-ru="Пройти по вкладкам и фильтрам отчёта" data-en="Go through report tabs and filters">Пройти по вкладкам и фильтрам отчёта</li>
-        <li data-ru="Просмотреть переписку в почте и выделить главное" data-en="Read through email threads and pull out the key points">Просмотреть переписку в почте и выделить главное</li>
-        <li data-ru="Собрать данные с сайтов: цены, ассортимент, акции конкурентов" data-en="Collect data from websites: competitor prices, assortment, promotions">Собрать данные с сайтов: цены, ассортимент, акции конкурентов</li>
-        <li data-ru="Пройти по нескольким вкладкам и свести всё в одну таблицу" data-en="Go through several tabs and combine everything into one table">Пройти по нескольким вкладкам и свести всё в одну таблицу</li>
-      </ul>
-      <p class="where" data-ru="Только Google Chrome на компьютере" data-en="Google Chrome on a computer only">Только Google Chrome на компьютере</p>
-      <button class="go" data-view="install" data-ru="Как установить" data-en="How to install">Как установить</button>
-    </article>
-  </div>
-  <div class="rule" data-ru="Есть файл — веб. Данные только на экране — Chrome." data-en="Have a file — web. Data only on screen — Chrome.">Есть файл — веб. Данные только на экране — Chrome.</div>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2 data-ru="2. Безопасность" data-en="2. Safety">2. Безопасность</h2></div>
-  <div class="grid3">
-    <div class="card sage"><h4 data-ru="Пароли — сами" data-en="Passwords: yourself">Пароли — сами</h4><p data-ru="Не пишите пароли в чат." data-en="Never type passwords into the chat.">Не пишите пароли в чат.</p></div>
-    <div class="card sage"><h4 data-ru="Почта — только чтение" data-en="Email: read only">Почта — только чтение</h4><p data-ru="Письма отправляете сами. Что-то не так — стоп в панели." data-en="You send emails yourself. Something wrong — stop it from the panel.">Письма отправляете сами. Что-то не так — стоп в панели.</p></div>
-    <div class="card sage"><h4 data-ru="Без персданных" data-en="No personal data">Без персданных</h4><p data-ru="ФИО, телефоны, зарплаты — не собираем." data-en="No names, phones or salaries.">ФИО, телефоны, зарплаты — не собираем.</p></div>
-  </div>
-</section>
-</div>
-
-<div class="view" id="view-tools">
-<section class="titleblock">
-  <h1 data-ru="Инструменты" data-en="Tools">Инструменты</h1>
-  <p data-ru="Готовые инструкции и промты: открыть, вставить, получить результат." data-en="Ready-made instructions and prompts: open, paste, get the result.">Готовые инструкции и промты: открыть, вставить, получить результат.</p>
+  <h1 data-ru="Инструкции" data-en="Instructions">Инструкции</h1>
+  <p data-ru="Готовые промты для работы с Claude: открыть, вставить, получить результат." data-en="Ready-made prompts for working with Claude: open, paste, get the result.">Готовые промты для работы с Claude: открыть, вставить, получить результат.</p>
 </section>
 
 <section class="section" style="margin-top:28px">
@@ -497,6 +415,91 @@ Leave the conclusions and actions slide with empty fields.">Сделай пре�
 </section>
 </div>
 
+<div class="view" id="view-install">
+<button class="back" data-view="tools" data-ru="← К инструкциям" data-en="← Back to instructions">← К инструкциям</button>
+<section class="titleblock">
+  <h1 data-ru="Установка Claude in Chrome" data-en="Install Claude in Chrome">Установка Claude in Chrome</h1>
+  <p data-ru="Расширение ставится один раз — дальше Claude всегда под рукой в браузере." data-en="Install the extension once and Claude is always at hand in your browser.">Расширение ставится один раз — дальше Claude всегда под рукой в браузере.</p>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 data-ru="1. Шаги установки" data-en="1. Installation steps">1. Шаги установки</h2></div>
+  <a class="cta" style="margin-top:0" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть в Chrome Web Store" data-en="Open in Chrome Web Store">Открыть в Chrome Web Store</span></a>
+  <p class="cta-note" data-ru="Открывайте в Google Chrome. Издатель — Anthropic." data-en="Open in Google Chrome. Publisher: Anthropic.">Открывайте в Google Chrome. Издатель — Anthropic.</p>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><span class="n">01</span><h4 data-ru="Компьютер" data-en="A computer">Компьютер</h4><p data-ru="Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude." data-en="The extension works on a laptop or desktop. On your phone, use the web version or the Claude app.">Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude.</p></div>
+    <div class="card"><span class="n">02</span><h4>Google Chrome</h4><p data-ru="Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку." data-en="It has to be Chrome. If it isn’t on your work computer, submit a Help Desk request to install it.">Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку.</p></div>
+    <div class="card"><span class="n">03</span><h4 data-ru="Аккаунт Claude" data-en="A Claude account">Аккаунт Claude</h4><p data-ru="Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах." data-en="The same account you use on claude.ai. The extension is available on paid plans.">Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах.</p></div>
+  </div>
+  <div class="stage-list" style="margin-top:12px">
+    <article class="stage"><div class="stage-num">1</div><div><h3 data-ru="Установите" data-en="Install">Установите</h3><p data-ru="Нажмите «Установить», затем «Установить расширение»." data-en="Click “Add to Chrome”, then “Add extension”.">Нажмите «Установить», затем «Установить расширение».</p></div></article>
+    <article class="stage"><div class="stage-num">2</div><div><h3 data-ru="Закрепите значок" data-en="Pin the icon">Закрепите значок</h3><p data-ru="Значок пазла справа от адресной строки → булавка рядом с Claude." data-en="Puzzle icon next to the address bar → pin next to Claude.">Значок пазла справа от адресной строки → булавка рядом с Claude.</p></div></article>
+    <article class="stage"><div class="stage-num">3</div><div><h3 data-ru="Войдите" data-en="Sign in">Войдите</h3><p data-ru="Нажмите значок Claude и войдите в аккаунт." data-en="Click the Claude icon and sign in.">Нажмите значок Claude и войдите в аккаунт.</p></div></article>
+    <article class="stage"><div class="stage-num">4</div><div><h3 data-ru="Дайте доступ" data-en="Allow access">Дайте доступ</h3><p data-ru="Подтверждайте только рабочие сайты: Power BI и отчёты." data-en="Approve only work sites: Power BI and reports.">Подтверждайте только рабочие сайты: Power BI и отчёты.</p></div></article>
+    <article class="stage"><div class="stage-num">5</div><div><h3 data-ru="Проверьте" data-en="Test it">Проверьте</h3><p data-ru="Откройте любой сайт и напишите в панели:" data-en="Open any site and type in the panel:">Откройте любой сайт и напишите в панели:</p><div class="start-box"><div class="label" data-ru="Тестовый запрос" data-en="Test prompt">Тестовый запрос</div><span data-ru="Перечисли разделы меню на этой странице. Ничего не нажимай." data-en="List the menu sections on this page. Don’t click anything.">Перечисли разделы меню на этой странице. Ничего не нажимай.</span></div></div></article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 data-ru="2. Если не получилось" data-en="2. Troubleshooting">2. Если не получилось</h2></div>
+  <div class="fix">
+    <div><b data-ru="Нет кнопки «Установить»" data-en="No “Add to Chrome” button">Нет кнопки «Установить»</b><span data-ru="Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk." data-en="Open the link in Chrome. If Chrome is missing or installation is blocked, submit a Help Desk request.">Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk.</span></div>
+    <div><b data-ru="Нет значка Claude" data-en="No Claude icon">Нет значка Claude</b><span data-ru="Закрепите через пазл (шаг 2)." data-en="Pin it via the puzzle icon (step 2).">Закрепите через пазл (шаг 2).</span></div>
+    <div><b data-ru="Не входит" data-en="Can’t sign in">Не входит</b><span data-ru="Тот же аккаунт, что на claude.ai, с платным тарифом." data-en="Same account as on claude.ai, on a paid plan.">Тот же аккаунт, что на claude.ai, с платным тарифом.</span></div>
+    <div><b data-ru="Не видит страницу" data-en="Can’t see the page">Не видит страницу</b><span data-ru="Обновите страницу и дайте доступ." data-en="Reload the page and allow access.">Обновите страницу и дайте доступ.</span></div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="view-guide">
+<button class="back" data-view="tools" data-ru="← К инструкциям" data-en="← Back to instructions">← К инструкциям</button>
+<section class="titleblock">
+  <h1 data-ru="Claude: веб и Chrome" data-en="Claude: web and Chrome">Claude: веб и Chrome</h1>
+  <p data-ru="Две версии — для разных задач. Аккаунт один." data-en="Two versions for different tasks. One account.">Две версии — для разных задач. Аккаунт один.</p>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 data-ru="1. Что для чего" data-en="1. Which one when">1. Что для чего</h2></div>
+  <div class="approaches">
+    <article class="approach">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Работа с файлами" data-en="Working with files">Работа с файлами</h3>
+      <ul>
+        <li data-ru="Загрузить выгрузку Excel / CSV и посчитать" data-en="Upload an Excel / CSV export and calculate">Загрузить выгрузку Excel / CSV и посчитать</li>
+        <li data-ru="Сравнить магазины зоны, периоды, категории" data-en="Compare area stores, periods, categories">Сравнить магазины зоны, периоды, категории</li>
+        <li data-ru="Собрать таблицу, план, повестку встречи" data-en="Build a table, plan or meeting agenda">Собрать таблицу, план, повестку встречи</li>
+      </ul>
+      <p class="where" data-ru="Любой браузер, телефон, приложение" data-en="Any browser, phone, app">Любой браузер, телефон, приложение</p>
+      <a class="go" href="https://claude.ai" target="_blank" rel="noopener" data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</a>
+    </article>
+    <article class="approach sage">
+      <span class="approach-tag" data-ru="Расширение · Chrome" data-en="Extension · Chrome">Расширение · Chrome</span>
+      <h3 data-ru="Работа на странице" data-en="Working on the page">Работа на странице</h3>
+      <ul>
+        <li data-ru="Собрать цифры из Power BI без выгрузки" data-en="Collect numbers from Power BI without exporting">Собрать цифры из Power BI без выгрузки</li>
+        <li data-ru="Пройти по вкладкам и фильтрам отчёта" data-en="Go through report tabs and filters">Пройти по вкладкам и фильтрам отчёта</li>
+        <li data-ru="Просмотреть переписку в почте и выделить главное" data-en="Read through email threads and pull out the key points">Просмотреть переписку в почте и выделить главное</li>
+        <li data-ru="Собрать данные с сайтов: цены, ассортимент, акции конкурентов" data-en="Collect data from websites: competitor prices, assortment, promotions">Собрать данные с сайтов: цены, ассортимент, акции конкурентов</li>
+        <li data-ru="Пройти по нескольким вкладкам и свести всё в одну таблицу" data-en="Go through several tabs and combine everything into one table">Пройти по нескольким вкладкам и свести всё в одну таблицу</li>
+      </ul>
+      <p class="where" data-ru="Только Google Chrome на компьютере" data-en="Google Chrome on a computer only">Только Google Chrome на компьютере</p>
+      <button class="go" data-view="install" data-ru="Как установить" data-en="How to install">Как установить</button>
+    </article>
+  </div>
+  <div class="rule" data-ru="Есть файл — веб. Данные только на экране — Chrome." data-en="Have a file — web. Data only on screen — Chrome.">Есть файл — веб. Данные только на экране — Chrome.</div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 data-ru="2. Безопасность" data-en="2. Safety">2. Безопасность</h2></div>
+  <div class="grid3">
+    <div class="card sage"><h4 data-ru="Пароли — сами" data-en="Passwords: yourself">Пароли — сами</h4><p data-ru="Не пишите пароли в чат." data-en="Never type passwords into the chat.">Не пишите пароли в чат.</p></div>
+    <div class="card sage"><h4 data-ru="Почта — только чтение" data-en="Email: read only">Почта — только чтение</h4><p data-ru="Письма отправляете сами. Что-то не так — стоп в панели." data-en="You send emails yourself. Something wrong — stop it from the panel.">Письма отправляете сами. Что-то не так — стоп в панели.</p></div>
+    <div class="card sage"><h4 data-ru="Без персданных" data-en="No personal data">Без персданных</h4><p data-ru="ФИО, телефоны, зарплаты — не собираем." data-en="No names, phones or salaries.">ФИО, телефоны, зарплаты — не собираем.</p></div>
+  </div>
+</section>
+</div>
+
+
 <footer data-ru="Далее: правила работы с Claude для аналитики" data-en="Next: ground rules for analytics with Claude">Далее: правила работы с Claude для аналитики</footer>
 </div>
 
@@ -506,9 +509,9 @@ let LANG='ru';
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
 document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const txt=b.closest('.prompt').querySelector('.txt').textContent;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}toast(ok?(LANG==='ru'?'Скопировано':'Copied'):(LANG==='ru'?'Не удалось скопировать':'Copy failed'));if(ok){b.classList.add('done');b.textContent='✓';setTimeout(()=>{b.classList.remove('done');b.textContent=b.dataset[LANG]},1400)}});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+b.dataset.tab))});
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('.pillbtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
-{const h=location.hash.slice(1);if(['install','guide','tools'].includes(h))showView(h)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('.views .pillbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const v=b.dataset.view;const cur=document.querySelector('.view.active').id.slice(5);showView(b.closest('.views')&&cur===v?'tools':v)});
+{const h=location.hash.slice(1);if(['install','guide','tools'].includes(h)&&h!=='tools')showView(h)}
 const SEGS={ru:['Просмотри сообщения в этом чате за 7 дней. ','Ничего не отправляй и не нажимай. ','Собери задачи, сроки и вопросы без ответа. ','Покажи таблицей, без выводов.'],
 en:['Review the messages in this chat for the last 7 days. ','Don’t send or click anything. ','Collect tasks, deadlines and unanswered questions. ','Show it as a table, no conclusions.']};
 let RUN=0;
