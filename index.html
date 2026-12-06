@@ -173,6 +173,7 @@ body.locked .gate{display:flex}
 .pin{display:flex;gap:8px}
 .pin input{flex:1;min-width:0;border:0;background:var(--white);border-radius:999px;padding:14px 18px;font:inherit;font-size:18px;letter-spacing:.3em;outline:none;color:var(--ink)}
 .pin input:focus{box-shadow:0 0 0 2px var(--ink)}
+.pin input::placeholder{letter-spacing:normal}
 .pin button{flex:none;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:0 22px}
 .pin button:disabled{opacity:.35}
 .gate-err{min-height:20px;font-size:13px;color:#b3412e;margin-top:10px}
@@ -225,12 +226,8 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
   <div class="gate-card" id="gateCard">
     <div class="brand"><span class="brand-mark"></span><span>Claude</span></div>
     <h1 data-ru="Вход" data-en="Sign in">Вход</h1>
-    <p data-ru="Выберите доступ и введите код." data-en="Choose your access and enter the code.">Выберите доступ и введите код.</p>
-    <div class="roles">
-      <button class="role" data-role="area"><b>Area Team</b><span data-ru="Зона, несколько магазинов" data-en="Area, several stores">Зона, несколько магазинов</span></button>
-      <button class="role" data-role="store"><b data-ru="Магазин" data-en="Store">Магазин</b><span data-ru="Директор магазина" data-en="Store director">Директор магазина</span></button>
-    </div>
-    <form class="pin" id="pinForm" autocomplete="off"><input id="pinInput" type="password" inputmode="numeric" maxlength="8" data-ph-ru="Код" data-ph-en="Code" placeholder="Код" disabled><button id="pinBtn" disabled data-ru="Войти" data-en="Enter">Войти</button></form>
+    <p data-ru="Введите код доступа." data-en="Enter your access code.">Введите код доступа.</p>
+    <form class="pin" id="pinForm" autocomplete="off"><input id="pinInput" type="password" inputmode="numeric" maxlength="8" data-ph-ru="Код" data-ph-en="Code" placeholder="Код" autofocus><button id="pinBtn" disabled data-ru="Войти" data-en="Enter">Войти</button></form>
     <div class="gate-err" id="gateErr"></div>
   </div>
 </div>
@@ -927,11 +924,10 @@ const CODES={area:'mf4bc3i2bs',store:'18zzx5cpvby'},RKEY='claude-guide-role';
 let pick='';
 function fixTabs(){document.querySelectorAll('section').forEach(sec=>{const tabs=[...sec.querySelectorAll('.tab')];if(!tabs.length)return;const vis=t=>t.offsetParent!==null||getComputedStyle(t).display!=='none';const act=tabs.find(t=>t.classList.contains('active'));if(!act||getComputedStyle(act).display==='none'){const first=tabs.find(t=>getComputedStyle(t).display!=='none');if(first)first.click()}})}
 function applyRole(r){ROLE=r;document.body.dataset.role=r;document.body.classList.remove('locked');document.title=(LANG==='ru'?'Claude · ':'Claude · ')+(r==='area'?'Area Team':(LANG==='ru'?'Магазин':'Store'));fixTabs();PBS={goal:null};pbRender();try{localStorage.setItem(RKEY,r)}catch(e){}}
-function lockGate(){document.body.classList.add('locked');delete document.body.dataset.role;pick='';document.querySelectorAll('.role').forEach(b=>b.classList.remove('on'));const i=document.getElementById('pinInput');i.value='';i.disabled=true;document.getElementById('pinBtn').disabled=true;document.getElementById('gateErr').textContent='';try{localStorage.removeItem(RKEY)}catch(e){}window.scrollTo(0,0)}
+function lockGate(){document.body.classList.add('locked');delete document.body.dataset.role;const i=document.getElementById('pinInput');i.value='';setTimeout(()=>i.focus(),50);document.getElementById('pinBtn').disabled=true;document.getElementById('gateErr').textContent='';try{localStorage.removeItem(RKEY)}catch(e){}window.scrollTo(0,0)}
 function setupGate(){
-  document.querySelectorAll('.role').forEach(b=>b.onclick=()=>{pick=b.dataset.role;document.querySelectorAll('.role').forEach(x=>x.classList.toggle('on',x===b));const i=document.getElementById('pinInput');i.disabled=false;i.focus();document.getElementById('pinBtn').disabled=!i.value;document.getElementById('gateErr').textContent=''});
-  document.getElementById('pinInput').addEventListener('input',e=>{document.getElementById('pinBtn').disabled=!e.target.value});
-  document.getElementById('pinForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('pinInput').value.trim();if(pick&&H(pick+':'+v)===CODES[pick]){applyRole(pick);window.scrollTo(0,0)}else{const c=document.getElementById('gateCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');document.getElementById('gateErr').textContent=LANG==='ru'?'Неверный код':'Wrong code';document.getElementById('pinInput').select()}};
+  document.getElementById('pinInput').addEventListener('input',e=>{document.getElementById('pinBtn').disabled=!e.target.value;document.getElementById('gateErr').textContent=''});
+  document.getElementById('pinForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('pinInput').value.trim();const r=Object.keys(CODES).find(k=>H(k+':'+v)===CODES[k]);if(r){applyRole(r);window.scrollTo(0,0)}else{const c=document.getElementById('gateCard');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');document.getElementById('gateErr').textContent=LANG==='ru'?'Неверный код':'Wrong code';document.getElementById('pinInput').select()}};
   document.getElementById('exitBtn').onclick=lockGate;
   let saved='';try{saved=localStorage.getItem(RKEY)||''}catch(e){}
   if(saved==='area'||saved==='store')applyRole(saved);
