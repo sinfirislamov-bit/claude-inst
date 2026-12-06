@@ -242,6 +242,136 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 </section>
 <div class="pb-bar" id="pbBar"><span data-ru="Промт готов" data-en="Prompt ready">Промт готов</span><button class="see" id="pbSee" data-ru="Показать" data-en="Show">Показать</button><button class="cp" id="pbCp" data-ru="Копировать" data-en="Copy">Копировать</button></div>
 
+<section class="section" id="pbi-stores">
+  <div class="section-head"><h2 data-ru="Отчёты Power BI для магазина" data-en="Power BI reports for the store">Отчёты Power BI для магазина</h2></div>
+  <div class="tabs" role="tablist"><button class="tab active" data-tab="r-week" data-ru="Неделя магазина" data-en="Store week">Неделя магазина</button><button class="tab" data-tab="r-rank" data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</button><button class="tab" data-tab="r-factor" data-ru="Факторы продаж" data-en="Sales factors">Факторы продаж</button><button class="tab" data-tab="r-ds" data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</button><button class="tab" data-tab="r-pl" data-ru="P&L магазина" data-en="Store P&L">P&L магазина</button></div>
+  <div>
+    <article class="approach panel active" id="tab-r-week">
+      <span class="approach-tag">RET_Sales_V3 · KPI, Details</span>
+      <h3 data-ru="Неделя магазина" data-en="Store week">Неделя магазина</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_Sales_V3 → страница KPI" data-en="Report RET_Sales_V3 → KPI page">Отчёт RET_Sales_V3 → страница KPI</li><li data-ru="В фильтрах выберите свой магазин (Store)" data-en="Select your store in the filters (Store)">В фильтрах выберите свой магазин (Store)</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · KPI и секции" data-en="Prompt · KPIs and sections">Промт · KPI и секции</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_Sales_V3. Мой магазин: [магазин]. Можно переключать страницы KPI и Details и фильтр Store. Ничего не выгружай и не меняй настройки.
+1. Со страницы KPI для строк MTD и YTD выпиши: Sales, Sales U, Performance, Perform. U, Visitors, CR%, UPT (Gross), UPT (Net), ASP — значение, vs MP и vs PY.
+2. Со страницы Details (Daily Report) по секциям WOMAN, MAN, KIDS, HOME за последние 7 дней: факт, план, % к плану, рост к прошлому году.
+3. Отдельно — 3 показателя с самым большим отставанием от плана (vs MP), только числа.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций.
+В конце задай мне 3 вопроса: какой результат я хочу к следующей неделе, что могу изменить завтра, как пойму, что сработало." data-en="Report RET_Sales_V3 is open. My store: [store]. You may switch the KPI and Details pages and the Store filter. Don’t export anything or change settings.
+1. From the KPI page, for the MTD and YTD rows list: Sales, Sales U, Performance, Perform. U, Visitors, CR%, UPT (Gross), UPT (Net), ASP — value, vs MP and vs PY.
+2. From the Details page (Daily Report), by section WOMAN, MAN, KIDS, HOME for the last 7 days: actual, plan, % of plan, growth vs last year.
+3. Separately — the 3 metrics furthest behind plan (vs MP), numbers only.
+Show as tables.
+For every number state the report page. If data is missing, write “no data” — don’t guess.
+No causes, assessments or recommendations.
+At the end ask me 3 questions: what result I want by next week, what I can change tomorrow, how I will know it worked.">Открыт отчёт RET_Sales_V3. Мой магазин: [магазин]. Можно переключать страницы KPI и Details и фильтр Store. Ничего не выгружай и не меняй настройки.
+1. Со страницы KPI для строк MTD и YTD выпиши: Sales, Sales U, Performance, Perform. U, Visitors, CR%, UPT (Gross), UPT (Net), ASP — значение, vs MP и vs PY.
+2. Со страницы Details (Daily Report) по секциям WOMAN, MAN, KIDS, HOME за последние 7 дней: факт, план, % к плану, рост к прошлому году.
+3. Отдельно — 3 показателя с самым большим отставанием от плана (vs MP), только числа.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций.
+В конце задай мне 3 вопроса: какой результат я хочу к следующей неделе, что могу изменить завтра, как пойму, что сработало.</div></div><div class="rule" data-ru="MP — план, PY — прошлый год. Performance — выработка." data-en="MP is plan, PY is previous year. Performance is productivity.">MP — план, PY — прошлый год. Performance — выработка.</div>
+    </article>
+    <article class="approach sage panel" id="tab-r-rank">
+      <span class="approach-tag">RET_Ranking · COLORWAYS</span>
+      <h3 data-ru="Хиты и аутсайдеры магазина" data-en="Store hits and outsiders">Хиты и аутсайдеры магазина</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_Ranking → COLORWAYS → STORE VIEW" data-en="Report RET_Ranking → COLORWAYS → STORE VIEW">Отчёт RET_Ranking → COLORWAYS → STORE VIEW</li><li data-ru="Week: Last week, выберите свой магазин и секцию" data-en="Week: Last week, select your store and section">Week: Last week, выберите свой магазин и секцию</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · хиты, аутсайдеры, флаги" data-en="Prompt · hits, outsiders, flags">Промт · хиты, аутсайдеры, флаги</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_Ranking, страница COLORWAYS, мой магазин: [магазин]. Можно переключать Section, MODE (HITS / OUTSIDERS) и TOP. Ничего не выгружай и не меняй настройки.
+Для каждой секции — WOMAN, MAN, KIDS:
+1. TOP-10 в режиме HITS: артикул, цена, Sales U 7D, SCS%, Rot store 7D, Stock store, ACTION.
+2. TOP-10 в режиме OUTSIDERS — те же колонки.
+3. Отдельно — все артикулы с флагами в колонке ACTION (LOW ROTATION, NO FLOOR, END SOON, SLOW), сгруппированные по флагу.
+Значения колонок и флагов сверяй с ? GLOSSARY в отчёте.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций." data-en="Report RET_Ranking is open, COLORWAYS page, my store: [store]. You may switch Section, MODE (HITS / OUTSIDERS) and TOP. Don’t export anything or change settings.
+For each section — WOMAN, MAN, KIDS:
+1. TOP-10 in HITS mode: article, price, Sales U 7D, SCS%, Rot store 7D, Stock store, ACTION.
+2. TOP-10 in OUTSIDERS mode — same columns.
+3. Separately — all articles with flags in the ACTION column (LOW ROTATION, NO FLOOR, END SOON, SLOW), grouped by flag.
+Check column and flag meanings against ? GLOSSARY in the report.
+Show as tables.
+For every number state the report page. If data is missing, write “no data” — don’t guess.
+No causes, assessments or recommendations.">Открыт отчёт RET_Ranking, страница COLORWAYS, мой магазин: [магазин]. Можно переключать Section, MODE (HITS / OUTSIDERS) и TOP. Ничего не выгружай и не меняй настройки.
+Для каждой секции — WOMAN, MAN, KIDS:
+1. TOP-10 в режиме HITS: артикул, цена, Sales U 7D, SCS%, Rot store 7D, Stock store, ACTION.
+2. TOP-10 в режиме OUTSIDERS — те же колонки.
+3. Отдельно — все артикулы с флагами в колонке ACTION (LOW ROTATION, NO FLOOR, END SOON, SLOW), сгруппированные по флагу.
+Значения колонок и флагов сверяй с ? GLOSSARY в отчёте.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций.</div></div><div class="rule" data-ru="Флаги ACTION — готовый список товаров, по которым стоит пройтись в зале." data-en="ACTION flags give a ready list of items to check on the shop floor.">Флаги ACTION — готовый список товаров, по которым стоит пройтись в зале.</div>
+    </article>
+    <article class="approach panel" id="tab-r-factor">
+      <span class="approach-tag">RET_Factor_Analysis</span>
+      <h3 data-ru="Из чего сложились продажи" data-en="What made up the sales">Из чего сложились продажи</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_Factor_Analysis" data-en="Report RET_Factor_Analysis">Отчёт RET_Factor_Analysis</li><li data-ru="Выберите неделю и режим Y-1" data-en="Select the week and the Y-1 mode">Выберите неделю и режим Y-1</li><li data-ru="Раскройте свою страну и зону до магазина (кнопка +)" data-en="Expand your country and area down to your store (+ button)">Раскройте свою страну и зону до магазина (кнопка +)</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · факторы" data-en="Prompt · factors">Промт · факторы</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_Factor_Analysis. Мой магазин: [магазин]. Можно менять WEEK, режимы MTD / Y-1 и раскрывать строки кнопкой +. Ничего не выгружай и не меняй настройки.
+Для моего магазина за выбранную неделю в режиме Y-1 и в режиме MTD выпиши: SALES, SALES Y-1, vs Y-1 и вклад факторов TRAFFIC, CR%, UPT, ASP — в деньгах и в %.
+Покажи таблицей, факторы отсортируй по размеру вклада.
+Это разложение из отчёта — не добавляй своих объяснений.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций.
+В конце задай мне 3 вопроса: какой результат я хочу к следующей неделе, что могу изменить завтра, как пойму, что сработало." data-en="Report RET_Factor_Analysis is open. My store: [store]. You may change WEEK, the MTD / Y-1 modes and expand rows with +. Don’t export anything or change settings.
+For my store for the selected week, in Y-1 mode and in MTD mode, list: SALES, SALES Y-1, vs Y-1 and the contribution of TRAFFIC, CR%, UPT, ASP — in money and in %.
+Show as a table, factors sorted by size of contribution.
+This is the report’s decomposition — don’t add your own explanations.
+For every number state the report page. If data is missing, write “no data” — don’t guess.
+No causes, assessments or recommendations.
+At the end ask me 3 questions: what result I want by next week, what I can change tomorrow, how I will know it worked.">Открыт отчёт RET_Factor_Analysis. Мой магазин: [магазин]. Можно менять WEEK, режимы MTD / Y-1 и раскрывать строки кнопкой +. Ничего не выгружай и не меняй настройки.
+Для моего магазина за выбранную неделю в режиме Y-1 и в режиме MTD выпиши: SALES, SALES Y-1, vs Y-1 и вклад факторов TRAFFIC, CR%, UPT, ASP — в деньгах и в %.
+Покажи таблицей, факторы отсортируй по размеру вклада.
+Это разложение из отчёта — не добавляй своих объяснений.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций.
+В конце задай мне 3 вопроса: какой результат я хочу к следующей неделе, что могу изменить завтра, как пойму, что сработало.</div></div><div class="rule" data-ru="Отчёт сам раскладывает изменение продаж на трафик, конверсию, UPT и средний чек — это факт, а не догадка." data-en="The report itself splits the sales change into traffic, conversion, UPT and average price — a fact, not a guess.">Отчёт сам раскладывает изменение продаж на трафик, конверсию, UPT и средний чек — это факт, а не догадка.</div>
+    </article>
+    <article class="approach sage panel" id="tab-r-ds">
+      <span class="approach-tag">RET_DS · STORES</span>
+      <h3 data-ru="Магазин на фоне сети" data-en="Store vs the network">Магазин на фоне сети</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_DS → вкладка STORES" data-en="Report RET_DS → STORES tab">Отчёт RET_DS → вкладка STORES</li><li data-ru="Week: Last week, нужная секция" data-en="Week: Last week, the section you need">Week: Last week, нужная секция</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · магазин и итог сети" data-en="Prompt · store and network total">Промт · магазин и итог сети</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_DS, вкладка STORES. Мой магазин: [магазин]. Можно переключать Section (WOMAN, MAN, KIDS) и вкладки отчёта. Ничего не выгружай и не меняй настройки.
+Для каждой секции выпиши строку моего магазина и строку «Всего»: Sales U 7D, Δ PY %, GAP U, Sales U CTD, Stock store, Rot store 7D, SCS%.
+Поставь их рядом в одной таблице.
+Отдельно — место моего магазина по Sales U 7D среди всех магазинов в списке.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций." data-en="Report RET_DS is open, STORES tab. My store: [store]. You may switch Section (WOMAN, MAN, KIDS) and the report tabs. Don’t export anything or change settings.
+For each section list my store’s row and the Total row: Sales U 7D, Δ PY %, GAP U, Sales U CTD, Stock store, Rot store 7D, SCS%.
+Put them side by side in one table.
+Separately — my store’s rank by Sales U 7D among all stores in the list.
+For every number state the report page. If data is missing, write “no data” — don’t guess.
+No causes, assessments or recommendations.">Открыт отчёт RET_DS, вкладка STORES. Мой магазин: [магазин]. Можно переключать Section (WOMAN, MAN, KIDS) и вкладки отчёта. Ничего не выгружай и не меняй настройки.
+Для каждой секции выпиши строку моего магазина и строку «Всего»: Sales U 7D, Δ PY %, GAP U, Sales U CTD, Stock store, Rot store 7D, SCS%.
+Поставь их рядом в одной таблице.
+Отдельно — место моего магазина по Sales U 7D среди всех магазинов в списке.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций.</div></div>
+    </article>
+    <article class="approach panel" id="tab-r-pl">
+      <span class="approach-tag">RET_PL by Store</span>
+      <h3 data-ru="P&L магазина" data-en="Store P&L">P&L магазина</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_PL by Store" data-en="Report RET_PL by Store">Отчёт RET_PL by Store</li><li data-ru="В фильтре CC L4 выберите свой магазин" data-en="Select your store in the CC L4 filter">В фильтре CC L4 выберите свой магазин</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · P&L" data-en="Prompt · P&L">Промт · P&L</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_PL by Store. Мой магазин в фильтре CC L4: [магазин]. Сценарии и период не меняй. Ничего не выгружай.
+Из таблицы PROFIT & LOSS STATEMENTS выпиши: NET REVENUE, COMMERCIAL GROSS PROFIT, DIRECT COMMERCIAL EXPENSES, CONTRIBUTION MARGIN — Actual-1, Budget, Forecast, Diff F vs B (abs и %), CIR F, CIR B.
+Отдельно: место моего магазина в TOP stores by RUB и TOP stores by CIR.
+Покажи таблицей.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций." data-en="Report RET_PL by Store is open. My store in the CC L4 filter: [store]. Don’t change scenarios or period. Don’t export anything.
+From the PROFIT & LOSS STATEMENTS table list: NET REVENUE, COMMERCIAL GROSS PROFIT, DIRECT COMMERCIAL EXPENSES, CONTRIBUTION MARGIN — Actual-1, Budget, Forecast, Diff F vs B (abs and %), CIR F, CIR B.
+Separately: my store’s position in TOP stores by RUB and TOP stores by CIR.
+Show as a table.
+For every number state the report page. If data is missing, write “no data” — don’t guess.
+No causes, assessments or recommendations.">Открыт отчёт RET_PL by Store. Мой магазин в фильтре CC L4: [магазин]. Сценарии и период не меняй. Ничего не выгружай.
+Из таблицы PROFIT & LOSS STATEMENTS выпиши: NET REVENUE, COMMERCIAL GROSS PROFIT, DIRECT COMMERCIAL EXPENSES, CONTRIBUTION MARGIN — Actual-1, Budget, Forecast, Diff F vs B (abs и %), CIR F, CIR B.
+Отдельно: место моего магазина в TOP stores by RUB и TOP stores by CIR.
+Покажи таблицей.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
+Без причин, оценок и рекомендаций.</div></div><div class="rule" data-ru="Финансовые данные: доступ есть не у всех. Результат не пересылайте за пределы компании." data-en="Financial data: not everyone has access. Don’t forward the result outside the company.">Финансовые данные: доступ есть не у всех. Результат не пересылайте за пределы компании.</div>
+    </article>
+  </div>
+</section>
+
 <section class="section" id="mail" style="margin-top:28px">
   <div class="section-head"><h2 data-ru="Готовые сценарии" data-en="Ready-made scenarios">Готовые сценарии</h2></div>
   <div class="tabs" role="tablist"><button class="tab active" data-tab="pbi" data-ru="Power BI" data-en="Power BI">Power BI</button><button class="tab" data-tab="teams" data-ru="Teams" data-en="Teams">Teams</button><button class="tab" data-tab="outlook" data-ru="Outlook" data-en="Outlook">Outlook</button><button class="tab" data-tab="meet" data-ru="Созвон" data-en="Call prep">Созвон</button><button class="tab" data-tab="reviews" data-ru="Отзывы" data-en="Reviews">Отзывы</button><button class="tab" data-tab="sites" data-ru="Сайты конкурентов" data-en="Competitor sites">Сайты конкурентов</button><button class="tab" data-tab="minutes" data-ru="Протокол" data-en="Minutes">Протокол</button><button class="tab" data-tab="collection" data-ru="Коллекция" data-en="Collection">Коллекция</button><button class="tab" data-tab="deck" data-ru="Презентация" data-en="Presentation">Презентация</button></div>
@@ -576,7 +706,7 @@ Leave the conclusions and actions slide with empty fields.">Сделай пре�
 let LANG='ru';
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
 document.querySelectorAll('.prompt .copy').forEach(b=>b.onclick=async()=>{const txt=b.closest('.prompt').querySelector('.txt').textContent;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}toast(ok?(LANG==='ru'?'Скопировано':'Copied'):(LANG==='ru'?'Не удалось скопировать':'Copy failed'));if(ok){b.classList.add('done');b.textContent='✓';setTimeout(()=>{b.classList.remove('done');b.textContent=b.dataset[LANG]},1400)}});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+b.dataset.tab))});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const sec=b.closest('section');sec.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));sec.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+b.dataset.tab))});
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('.views .pillbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const v=b.dataset.view;const cur=document.querySelector('.view.active').id.slice(5);showView(b.closest('.views')&&cur===v?'tools':v)});
 {const h=location.hash.slice(1);if(['install','guide','tools'].includes(h)&&h!=='tools')showView(h)}
