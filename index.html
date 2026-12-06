@@ -117,6 +117,14 @@ button.go{border:0;font:inherit;cursor:pointer;width:100%}
 /* prompt builder */
 .pb{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
 .pb-steps{display:grid;gap:12px}
+.pb-rest{display:grid;gap:12px}
+.pb-rest.locked{display:none}
+.pb-rest.shown>.pb-step{animation:stepIn .5s var(--ease) both}
+.pb-rest.shown>.pb-step:nth-child(2){animation-delay:.07s}.pb-rest.shown>.pb-step:nth-child(3){animation-delay:.14s}.pb-rest.shown>.pb-step:nth-child(4){animation-delay:.21s}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pb-goal{background:var(--card-sage)}
+.pb-goal .chip{padding:10px 15px}
+.pb-empty{color:#bdb9ad}
 .pb-step{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow);transition:box-shadow .3s var(--ease)}
 .pb-step.focus{box-shadow:0 0 0 2px var(--ink),var(--shadow)}
 .pb-step .n{font-size:12px;color:var(--muted)}
@@ -138,7 +146,7 @@ button.go{border:0;font:inherit;cursor:pointer;width:100%}
 .pb-out .copy.done{background:#fff}
 .pb-reset{border:0;background:transparent;color:#bdb9ad;font-size:13px;margin-top:12px;padding:0}
 .pb-bar{display:none}
-@media(max-width:1000px){.pb{grid-template-columns:1fr}.pb-out{position:static}
+@media(max-width:1000px){.pb{grid-template-columns:1fr}.pb-out{position:static}.pb-text{min-height:0}
   .pb-bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 18px;align-items:center;box-shadow:0 12px 30px rgba(38,37,34,.25);transform:translateY(140%);transition:transform .35s var(--ease)}
   .pb-bar.show{transform:none}
   .pb-bar span{flex:1;font-size:14px}
@@ -208,15 +216,18 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
   <div class="section-head"><h2 data-ru="Конструктор промта" data-en="Prompt builder">Конструктор промта</h2></div>
   <div class="pb">
     <div class="pb-steps">
-      <div class="pb-step" data-part="1"><span class="n">01</span><h4 data-ru="Где и за какой период" data-en="Where and what period">Где и за какой период</h4>
+      <div class="pb-step pb-goal" data-part="0"><span class="n">01</span><h4 data-ru="Что хотите получить в итоге?" data-en="What do you want to get in the end?">Что хотите получить в итоге?</h4><div class="chips" id="pbGoal"></div></div>
+      <div class="pb-rest" id="pbRest">
+      <div class="pb-step" data-part="1"><span class="n">02</span><h4 data-ru="Где и за какой период" data-en="Where and what period">Где и за какой период</h4>
         <div class="chips" id="pbSource"></div>
         <div class="pb-sub" data-ru="Период" data-en="Period">Период</div><div class="chips" id="pbPeriod"></div>
         <div class="pb-sub" data-ru="Уточнение (необязательно)" data-en="Details (optional)">Уточнение (необязательно)</div><input type="text" id="pbScope" data-ph-ru="например: магазины зоны, категория «Пальто»" data-ph-en="e.g. area stores, “Coats” category" placeholder="например: магазины зоны, категория «Пальто»"></div>
-      <div class="pb-step" data-part="2"><span class="n">02</span><h4 data-ru="Что нельзя делать" data-en="What not to do">Что нельзя делать</h4><div class="chips" id="pbDont"></div></div>
-      <div class="pb-step" data-part="3"><span class="n">03</span><h4 data-ru="Что собрать" data-en="What to collect">Что собрать</h4><div class="chips" id="pbCollect"></div>
+      <div class="pb-step" data-part="2"><span class="n">03</span><h4 data-ru="Что нельзя делать" data-en="What not to do">Что нельзя делать</h4><div class="chips" id="pbDont"></div></div>
+      <div class="pb-step" data-part="3"><span class="n">04</span><h4 data-ru="Что собрать" data-en="What to collect">Что собрать</h4><div class="chips" id="pbCollect"></div>
         <div class="pb-sub" data-ru="Своё (необязательно)" data-en="Your own (optional)">Своё (необязательно)</div><input type="text" id="pbExtra" data-ph-ru="например: отдельно по каждому магазину" data-ph-en="e.g. separately for each store" placeholder="например: отдельно по каждому магазину"></div>
-      <div class="pb-step" data-part="4"><span class="n">04</span><h4 data-ru="В каком виде" data-en="In what format">В каком виде</h4><div class="chips" id="pbFormat"></div>
+      <div class="pb-step" data-part="4"><span class="n">05</span><h4 data-ru="В каком виде" data-en="In what format">В каком виде</h4><div class="chips" id="pbFormat"></div>
         <div class="pb-sub" data-ru="Дополнительно" data-en="Extras">Дополнительно</div><div class="chips" id="pbExtras"></div></div>
+      </div>
     </div>
     <div class="pb-out"><div class="label"><span data-ru="Ваш промт" data-en="Your prompt">Ваш промт</span><button class="copy" id="pbCopy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="pb-text" id="pbText"></div><button class="pb-reset" id="pbReset" data-ru="Сбросить" data-en="Reset">Сбросить</button></div>
   </div>
@@ -607,13 +618,28 @@ const PB={
   totals:{ru:'итоги',en:'totals'},compare:{ru:'сравнение по магазинам',en:'comparison by store'}},
  formats:{table:{l:{ru:'Таблица',en:'Table'},t:{ru:'Покажи таблицей.',en:'Show it as a table.'}},list:{l:{ru:'Список',en:'List'},t:{ru:'Покажи коротким списком.',en:'Show it as a short list.'}},summary:{l:{ru:'Сводка с цифрами',en:'Summary with numbers'},t:{ru:'Покажи короткой сводкой: только цифры и факты.',en:'Show a short summary: numbers and facts only.'}}},
  extras:{q3:{l:{ru:'3 вопроса о будущем',en:'3 questions about the future'},t:{ru:'В конце задай мне 3 вопроса: какой результат я хочу, что могу изменить завтра, как пойму, что сработало.',en:'At the end ask me 3 questions: what result I want, what I can change tomorrow, how I will know it worked.'}},sort:{l:{ru:'Сортировка по важности для меня',en:'Sort by relevance to me'},t:{ru:'Сначала то, что требует моего действия.',en:'Put what needs my action first.'}}},
+ goals:{
+  week:{l:{ru:'Обзор цифр недели',en:'Weekly numbers review'},g:{ru:'Задача: собрать факты по цифрам за неделю.',en:'Task: collect the facts on the week’s numbers.'},src:'pbi',per:'lw',col:['sales','plan','pct','conv','ticket','upt','perf','devs','top3'],fmt:'table',ext:['q3']},
+  tasks:{l:{ru:'Задачи и сроки из чата',en:'Tasks and deadlines from a chat'},g:{ru:'Задача: собрать открытые задачи и вопросы.',en:'Task: collect open tasks and questions.'},src:'teams',per:'d7',col:['tasks','owners','deadlines','openq'],fmt:'table',ext:[]},
+  inbox:{l:{ru:'Что ждут от меня в почте',en:'What is expected of me by email'},g:{ru:'Задача: понять, что от меня ждут в почте.',en:'Task: understand what is expected of me by email.'},src:'outlook',per:'d7',col:['sender','asks','deadlines','waiting'],fmt:'table',ext:['sort']},
+  sort:{l:{ru:'Разобрать почту по группам',en:'Sort my inbox into groups'},g:{ru:'Задача: разложить письма по группам.',en:'Task: sort the emails into groups.'},src:'outlook',per:'d7',col:['sender','groups','deadlines'],fmt:'table',ext:[]},
+  agenda:{l:{ru:'Повестка встречи',en:'Meeting agenda'},g:{ru:'Задача: подготовить повестку встречи — только факты.',en:'Task: prepare a meeting agenda — facts only.'},src:'teams',per:'d7',col:['tasks','owners','deadlines','openq','decisions'],fmt:'list',ext:[]},
+  comp:{l:{ru:'Цены и ассортимент конкурента',en:'Competitor prices and assortment'},g:{ru:'Задача: собрать цены и ассортимент на сайте.',en:'Task: collect prices and assortment from the site.'},src:'site',per:'none',col:['names','prices','oldprices','composition','stats','discounts'],fmt:'table',ext:[]},
+  voice:{l:{ru:'Что говорят покупатели',en:'What customers say'},g:{ru:'Задача: собрать отзывы покупателей по темам.',en:'Task: group customer reviews by topic.'},src:'reviews',per:'d30',col:['topics','rating','quotes'],fmt:'table',ext:[]},
+  compare:{l:{ru:'Сравнение магазинов по файлу',en:'Store comparison from a file'},g:{ru:'Задача: сравнить магазины по данным из файла.',en:'Task: compare stores using the file data.'},src:'file',per:'none',col:['totals','compare','devs','top3'],fmt:'table',ext:['q3']},
+  own:{l:{ru:'Другое — соберу сам',en:'Something else — I’ll build it'},g:{ru:'',en:''},src:'pbi',per:'d7',col:null,fmt:'table',ext:[]}
+ },
  rule:{ru:'Только факты из источника, без оценок, причин и выводов.',en:'Only facts from the source, no assessments, causes or conclusions.'}
 };
-let PBS={};
-function pbDefault(src){const S=PB.sources[src];PBS={src,period:src==='file'?'none':(PBS.period&&PBS.period!=='none'?PBS.period:'d7'),dont:[...S.d],col:[...S.dc],fmt:PBS.fmt||'table',ext:PBS.ext||[]}}
+let PBS={goal:null};
+function pbDefault(src){const S=PB.sources[src];PBS={goal:PBS.goal,src,period:src==='file'?'none':(PBS.period&&PBS.period!=='none'?PBS.period:'d7'),dont:[...S.d],col:[...S.dc],fmt:PBS.fmt||'table',ext:PBS.ext||[]}}
+function pbGoal(k){const G=PB.goals[k];PBS={goal:k};pbDefault(G.src);PBS.period=G.per;if(G.col)PBS.col=[...G.col];PBS.fmt=G.fmt;PBS.ext=[...G.ext]}
 function chip(label,on,attrs){return `<button class="chip${on?' on':''}" ${attrs}>${label}</button>`}
 function pbRender(){
   const L=LANG,$=id=>document.getElementById(id);if(!$('pbSource'))return;
+  $('pbGoal').innerHTML=Object.entries(PB.goals).map(([k,v])=>chip(v.l[L],k===PBS.goal,`data-goal="${k}"`)).join('');
+  const rest=$('pbRest');rest.classList.toggle('locked',!PBS.goal);
+  if(!PBS.goal){$('pbText').innerHTML=`<span class="pb-empty">${L==='ru'?'Выберите, что хотите получить, — промт соберётся сам.':'Choose what you want to get — the prompt will build itself.'}</span>`;return}
   if(!PBS.src)pbDefault('pbi');const S=PB.sources[PBS.src];
   $('pbSource').innerHTML=Object.entries(PB.sources).map(([k,v])=>chip(v.l[L],k===PBS.src,`data-src="${k}"`)).join('');
   $('pbPeriod').innerHTML=Object.keys(PB.periods).map(k=>chip(PB.periodLabels[k][L],k===PBS.period,`data-per="${k}"`)).join('');
@@ -635,18 +661,20 @@ function pbText(){
   const p3=items.length?(L==='ru'?'Собери: ':'Collect: ')+items.join('; ')+'.':'';
   let p4=PB.formats[PBS.fmt].t[L];PBS.ext.forEach(k=>p4+=' '+PB.extras[k].t[L]);p4+='\n'+PB.rule[L];
   const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  $('pbText').innerHTML=[p1,p2,p3,p4].map((t,i)=>t?`<span data-part="${i+1}">${esc(t)}</span>`:'').filter(Boolean).join('\n');
+  const p0=PB.goals[PBS.goal].g[L];
+  $('pbText').innerHTML=[p0,p1,p2,p3,p4].map((t,i)=>t?`<span data-part="${i}">${esc(t)}</span>`:'').filter(Boolean).join('\n');
 }
 function pbBind(){
   const root=document.getElementById('builder');if(!root)return;
   root.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.classList.contains('lock'))return;const d=b.dataset;
+    if(d.goal){const first=!PBS.goal;pbGoal(d.goal);pbRender();const r=document.getElementById('pbRest');r.classList.remove('shown');void r.offsetWidth;r.classList.add('shown');if(first&&window.matchMedia('(max-width:1000px)').matches)setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),120);return}
     if(d.src){pbDefault(d.src)}else if(d.per){PBS.period=d.per}else if(d.dont){PBS.dont=PBS.dont.includes(d.dont)?PBS.dont.filter(x=>x!==d.dont):[...PBS.dont,d.dont]}
     else if(d.col){PBS.col=PBS.col.includes(d.col)?PBS.col.filter(x=>x!==d.col):[...PBS.col,d.col]}else if(d.fmt){PBS.fmt=d.fmt}else if(d.ext){PBS.ext=PBS.ext.includes(d.ext)?PBS.ext.filter(x=>x!==d.ext):[...PBS.ext,d.ext]}
     pbRender()});
   ['pbScope','pbExtra'].forEach(id=>document.getElementById(id).addEventListener('input',pbText));
   root.querySelectorAll('.pb-step').forEach(st=>{const on=v=>{st.classList.toggle('focus',v);document.querySelectorAll('#pbText span').forEach(sp=>sp.classList.toggle('hl',v&&sp.dataset.part===st.dataset.part))};st.addEventListener('mouseenter',()=>on(true));st.addEventListener('mouseleave',()=>on(false));st.addEventListener('focusin',()=>on(true));st.addEventListener('focusout',()=>on(false))});
-  document.getElementById('pbReset').onclick=()=>{document.getElementById('pbScope').value='';document.getElementById('pbExtra').value='';pbDefault(PBS.src||'pbi');pbRender()};
-  const bar=document.getElementById('pbBar'),out=document.querySelector('.pb-out');let inB=false,outV=false;const upd=()=>bar.classList.toggle('show',inB&&!outV&&document.getElementById('view-tools').classList.contains('active'));
+  document.getElementById('pbReset').onclick=()=>{document.getElementById('pbScope').value='';document.getElementById('pbExtra').value='';PBS={goal:null};pbRender()};
+  const bar=document.getElementById('pbBar'),out=document.querySelector('.pb-out');let inB=false,outV=false;const upd=()=>bar.classList.toggle('show',!!PBS.goal&&inB&&!outV&&document.getElementById('view-tools').classList.contains('active'));
   if('IntersectionObserver' in window){new IntersectionObserver(e=>{inB=e[0].isIntersecting;upd()}).observe(root.querySelector('.pb-steps'));new IntersectionObserver(e=>{outV=e[0].isIntersecting;upd()}).observe(out)}
   document.getElementById('pbSee').onclick=()=>out.scrollIntoView({behavior:'smooth',block:'center'});
   document.getElementById('pbCp').onclick=()=>document.getElementById('pbCopy').click();
