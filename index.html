@@ -279,7 +279,7 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 
 <section class="section" id="pbi-stores">
   <div class="section-head"><h2 data-ru="Отчёты Power BI для магазина" data-en="Power BI reports for the store">Отчёты Power BI для магазина</h2></div>
-  <div class="tabs" role="tablist"><button class="tab active" data-tab="r-week" data-ru="Неделя магазина" data-en="Store week">Неделя магазина</button><button class="tab" data-tab="r-rank" data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</button><button class="tab" data-tab="r-factor" data-ru="Факторы продаж" data-en="Sales factors">Факторы продаж</button><button class="tab" data-tab="r-ds" data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</button><button class="tab" data-tab="r-pl" data-ru="P&L магазина" data-en="Store P&L">P&L магазина</button></div>
+  <div class="tabs" role="tablist"><button class="tab active" data-tab="r-week" data-ru="Неделя магазина" data-en="Store week">Неделя магазина</button><button class="tab" data-tab="r-rank" data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</button><button class="tab" data-tab="r-factor" data-ru="Факторы продаж" data-en="Sales factors">Факторы продаж</button><button class="tab only-area" data-tab="r-ds" data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</button><button class="tab" data-tab="r-pl" data-ru="P&L магазина" data-en="Store P&L">P&L магазина</button></div>
   <div>
     <article class="approach panel active" id="tab-r-week">
       <span class="approach-tag">RET_Sales_V3 · KPI, Details</span>
@@ -362,7 +362,7 @@ At the end ask me 3 questions: what result I want by next week, what I can chang
 Без причин, оценок и рекомендаций.
 В конце задай мне 3 вопроса: какой результат я хочу к следующей неделе, что могу изменить завтра, как пойму, что сработало.</div></div><div class="rule" data-ru="Отчёт сам раскладывает изменение продаж на трафик, конверсию, UPT и средний чек — это факт, а не догадка." data-en="The report itself splits the sales change into traffic, conversion, UPT and average price — a fact, not a guess.">Отчёт сам раскладывает изменение продаж на трафик, конверсию, UPT и средний чек — это факт, а не догадка.</div>
     </article>
-    <article class="approach sage panel" id="tab-r-ds">
+    <article class="approach sage panel only-area" id="tab-r-ds">
       <span class="approach-tag">RET_DS · STORES</span>
       <h3 data-ru="Магазин на фоне сети" data-en="Store vs the network">Магазин на фоне сети</h3>
       <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_DS → вкладка STORES" data-en="Report RET_DS → STORES tab">Отчёт RET_DS → вкладка STORES</li><li data-ru="Week: Last week, нужная секция" data-en="Week: Last week, the section you need">Week: Last week, нужная секция</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
@@ -389,17 +389,14 @@ No causes, assessments or recommendations.">Открыт отчёт RET_DS, вк
       <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_PL by Store" data-en="Report RET_PL by Store">Отчёт RET_PL by Store</li><li data-ru="В фильтре CC L4 выберите свой магазин" data-en="Select your store in the CC L4 filter">В фильтре CC L4 выберите свой магазин</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
       <div class="prompt"><div class="label"><span data-ru="Промт · P&L" data-en="Prompt · P&L">Промт · P&L</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_PL by Store. Мой магазин в фильтре CC L4: [магазин]. Сценарии и период не меняй. Ничего не выгружай.
 Из таблицы PROFIT & LOSS STATEMENTS выпиши: NET REVENUE, COMMERCIAL GROSS PROFIT, DIRECT COMMERCIAL EXPENSES, CONTRIBUTION MARGIN — Actual-1, Budget, Forecast, Diff F vs B (abs и %), CIR F, CIR B.
-Отдельно: место моего магазина в TOP stores by RUB и TOP stores by CIR.
 Покажи таблицей.
 Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
 Без причин, оценок и рекомендаций." data-en="Report RET_PL by Store is open. My store in the CC L4 filter: [store]. Don’t change scenarios or period. Don’t export anything.
 From the PROFIT & LOSS STATEMENTS table list: NET REVENUE, COMMERCIAL GROSS PROFIT, DIRECT COMMERCIAL EXPENSES, CONTRIBUTION MARGIN — Actual-1, Budget, Forecast, Diff F vs B (abs and %), CIR F, CIR B.
-Separately: my store’s position in TOP stores by RUB and TOP stores by CIR.
 Show as a table.
 For every number state the report page. If data is missing, write “no data” — don’t guess.
 No causes, assessments or recommendations.">Открыт отчёт RET_PL by Store. Мой магазин в фильтре CC L4: [магазин]. Сценарии и период не меняй. Ничего не выгружай.
 Из таблицы PROFIT & LOSS STATEMENTS выпиши: NET REVENUE, COMMERCIAL GROSS PROFIT, DIRECT COMMERCIAL EXPENSES, CONTRIBUTION MARGIN — Actual-1, Budget, Forecast, Diff F vs B (abs и %), CIR F, CIR B.
-Отдельно: место моего магазина в TOP stores by RUB и TOP stores by CIR.
 Покажи таблицей.
 Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
 Без причин, оценок и рекомендаций.</div></div><div class="rule" data-ru="Финансовые данные: доступ есть не у всех. Результат не пересылайте за пределы компании." data-en="Financial data: not everyone has access. Don’t forward the result outside the company.">Финансовые данные: доступ есть не у всех. Результат не пересылайте за пределы компании.</div>
@@ -408,10 +405,78 @@ No causes, assessments or recommendations.">Открыт отчёт RET_PL by St
 </section>
 
 <section class="section" id="where">
-  <div class="section-head"><h2 data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</h2><p class="lead" data-ru="Не про план и не про гонку. Про то, куда хочется прийти — и на что можно опереться по дороге." data-en="Not about the plan or a race. About where you want to get to — and what you can lean on along the way.">Не про план и не про гонку. Про то, куда хочется прийти — и на что можно опереться по дороге.</p></div>
-  <div class="tabs" role="tablist"><button class="tab only-store active" data-tab="w1" data-ru="1 · Где я хочу быть" data-en="1 · Where I want to be">1 · Где я хочу быть</button><button class="tab only-store" data-tab="w2" data-ru="2 · Где я сейчас" data-en="2 · Where I am now">2 · Где я сейчас</button><button class="tab only-area active" data-tab="w1-a" data-ru="1 · Где я хочу быть" data-en="1 · Where I want to be">1 · Где я хочу быть</button><button class="tab only-area" data-tab="w2-a" data-ru="2 · Где я сейчас" data-en="2 · Where I am now">2 · Где я сейчас</button></div>
+  <div class="section-head"><h2 data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</h2><p class="lead" data-ru="Не про план и не про гонку. От большой мечты — к тому, где хочется быть через год, и к тому, на что можно опереться уже сейчас." data-en="Not about the plan or a race. From a big dream — to where you want to be in a year, and to what you can lean on right now.">Не про план и не про гонку. От большой мечты — к тому, где хочется быть через год, и к тому, на что можно опереться уже сейчас.</p></div>
+  <div class="tabs" role="tablist"><button class="tab only-store active" data-tab="w0" data-ru="Большая мечта" data-en="The big dream">Большая мечта</button><button class="tab only-area active" data-tab="w0-a" data-ru="Большая мечта" data-en="The big dream">Большая мечта</button><button class="tab only-store" data-tab="w1" data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</button><button class="tab only-store" data-tab="w2" data-ru="Где я сейчас" data-en="Where I am now">Где я сейчас</button><button class="tab only-area" data-tab="w1-a" data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</button><button class="tab only-area" data-tab="w2-a" data-ru="Где я сейчас" data-en="Where I am now">Где я сейчас</button></div>
   <div>
-    <article class="approach panel only-store active" id="tab-w1">
+    <article class="approach panel only-store active" id="tab-w0">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Большая мечта" data-en="The big dream">Большая мечта</h3>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Найдите спокойные 20 минут — это разговор, а не задача" data-en="Find a quiet 20 minutes — this is a conversation, not a task">Найдите спокойные 20 минут — это разговор, а не задача</li><li data-ru="Вставьте промт и отвечайте так, как есть" data-en="Paste the prompt and answer as it is">Вставьте промт и отвечайте так, как есть</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · разговор о мечте" data-en="Prompt · conversation about the dream">Промт · разговор о мечте</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
+Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
+Вопросы:
+1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
+2. Что в этой мечте для тебя самое главное? Почему она важна?
+3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
+4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
+5. Чем работа в магазине может приблизить тебя к ней?
+После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
+Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись." data-en="Help me talk about my big dream — without deadlines and without asking “is it realistic”.
+Rules: ask one question at a time and wait for my answer. Don’t judge the dream, don’t offer your own and don’t turn it into a plan unless I want to. Only questions and my words.
+Questions:
+1. If nothing held you back — what is your big dream? About work, about yourself, about what you want to create.
+2. What matters most to you in this dream? Why is it important?
+3. How will you know it has come true? What will you see and feel?
+4. What small part of this dream is already in your life or work now?
+5. How can your work in the store bring you closer to it?
+After my answers, sum up my dream in 2–3 sentences in my words and, separately, what matters most to me in it.
+Only then ask whether I want to put it on a timeline. If yes — help me choose one step for the coming month and one milestone for the year. If not — just stop.">Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
+Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
+Вопросы:
+1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
+2. Что в этой мечте для тебя самое главное? Почему она важна?
+3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
+4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
+5. Чем работа в магазине может приблизить тебя к ней?
+После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
+Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись.</div></div>
+      <div class="rule" data-ru="Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша." data-en="No deadlines. The dream doesn’t have to be “work-related” or “realistic” — it is simply yours.">Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша.</div>
+    </article>
+    <article class="approach panel only-area active" id="tab-w0-a">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Большая мечта" data-en="The big dream">Большая мечта</h3>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Найдите спокойные 20 минут — это разговор, а не задача" data-en="Find a quiet 20 minutes — this is a conversation, not a task">Найдите спокойные 20 минут — это разговор, а не задача</li><li data-ru="Вставьте промт и отвечайте так, как есть" data-en="Paste the prompt and answer as it is">Вставьте промт и отвечайте так, как есть</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · разговор о мечте" data-en="Prompt · conversation about the dream">Промт · разговор о мечте</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
+Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
+Вопросы:
+1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
+2. Что в этой мечте для тебя самое главное? Почему она важна?
+3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
+4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
+5. Чем работа с зоной может приблизить тебя к ней?
+После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
+Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись." data-en="Help me talk about my big dream — without deadlines and without asking “is it realistic”.
+Rules: ask one question at a time and wait for my answer. Don’t judge the dream, don’t offer your own and don’t turn it into a plan unless I want to. Only questions and my words.
+Questions:
+1. If nothing held you back — what is your big dream? About work, about yourself, about what you want to create.
+2. What matters most to you in this dream? Why is it important?
+3. How will you know it has come true? What will you see and feel?
+4. What small part of this dream is already in your life or work now?
+5. How can your work with the area bring you closer to it?
+After my answers, sum up my dream in 2–3 sentences in my words and, separately, what matters most to me in it.
+Only then ask whether I want to put it on a timeline. If yes — help me choose one step for the coming month and one milestone for the year. If not — just stop.">Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
+Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
+Вопросы:
+1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
+2. Что в этой мечте для тебя самое главное? Почему она важна?
+3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
+4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
+5. Чем работа с зоной может приблизить тебя к ней?
+После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
+Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись.</div></div>
+      <div class="rule" data-ru="Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша." data-en="No deadlines. The dream doesn’t have to be “work-related” or “realistic” — it is simply yours.">Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша.</div>
+    </article>
+    <article class="approach panel only-store" id="tab-w1">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
       <h3 data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</h3>
       <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Вставьте промт и отвечайте на вопросы честно и своими словами" data-en="Paste the prompt and answer the questions honestly, in your own words">Вставьте промт и отвечайте на вопросы честно и своими словами</li><li data-ru="Сохраните итог — он понадобится во втором шаге" data-en="Save the result — you will need it in step two">Сохраните итог — он понадобится во втором шаге</li></ol>
@@ -453,40 +518,40 @@ At the end ask which small step I will start with this week.">Помоги мн�
     <article class="approach sage panel only-store" id="tab-w2">
       <span class="approach-tag" data-ru="Chrome · Power BI" data-en="Chrome · Power BI">Chrome · Power BI</span>
       <h3 data-ru="Где я сейчас" data-en="Where I am now">Где я сейчас</h3>
-      <ol class="steps-mini"><li data-ru="Откройте отчёт RET_Sales_V3 или RET_DS в Chrome" data-en="Open the RET_Sales_V3 or RET_DS report in Chrome">Откройте отчёт RET_Sales_V3 или RET_DS в Chrome</li><li data-ru="Нажмите значок Claude" data-en="Click the Claude icon">Нажмите значок Claude</li><li data-ru="Вставьте промт и итог первого разговора" data-en="Paste the prompt and the result of the first conversation">Вставьте промт и итог первого разговора</li></ol>
+      <ol class="steps-mini"><li data-ru="Откройте отчёт RET_Sales_V3 в Chrome" data-en="Open the RET_Sales_V3 report in Chrome">Откройте отчёт RET_Sales_V3 в Chrome</li><li data-ru="Нажмите значок Claude" data-en="Click the Claude icon">Нажмите значок Claude</li><li data-ru="Вставьте промт и итог первого разговора" data-en="Paste the prompt and the result of the first conversation">Вставьте промт и итог первого разговора</li></ol>
       <div class="prompt"><div class="label"><span data-ru="Промт · факты" data-en="Prompt · facts">Промт · факты</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Где я хочу быть через год: [вставьте из первого разговора].
 Показатели, по которым я смотрю движение: [например: конверсия, UPT].
 Мой магазин: [магазин]. Можно переключать страницы и фильтры отчёта. Ничего не выгружай и не меняй настройки.
 Собери факты:
 1. Где мой магазин сейчас по этим показателям.
 2. Лучший результат моего магазина за последние 12 месяцев — когда и сколько.
-3. Магазины сети с самыми высокими значениями этих показателей — к кому можно сходить за опытом.
+3. Лучшая неделя и лучшая секция моего магазина по этим показателям — на что можно опереться.
 4. Сколько отделяет текущее значение от того, где я хочу быть.
 Покажи таблицей и укажи страницу отчёта для каждой цифры.
 Не оценивай цель и не предлагай, как её достичь.
-В конце задай мне 3 вопроса: что у нас получалось в лучший месяц, у кого из коллег я спрошу про их опыт, какой первый шаг сделаю с командой." data-en="Where I want to be in a year: [paste from the first conversation].
+В конце задай мне 3 вопроса: что у нас получалось в лучший месяц, что из этого можно повторить, какой первый шаг сделаю с командой." data-en="Where I want to be in a year: [paste from the first conversation].
 Metrics I use to see progress: [e.g. conversion, UPT].
 My store: [store]. You may switch report pages and filters. Don’t export anything or change settings.
 Collect the facts:
 1. Where my store is now on these metrics.
 2. My store’s best result in the last 12 months — when and how much.
-3. Stores in the network with the highest values of these metrics — who I can learn from.
+3. My store’s best week and best section on these metrics — what we can build on.
 4. How far the current value is from where I want to be.
 Show as a table and state the report page for every number.
 Don’t judge the goal or suggest how to reach it.
-At the end ask me 3 questions: what worked in our best month, which colleague I will ask about their experience, what first step I will take with the team.">Где я хочу быть через год: [вставьте из первого разговора].
+At the end ask me 3 questions: what worked in our best month, what of it can be repeated, what first step I will take with the team.">Где я хочу быть через год: [вставьте из первого разговора].
 Показатели, по которым я смотрю движение: [например: конверсия, UPT].
 Мой магазин: [магазин]. Можно переключать страницы и фильтры отчёта. Ничего не выгружай и не меняй настройки.
 Собери факты:
 1. Где мой магазин сейчас по этим показателям.
 2. Лучший результат моего магазина за последние 12 месяцев — когда и сколько.
-3. Магазины сети с самыми высокими значениями этих показателей — к кому можно сходить за опытом.
+3. Лучшая неделя и лучшая секция моего магазина по этим показателям — на что можно опереться.
 4. Сколько отделяет текущее значение от того, где я хочу быть.
 Покажи таблицей и укажи страницу отчёта для каждой цифры.
 Не оценивай цель и не предлагай, как её достичь.
-В конце задай мне 3 вопроса: что у нас получалось в лучший месяц, у кого из коллег я спрошу про их опыт, какой первый шаг сделаю с командой.</div></div>
+В конце задай мне 3 вопроса: что у нас получалось в лучший месяц, что из этого можно повторить, какой первый шаг сделаю с командой.</div></div>
     </article>
-    <article class="approach panel only-area active" id="tab-w1-a">
+    <article class="approach panel only-area" id="tab-w1-a">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
       <h3 data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</h3>
       <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Вставьте промт и отвечайте на вопросы честно и своими словами" data-en="Paste the prompt and answer the questions honestly, in your own words">Вставьте промт и отвечайте на вопросы честно и своими словами</li><li data-ru="Сохраните итог — он понадобится во втором шаге" data-en="Save the result — you will need it in step two">Сохраните итог — он понадобится во втором шаге</li></ol>
