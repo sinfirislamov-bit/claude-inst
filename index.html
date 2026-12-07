@@ -294,7 +294,7 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Подготовить" data-en="Prepare">Подготовить</div>
-  <div class="tiles"><button class="tile only-area" data-go="task/deck"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/deck-s"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile" data-go="task/minutes"><b data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-area" data-go="task/collection"><b data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/collection-s"><b data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button></div>
+  <div class="tiles"><button class="tile only-area" data-go="task/deck"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/deck-s"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile" data-go="task/minutes"><b data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-area" data-go="task/collection"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/collection-s"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button></div>
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Подумать о будущем" data-en="Think about the future">Подумать о будущем</div>
@@ -740,37 +740,73 @@ No assessments.">Вот мои заметки со встречи: [вставь
 <div class="task-page only-area" id="task-collection">
     <article class="approach only-area" id="tab-collection">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</h3>
+      <h3 data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</h3>
       <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы по новой коллекции" data-en="Attach the new collection materials">Прикрепите материалы по новой коллекции</li><li data-ru="Вставьте промт" data-en="Paste the prompt">Вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · шпаргалка для команд магазинов" data-en="Prompt · cheat sheet for store teams">Промт · шпаргалка для команд магазинов</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команд магазинов на одну страницу — её можно разослать директорам зоны.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя." data-en="Here are the new collection materials: [attach].
-Make a one-page cheat sheet for store teams that can be sent to the area directors.
-Table: model — composition — care — what to pair it with.
-Only what is in the materials, don’t add anything of your own.">Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команд магазинов на одну страницу — её можно разослать директорам зоны.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя.</div></div>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы: файл, презентацию, письмо или текст" data-en="Attach the materials: a file, deck, email or text">Прикрепите материалы: файл, презентацию, письмо или текст</li><li data-ru="Впишите тему и для кого памятка, вставьте промт" data-en="Fill in the topic and audience, paste the prompt">Впишите тему и для кого памятка, вставьте промт</li><li data-ru="Проверьте памятку перед тем, как отправить команде" data-en="Check the memo before sending it to the team">Проверьте памятку перед тем, как отправить команде</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · памятка" data-en="Prompt · memo">Промт · памятка</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы: [прикрепите файл или вставьте текст].
+Тема памятки: [например: новая коллекция, стандарт сервиса, правила акции, новый процесс].
+Для кого: [например: продавцы-консультанты, кассиры, новые сотрудники].
+Сделай памятку на одну страницу для команд магазинов — её разошлю директорам зоны:
+1. Главное — 5–7 коротких пунктов.
+2. Если есть что сравнить (модели, условия, варианты) — таблица.
+3. Что делать и чего не делать — два коротких списка.
+4. 3–5 частых вопросов покупателей или сотрудников с ответами из материалов.
+Пиши простыми короткими фразами, без канцелярита.
+Только то, что есть в материалах, ничего не добавляй от себя. Если чего-то не хватает — в конце перечисли вопросы, которые нужно уточнить." data-en="Here are the materials: [attach a file or paste text].
+Topic of the memo: [e.g. new collection, service standard, promotion rules, new process].
+Audience: [e.g. sales consultants, cashiers, new staff].
+Make a one-page memo for store teams — I will send it to the area directors:
+1. The key points — 5–7 short bullets.
+2. If there is something to compare (models, terms, options) — a table.
+3. What to do and what not to do — two short lists.
+4. 3–5 frequent questions from customers or staff with answers from the materials.
+Use simple short sentences, no jargon.
+Only what is in the materials, don’t add anything of your own. If something is missing, list the questions to clarify at the end.">Вот материалы: [прикрепите файл или вставьте текст].
+Тема памятки: [например: новая коллекция, стандарт сервиса, правила акции, новый процесс].
+Для кого: [например: продавцы-консультанты, кассиры, новые сотрудники].
+Сделай памятку на одну страницу для команд магазинов — её разошлю директорам зоны:
+1. Главное — 5–7 коротких пунктов.
+2. Если есть что сравнить (модели, условия, варианты) — таблица.
+3. Что делать и чего не делать — два коротких списка.
+4. 3–5 частых вопросов покупателей или сотрудников с ответами из материалов.
+Пиши простыми короткими фразами, без канцелярита.
+Только то, что есть в материалах, ничего не добавляй от себя. Если чего-то не хватает — в конце перечисли вопросы, которые нужно уточнить.</div></div><div class="rule" data-ru="Подходит для любой темы: коллекция, акция, стандарт сервиса, новый процесс." data-en="Works for any topic: collection, promotion, service standard, new process.">Подходит для любой темы: коллекция, акция, стандарт сервиса, новый процесс.</div>
     </article>
 </div>
 <div class="task-page only-store" id="task-collection-s">
     <article class="approach only-store" id="tab-collection-s">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</h3>
+      <h3 data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</h3>
       <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы по новой коллекции" data-en="Attach the new collection materials">Прикрепите материалы по новой коллекции</li><li data-ru="Вставьте промт" data-en="Paste the prompt">Вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · шпаргалка для команды" data-en="Prompt · cheat sheet for the team">Промт · шпаргалка для команды</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команды магазина на одну страницу.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя." data-en="Here are the new collection materials: [attach].
-Make a one-page cheat sheet for the store team.
-Table: model — composition — care — what to pair it with.
-Only what is in the materials, don’t add anything of your own.">Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команды магазина на одну страницу.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя.</div></div>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы: файл, презентацию, письмо или текст" data-en="Attach the materials: a file, deck, email or text">Прикрепите материалы: файл, презентацию, письмо или текст</li><li data-ru="Впишите тему и для кого памятка, вставьте промт" data-en="Fill in the topic and audience, paste the prompt">Впишите тему и для кого памятка, вставьте промт</li><li data-ru="Проверьте памятку перед тем, как отправить команде" data-en="Check the memo before sending it to the team">Проверьте памятку перед тем, как отправить команде</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · памятка" data-en="Prompt · memo">Промт · памятка</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы: [прикрепите файл или вставьте текст].
+Тема памятки: [например: новая коллекция, стандарт сервиса, правила акции, новый процесс].
+Для кого: [например: продавцы-консультанты, кассиры, новые сотрудники].
+Сделай памятку на одну страницу для команды магазина:
+1. Главное — 5–7 коротких пунктов.
+2. Если есть что сравнить (модели, условия, варианты) — таблица.
+3. Что делать и чего не делать — два коротких списка.
+4. 3–5 частых вопросов покупателей или сотрудников с ответами из материалов.
+Пиши простыми короткими фразами, без канцелярита.
+Только то, что есть в материалах, ничего не добавляй от себя. Если чего-то не хватает — в конце перечисли вопросы, которые нужно уточнить." data-en="Here are the materials: [attach a file or paste text].
+Topic of the memo: [e.g. new collection, service standard, promotion rules, new process].
+Audience: [e.g. sales consultants, cashiers, new staff].
+Make a one-page memo for the store team:
+1. The key points — 5–7 short bullets.
+2. If there is something to compare (models, terms, options) — a table.
+3. What to do and what not to do — two short lists.
+4. 3–5 frequent questions from customers or staff with answers from the materials.
+Use simple short sentences, no jargon.
+Only what is in the materials, don’t add anything of your own. If something is missing, list the questions to clarify at the end.">Вот материалы: [прикрепите файл или вставьте текст].
+Тема памятки: [например: новая коллекция, стандарт сервиса, правила акции, новый процесс].
+Для кого: [например: продавцы-консультанты, кассиры, новые сотрудники].
+Сделай памятку на одну страницу для команды магазина:
+1. Главное — 5–7 коротких пунктов.
+2. Если есть что сравнить (модели, условия, варианты) — таблица.
+3. Что делать и чего не делать — два коротких списка.
+4. 3–5 частых вопросов покупателей или сотрудников с ответами из материалов.
+Пиши простыми короткими фразами, без канцелярита.
+Только то, что есть в материалах, ничего не добавляй от себя. Если чего-то не хватает — в конце перечисли вопросы, которые нужно уточнить.</div></div><div class="rule" data-ru="Подходит для любой темы: коллекция, акция, стандарт сервиса, новый процесс." data-en="Works for any topic: collection, promotion, service standard, new process.">Подходит для любой темы: коллекция, акция, стандарт сервиса, новый процесс.</div>
     </article>
 </div>
 <div class="task-page only-store" id="task-future">
