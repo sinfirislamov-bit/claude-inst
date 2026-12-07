@@ -181,6 +181,39 @@ body.locked .gate{display:flex}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .exit{border:0;background:transparent;color:var(--muted);font-size:13px;padding:8px 6px}
+/* layout v2 */
+.group{margin-top:26px}
+.group-title{font-size:13px;color:var(--muted);margin:0 4px 10px;letter-spacing:.02em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:0;background:var(--card);border-radius:22px;padding:18px;text-align:left;color:var(--ink);cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-height:96px;transition:transform .2s var(--ease),box-shadow .25s var(--ease),background .25s}
+.tile b{font-weight:500;font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.tile span{font-size:13px;color:var(--muted);margin-top:auto}
+.tile.wide{grid-column:1/-1;min-height:0}
+.tile.own{background:transparent;box-shadow:none;border:1.5px dashed rgba(38,37,34,.25)}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(76,82,56,.14)}.tile.own:hover{background:var(--white)}}
+.tile:active{transform:scale(.97)}
+.banner{margin-top:20px;background:var(--yellow-soft);border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+.banner.hide{display:none}
+.banner-actions{display:flex;gap:6px}
+.banner button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;font-size:14px}
+.banner button.ghost{background:rgba(255,255,255,.6);color:var(--ink)}
+.task-page{display:none;gap:14px}
+.task-page.active{display:grid;animation:viewIn .4s var(--ease)}
+.step-label{font-size:13px;color:var(--muted);margin:10px 4px -6px}
+.view .back{margin-bottom:16px}
+.bottomnav{display:none}
+.bottomnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .views{display:none!important}
+  .bottomnav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(236,238,230,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 0;border-radius:14px}
+  .bottomnav button.active{color:var(--ink);background:var(--white)}
+  .wrap{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+  .pb-bar{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+  .tile{padding:14px;min-height:84px;border-radius:20px}.tile b{font-size:15px}
+  .banner{font-size:14px}
+}
 footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 
 @media(max-width:820px){.grid3{grid-template-columns:1fr}.fix{grid-template-columns:1fr}.approaches{grid-template-columns:1fr}.rule{border-radius:20px}.grid4{grid-template-columns:1fr 1fr}}
@@ -234,54 +267,73 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 </div>
 <div class="wrap">
 <header class="topbar">
-  <div class="brand" data-view="tools" role="button" tabindex="0" style="cursor:pointer"><span class="brand-mark"></span><span class="only-area">Claude · Area Team</span><span class="only-store" data-ru="Claude · Магазин" data-en="Claude · Store">Claude · Магазин</span></div>
-  <nav class="views"><button class="pillbtn" data-view="install" data-ru="Установка" data-en="Install">Установка</button><button class="pillbtn" data-view="guide" data-ru="Как пользоваться" data-en="How to use">Как пользоваться</button></nav>
+  <div class="brand" data-go="" role="button" tabindex="0" style="cursor:pointer"><span class="brand-mark"></span><span class="only-area">Claude · Area Team</span><span class="only-store" data-ru="Claude · Магазин" data-en="Claude · Store">Claude · Магазин</span></div>
+  <nav class="views"><button class="pillbtn" data-go="" data-nav="home" data-ru="Задачи" data-en="Tasks">Задачи</button><button class="pillbtn" data-go="builder" data-nav="builder" data-ru="Конструктор" data-en="Builder">Конструктор</button><button class="pillbtn" data-go="learn" data-nav="learn" data-ru="Обучение" data-en="Learning">Обучение</button></nav>
   <div class="langs"><button class="exit" id="exitBtn" data-ru="Сменить доступ" data-en="Switch access">Сменить доступ</button><button class="pillbtn active" id="langRu">RU</button><button class="pillbtn" id="langEn">EN</button></div>
 </header>
 
-<div class="view active" id="view-tools">
+<div class="view active" id="view-home">
 <section class="titleblock">
-  <h1 data-ru="Инструкции" data-en="Instructions">Инструкции</h1>
-  <p data-ru="Готовые промты для работы с Claude: открыть, вставить, получить результат." data-en="Ready-made prompts for working with Claude: open, paste, get the result.">Готовые промты для работы с Claude: открыть, вставить, получить результат.</p>
+  <h1 data-ru="Что хотите сделать?" data-en="What do you want to do?">Что хотите сделать?</h1>
+  <p data-ru="Выберите задачу — внутри шаги и готовый промт." data-en="Pick a task — inside are the steps and a ready prompt.">Выберите задачу — внутри шаги и готовый промт.</p>
 </section>
-
-<section class="section" style="margin-top:28px">
-  <div class="section-head"><h2 data-ru="Как составить любой промт" data-en="How to write any prompt">Как составить любой промт</h2></div>
-  <div class="composer"><div class="label" data-ru="Промт собирается" data-en="Prompt being built">Промт собирается</div><div class="ctext" id="ctext"></div></div>
-  <div class="grid4"><div data-step="1"><span class="n">01</span><b data-ru="Где и за какой период" data-en="Where and what period">Где и за какой период</b><span data-ru="«в этом отчёте за прошлую неделю»" data-en="“in this report for last week”">«в этом отчёте за прошлую неделю»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Без рамки Claude возьмёт не ту страницу или данные за весь год. Чёткие границы — точные цифры." data-en="Without a frame Claude may take the wrong page or a whole year of data. Clear limits mean accurate numbers.">Без рамки Claude возьмёт не ту страницу или данные за весь год. Чёткие границы — точные цифры.</span></p></div><div data-step="2"><span class="n">02</span><b data-ru="Что нельзя делать" data-en="What not to do">Что нельзя делать</b><span data-ru="«ничего не выгружай и не меняй»" data-en="“don’t export or change anything”">«ничего не выгружай и не меняй»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Claude в Chrome умеет нажимать кнопки и отправлять. Запрет защищает от случайного письма, удаления или покупки." data-en="Claude in Chrome can click buttons and send. The restriction protects against an accidental email, deletion or purchase.">Claude в Chrome умеет нажимать кнопки и отправлять. Запрет защищает от случайного письма, удаления или покупки.</span></p></div><div data-step="3"><span class="n">03</span><b data-ru="Что собрать" data-en="What to collect">Что собрать</b><span data-ru="«продажи, план, отклонения»" data-en="“sales, plan, deviations”">«продажи, план, отклонения»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Конкретный список — нужные цифры, а не пересказ всего подряд. Такой результат легко сверить с отчётом." data-en="A specific list gives the numbers you need, not a retelling of everything. It is easy to check against the report.">Конкретный список — нужные цифры, а не пересказ всего подряд. Такой результат легко сверить с отчётом.</span></p></div><div data-step="4"><span class="n">04</span><b data-ru="В каком виде" data-en="In what format">В каком виде</b><span data-ru="«таблицей, без выводов»" data-en="“as a table, no conclusions”">«таблицей, без выводов»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Таблицу легко проверить и вставить в отчёт. «Без выводов» — чтобы решение оставалось за вами." data-en="A table is easy to check and paste into a report. “No conclusions” keeps the decision with you.">Таблицу легко проверить и вставить в отчёт. «Без выводов» — чтобы решение оставалось за вами.</span></p></div></div>
-  <div class="rule" data-ru="Хороший промт = где + что нельзя + что собрать + в каком виде." data-en="A good prompt = where + what not to do + what to collect + in what format.">Хороший промт = где + что нельзя + что собрать + в каком виде.</div>
-  <div class="approaches trust" style="margin-top:12px">
-    <article class="approach"><span class="approach-tag" data-ru="Почему без выводов" data-en="Why no conclusions">Почему без выводов</span><h3 data-ru="Цифрам — да, выводам — нет" data-en="Trust numbers, not conclusions">Цифрам — да, выводам — нет</h3><ul><li data-ru="Claude не знает контекста: акций, погоды, ремонта, смены персонала. Это знаете вы." data-en="Claude doesn’t know the context: promotions, weather, renovation, staff changes. You do.">Claude не знает контекста: акций, погоды, ремонта, смены персонала. Это знаете вы.</li><li data-ru="Он может ошибиться при чтении страницы: пропустить строку, не тот фильтр, неверно посчитать среднее." data-en="It can misread a page: skip a row, use the wrong filter, miscalculate an average.">Он может ошибиться при чтении страницы: пропустить строку, не тот фильтр, неверно посчитать среднее.</li><li data-ru="Неверный вывод звучит так же уверенно, как верный." data-en="A wrong conclusion sounds just as confident as a right one.">Неверный вывод звучит так же уверенно, как верный.</li><li data-ru="Решение и ответственность — ваши. Свой вывод вы сможете объяснить команде." data-en="The decision and responsibility are yours. You can explain your own conclusion to the team.">Решение и ответственность — ваши. Свой вывод вы сможете объяснить команде.</li></ul></article>
-    <article class="approach sage"><span class="approach-tag" data-ru="Как проверять" data-en="How to check">Как проверять</span><h3 data-ru="Доверяй, но сверяй" data-en="Trust, but verify">Доверяй, но сверяй</h3><ul><li data-ru="Сверьте 2–3 ключевые цифры с отчётом." data-en="Check 2–3 key numbers against the report.">Сверьте 2–3 ключевые цифры с отчётом.</li><li data-ru="Просите указывать источник каждой цифры: страница, фильтр, период." data-en="Ask for the source of every number: page, filter, period.">Просите указывать источник каждой цифры: страница, фильтр, период.</li><li data-ru="Если данных нет — пусть пишет «нет данных», а не угадывает." data-en="If data is missing, it should say “no data” rather than guess.">Если данных нет — пусть пишет «нет данных», а не угадывает.</li><li data-ru="Что-то выглядит странно — откройте источник и посмотрите сами." data-en="If something looks odd, open the source and look yourself.">Что-то выглядит странно — откройте источник и посмотрите сами.</li></ul></article>
-  </div>
+<div class="banner" id="installBanner"><span data-ru="Сначала установите расширение Claude в Chrome" data-en="First install the Claude extension in Chrome">Сначала установите расширение Claude в Chrome</span><span class="banner-actions"><button data-go="install" data-ru="Как установить" data-en="How to install">Как установить</button><button class="ghost" data-installed data-ru="Уже установлено" data-en="Already installed">Уже установлено</button></span></div>
+<section class="section group">
+  <div class="group-title" data-ru="Разобраться в цифрах" data-en="Make sense of the numbers">Разобраться в цифрах</div>
+  <div class="tiles"><button class="tile only-area" data-go="task/pbi"><b data-ru="Обзор зоны" data-en="Area review">Обзор зоны</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-week"><b data-ru="Неделя магазина" data-en="Store week">Неделя магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-rank"><b data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-factor"><b data-ru="Из чего продажи" data-en="What made up sales">Из чего продажи</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-area" data-go="task/r-ds"><b data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-pl"><b data-ru="P&L магазина" data-en="Store P&L">P&L магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button></div>
 </section>
-
-<section class="section" id="builder">
-  <div class="section-head"><h2 data-ru="Конструктор промта" data-en="Prompt builder">Конструктор промта</h2></div>
-  <div class="pb">
-    <div class="pb-steps">
-      <div class="pb-step pb-goal" data-part="0"><span class="n">01</span><h4 data-ru="Что хотите получить в итоге?" data-en="What do you want to get in the end?">Что хотите получить в итоге?</h4><div class="chips" id="pbGoal"></div><div class="pb-hint" id="pbHint"></div></div>
-      <div class="pb-rest" id="pbRest">
-      <div class="pb-step" data-part="1"><span class="n">02</span><h4 data-ru="Где и за какой период" data-en="Where and what period">Где и за какой период</h4>
-        <div class="chips" id="pbSource"></div>
-        <div class="pb-sub" data-ru="Период" data-en="Period">Период</div><div class="chips" id="pbPeriod"></div>
-        <div class="pb-sub" data-ru="Уточнение (необязательно)" data-en="Details (optional)">Уточнение (необязательно)</div><input type="text" id="pbScope" data-ph-ru="например: магазины зоны, категория «Пальто»" data-ph-en="e.g. area stores, “Coats” category" data-ph-store-ru="например: секция WOMAN, категория «Пальто»" data-ph-store-en="e.g. WOMAN section, “Coats” category" placeholder="например: магазины зоны, категория «Пальто»"></div>
-      <div class="pb-step" data-part="2"><span class="n">03</span><h4 data-ru="Что нельзя делать" data-en="What not to do">Что нельзя делать</h4><div class="chips" id="pbDont"></div></div>
-      <div class="pb-step" data-part="3"><span class="n">04</span><h4 data-ru="Что собрать" data-en="What to collect">Что собрать</h4><div class="chips" id="pbCollect"></div>
-        <div class="pb-sub" data-ru="Своё (необязательно)" data-en="Your own (optional)">Своё (необязательно)</div><input type="text" id="pbExtra" data-ph-ru="например: отдельно по каждому магазину" data-ph-en="e.g. separately for each store" placeholder="например: отдельно по каждому магазину"></div>
-      <div class="pb-step" data-part="4"><span class="n">05</span><h4 data-ru="Дополнительно" data-en="Extras">Дополнительно</h4><div class="chips" id="pbExtras"></div></div>
-      </div>
-    </div>
-    <div class="pb-out"><div class="label"><span data-ru="Ваш промт" data-en="Your prompt">Ваш промт</span><button class="copy" id="pbCopy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="pb-text" id="pbText"></div><button class="pb-reset" id="pbReset" data-ru="Сбросить" data-en="Reset">Сбросить</button></div>
-  </div>
+<section class="section group">
+  <div class="group-title" data-ru="Покупатели и рынок" data-en="Customers and market">Покупатели и рынок</div>
+  <div class="tiles"><button class="tile only-area" data-go="task/reviews"><b data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</b><span data-ru="2GIS · Google Maps" data-en="2GIS · Google Maps">2GIS · Google Maps</span></button><button class="tile only-store" data-go="task/reviews-s"><b data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</b><span data-ru="2GIS · Google Maps" data-en="2GIS · Google Maps">2GIS · Google Maps</span></button><button class="tile" data-go="task/sites"><b data-ru="Сайты конкурентов" data-en="Competitor sites">Сайты конкурентов</b><span data-ru="Сайт" data-en="Website">Сайт</span></button></div>
 </section>
-<div class="pb-bar" id="pbBar"><span data-ru="Промт готов" data-en="Prompt ready">Промт готов</span><button class="see" id="pbSee" data-ru="Показать" data-en="Show">Показать</button><button class="cp" id="pbCp" data-ru="Копировать" data-en="Copy">Копировать</button></div>
+<section class="section group only-area">
+  <div class="group-title" data-ru="Почта и команда" data-en="Email and team">Почта и команда</div>
+  <div class="tiles"><button class="tile only-area" data-go="task/teams"><b data-ru="Задачи из Teams" data-en="Tasks from Teams">Задачи из Teams</b><span data-ru="Teams" data-en="Teams">Teams</span></button><button class="tile only-area" data-go="task/outlook"><b data-ru="Почта" data-en="Email">Почта</b><span data-ru="Outlook" data-en="Outlook">Outlook</span></button><button class="tile only-area" data-go="task/meet"><b data-ru="Созвон с директорами" data-en="Directors’ call">Созвон с директорами</b><span data-ru="Teams + Power BI" data-en="Teams + Power BI">Teams + Power BI</span></button></div>
+</section>
+<section class="section group">
+  <div class="group-title" data-ru="Подготовить" data-en="Prepare">Подготовить</div>
+  <div class="tiles"><button class="tile only-area" data-go="task/deck"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/deck-s"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile" data-go="task/minutes"><b data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-area" data-go="task/collection"><b data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/collection-s"><b data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button></div>
+</section>
+<section class="section group">
+  <div class="group-title" data-ru="Подумать о будущем" data-en="Think about the future">Подумать о будущем</div>
+  <div class="tiles"><button class="tile only-store wide" data-go="task/future"><b data-ru="Большая мечта → где я сейчас" data-en="Big dream → where I am now">Большая мечта → где я сейчас</b><span data-ru="3 разговора" data-en="3 conversations">3 разговора</span></button><button class="tile only-area wide" data-go="task/future-a"><b data-ru="Большая мечта → где я сейчас" data-en="Big dream → where I am now">Большая мечта → где я сейчас</b><span data-ru="3 разговора" data-en="3 conversations">3 разговора</span></button></div>
+</section>
+<section class="section group">
+  <div class="tiles"><button class="tile own wide" data-go="builder"><b data-ru="+ Собрать свой промт" data-en="+ Build your own prompt">+ Собрать свой промт</b><span data-ru="Конструктор: формат, источник, что собрать" data-en="Builder: format, source, what to collect">Конструктор: формат, источник, что собрать</span></button></div>
+</section>
+</div>
 
-<section class="section" id="pbi-stores">
-  <div class="section-head"><h2 data-ru="Отчёты Power BI для магазина" data-en="Power BI reports for the store">Отчёты Power BI для магазина</h2></div>
-  <div class="tabs" role="tablist"><button class="tab active" data-tab="r-week" data-ru="Неделя магазина" data-en="Store week">Неделя магазина</button><button class="tab" data-tab="r-rank" data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</button><button class="tab" data-tab="r-factor" data-ru="Факторы продаж" data-en="Sales factors">Факторы продаж</button><button class="tab only-area" data-tab="r-ds" data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</button><button class="tab" data-tab="r-pl" data-ru="P&L магазина" data-en="Store P&L">P&L магазина</button></div>
-  <div>
-    <article class="approach panel active" id="tab-r-week">
+<div class="view" id="view-task">
+<button class="back" data-go="" data-ru="← Все задачи" data-en="← All tasks">← Все задачи</button>
+<div class="task-page only-area" id="task-pbi">
+    <article class="approach only-area" id="tab-pbi">
+      <span class="approach-tag" data-ru="Chrome · Power BI" data-en="Chrome · Power BI">Chrome · Power BI</span>
+      <h3 data-ru="Недельный обзор зоны" data-en="Weekly area review">Недельный обзор зоны</h3>
+      
+      <ol class="steps-mini"><li data-ru="Откройте отчёт Power BI в Chrome" data-en="Open the Power BI report in Chrome">Откройте отчёт Power BI в Chrome</li><li data-ru="Выберите магазины своей зоны и прошедшую неделю" data-en="Select your area’s stores and last week">Выберите магазины своей зоны и прошедшую неделю</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · факты недели" data-en="Prompt · facts of the week">Промт · факты недели</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Пройди по страницам этого отчёта. Можно переключать страницы и фильтры магазинов и периода. Ничего не выгружай и не меняй в настройках отчёта.
+Собери таблицу за прошедшую неделю по каждому магазину зоны и итог по зоне: продажи, план, % выполнения, трафик, конверсия, средний чек, UPT, выработка.
+Для каждого показателя: отклонение к плану, к прошлой неделе и к прошлому году.
+Отсортируй магазины по % выполнения плана.
+Отдельно: 3 самых больших отклонения — магазин, показатель, число.
+В конце задай мне 3 вопроса: какой результат по зоне я хочу к следующей неделе, на каком магазине сфокусируюсь и что сделаю вместе с его директором, как пойму, что сработало.
+Не называй причин, не давай оценок и рекомендаций." data-en="Go through the pages of this report. You may switch pages, store and period filters. Don’t export anything or change report settings.
+Build a table for last week for each store in the area plus the area total: sales, plan, % achieved, traffic, conversion, average ticket, UPT, productivity.
+For each metric: deviation vs plan, vs previous week and vs last year.
+Sort stores by % of plan achieved.
+Separately: the 3 largest deviations — store, metric, number.
+At the end ask me 3 questions: what result I want for the area by next week, which store I will focus on and what I will do together with its director, how I will know it worked.
+No causes, no assessments or recommendations.">Пройди по страницам этого отчёта. Можно переключать страницы и фильтры магазинов и периода. Ничего не выгружай и не меняй в настройках отчёта.
+Собери таблицу за прошедшую неделю по каждому магазину зоны и итог по зоне: продажи, план, % выполнения, трафик, конверсия, средний чек, UPT, выработка.
+Для каждого показателя: отклонение к плану, к прошлой неделе и к прошлому году.
+Отсортируй магазины по % выполнения плана.
+Отдельно: 3 самых больших отклонения — магазин, показатель, число.
+В конце задай мне 3 вопроса: какой результат по зоне я хочу к следующей неделе, на каком магазине сфокусируюсь и что сделаю вместе с его директором, как пойму, что сработало.
+Не называй причин, не давай оценок и рекомендаций.</div></div><div class="rule" data-ru="Claude показывает цифры и задаёт вопросы. Выводы и план — ваши." data-en="Claude shows the numbers and asks questions. Conclusions and the plan are yours.">Claude показывает цифры и задаёт вопросы. Выводы и план — ваши.</div>
+    </article>
+</div>
+<div class="task-page" id="task-r-week">
+    <article class="approach" id="tab-r-week">
       <span class="approach-tag">RET_Sales_V3 · KPI, Details</span>
       <h3 data-ru="Неделя магазина" data-en="Store week">Неделя магазина</h3>
       <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_Sales_V3 → страница KPI" data-en="Report RET_Sales_V3 → KPI page">Отчёт RET_Sales_V3 → страница KPI</li><li data-ru="В фильтрах выберите свой магазин (Store)" data-en="Select your store in the filters (Store)">В фильтрах выберите свой магазин (Store)</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
@@ -308,7 +360,9 @@ At the end ask me 3 questions: what result I want by next week, what I can chang
 Без причин, оценок и рекомендаций.
 В конце задай мне 3 вопроса: какой результат я хочу к следующей неделе, что могу изменить завтра, как пойму, что сработало.</div></div><div class="rule" data-ru="MP — план, PY — прошлый год. Performance — выработка." data-en="MP is plan, PY is previous year. Performance is productivity.">MP — план, PY — прошлый год. Performance — выработка.</div>
     </article>
-    <article class="approach sage panel" id="tab-r-rank">
+</div>
+<div class="task-page" id="task-r-rank">
+    <article class="approach sage" id="tab-r-rank">
       <span class="approach-tag">RET_Ranking · COLORWAYS</span>
       <h3 data-ru="Хиты и аутсайдеры магазина" data-en="Store hits and outsiders">Хиты и аутсайдеры магазина</h3>
       <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_Ranking → COLORWAYS → STORE VIEW" data-en="Report RET_Ranking → COLORWAYS → STORE VIEW">Отчёт RET_Ranking → COLORWAYS → STORE VIEW</li><li data-ru="Week: Last week, выберите свой магазин и секцию" data-en="Week: Last week, select your store and section">Week: Last week, выберите свой магазин и секцию</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
@@ -338,7 +392,9 @@ No causes, assessments or recommendations.">Открыт отчёт RET_Ranking,
 Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
 Без причин, оценок и рекомендаций.</div></div><div class="rule" data-ru="Флаги ACTION — готовый список товаров, по которым стоит пройтись в зале." data-en="ACTION flags give a ready list of items to check on the shop floor.">Флаги ACTION — готовый список товаров, по которым стоит пройтись в зале.</div>
     </article>
-    <article class="approach panel" id="tab-r-factor">
+</div>
+<div class="task-page" id="task-r-factor">
+    <article class="approach" id="tab-r-factor">
       <span class="approach-tag">RET_Factor_Analysis</span>
       <h3 data-ru="Из чего сложились продажи" data-en="What made up the sales">Из чего сложились продажи</h3>
       <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_Factor_Analysis" data-en="Report RET_Factor_Analysis">Отчёт RET_Factor_Analysis</li><li data-ru="Выберите неделю и режим Y-1" data-en="Select the week and the Y-1 mode">Выберите неделю и режим Y-1</li><li data-ru="Раскройте свою страну и зону до магазина (кнопка +)" data-en="Expand your country and area down to your store (+ button)">Раскройте свою страну и зону до магазина (кнопка +)</li></ol>
@@ -362,7 +418,9 @@ At the end ask me 3 questions: what result I want by next week, what I can chang
 Без причин, оценок и рекомендаций.
 В конце задай мне 3 вопроса: какой результат я хочу к следующей неделе, что могу изменить завтра, как пойму, что сработало.</div></div><div class="rule" data-ru="Отчёт сам раскладывает изменение продаж на трафик, конверсию, UPT и средний чек — это факт, а не догадка." data-en="The report itself splits the sales change into traffic, conversion, UPT and average price — a fact, not a guess.">Отчёт сам раскладывает изменение продаж на трафик, конверсию, UPT и средний чек — это факт, а не догадка.</div>
     </article>
-    <article class="approach sage panel only-area" id="tab-r-ds">
+</div>
+<div class="task-page only-area" id="task-r-ds">
+    <article class="approach sage only-area" id="tab-r-ds">
       <span class="approach-tag">RET_DS · STORES</span>
       <h3 data-ru="Магазин на фоне сети" data-en="Store vs the network">Магазин на фоне сети</h3>
       <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_DS → вкладка STORES" data-en="Report RET_DS → STORES tab">Отчёт RET_DS → вкладка STORES</li><li data-ru="Week: Last week, нужная секция" data-en="Week: Last week, the section you need">Week: Last week, нужная секция</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
@@ -383,7 +441,9 @@ No causes, assessments or recommendations.">Открыт отчёт RET_DS, вк
 Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
 Без причин, оценок и рекомендаций.</div></div>
     </article>
-    <article class="approach panel" id="tab-r-pl">
+</div>
+<div class="task-page" id="task-r-pl">
+    <article class="approach" id="tab-r-pl">
       <span class="approach-tag">RET_PL by Store</span>
       <h3 data-ru="P&L магазина" data-en="Store P&L">P&L магазина</h3>
       <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL" data-en="Open Power BI → the RETAIL app">Откройте Power BI → приложение RETAIL</li><li data-ru="Отчёт RET_PL by Store" data-en="Report RET_PL by Store">Отчёт RET_PL by Store</li><li data-ru="В фильтре CC L4 выберите свой магазин" data-en="Select your store in the CC L4 filter">В фильтре CC L4 выберите свой магазин</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
@@ -401,14 +461,306 @@ No causes, assessments or recommendations.">Открыт отчёт RET_PL by St
 Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных», не додумывай.
 Без причин, оценок и рекомендаций.</div></div><div class="rule" data-ru="Финансовые данные: доступ есть не у всех. Результат не пересылайте за пределы компании." data-en="Financial data: not everyone has access. Don’t forward the result outside the company.">Финансовые данные: доступ есть не у всех. Результат не пересылайте за пределы компании.</div>
     </article>
-  </div>
-</section>
-
-<section class="section" id="where">
-  <div class="section-head"><h2 data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</h2><p class="lead" data-ru="Не про план и не про гонку. От большой мечты — к тому, где хочется быть через год, и к тому, на что можно опереться уже сейчас." data-en="Not about the plan or a race. From a big dream — to where you want to be in a year, and to what you can lean on right now.">Не про план и не про гонку. От большой мечты — к тому, где хочется быть через год, и к тому, на что можно опереться уже сейчас.</p></div>
-  <div class="tabs" role="tablist"><button class="tab only-store active" data-tab="w0" data-ru="Большая мечта" data-en="The big dream">Большая мечта</button><button class="tab only-area active" data-tab="w0-a" data-ru="Большая мечта" data-en="The big dream">Большая мечта</button><button class="tab only-store" data-tab="w1" data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</button><button class="tab only-store" data-tab="w2" data-ru="Где я сейчас" data-en="Where I am now">Где я сейчас</button><button class="tab only-area" data-tab="w1-a" data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</button><button class="tab only-area" data-tab="w2-a" data-ru="Где я сейчас" data-en="Where I am now">Где я сейчас</button></div>
-  <div>
-    <article class="approach panel only-store active" id="tab-w0">
+</div>
+<div class="task-page only-area" id="task-reviews">
+    <article class="approach only-area" id="tab-reviews">
+      <span class="approach-tag" data-ru="Chrome · 2GIS, Google Maps" data-en="Chrome · 2GIS, Google Maps">Chrome · 2GIS, Google Maps</span>
+      <h3 data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</h3>
+      
+      <ol class="steps-mini"><li data-ru="Откройте страницы магазинов зоны на 2GIS или Google Maps — каждый в своей вкладке" data-en="Open your area stores’ pages on 2GIS or Google Maps — each in its own tab">Откройте страницы магазинов зоны на 2GIS или Google Maps — каждый в своей вкладке</li><li data-ru="На каждой странице откройте раздел с отзывами" data-en="On each page open the reviews section">На каждой странице откройте раздел с отзывами</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · отзывы по темам" data-en="Prompt · reviews by topic">Промт · отзывы по темам</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри отзывы о магазинах в открытых вкладках за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
+Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
+Собери таблицу: магазин × тема — количество отзывов и средняя оценка.
+По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
+Без оценок и выводов." data-en="Review the reviews of the stores in the open tabs for the last 30 days. Don’t write or reply to anything.
+Group them by topic: service, fitting rooms, tills and queues, assortment and sizes, cleanliness, other.
+Build a table: store × topic — number of reviews and average rating.
+For each topic, 1–2 short customer phrasings without author names.
+No assessments or conclusions.">Просмотри отзывы о магазинах в открытых вкладках за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
+Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
+Собери таблицу: магазин × тема — количество отзывов и средняя оценка.
+По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
+Без оценок и выводов.</div></div>
+    </article>
+</div>
+<div class="task-page only-store" id="task-reviews-s">
+    <article class="approach only-store" id="tab-reviews-s">
+      <span class="approach-tag" data-ru="Chrome · 2GIS, Google Maps" data-en="Chrome · 2GIS, Google Maps">Chrome · 2GIS, Google Maps</span>
+      <h3 data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</h3>
+      
+      <ol class="steps-mini"><li data-ru="Откройте страницу своего магазина на 2GIS или Google Maps" data-en="Open your store’s page on 2GIS or Google Maps">Откройте страницу своего магазина на 2GIS или Google Maps</li><li data-ru="Откройте раздел с отзывами" data-en="Open the reviews section">Откройте раздел с отзывами</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · отзывы по темам" data-en="Prompt · reviews by topic">Промт · отзывы по темам</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри отзывы о магазине на этой странице за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
+Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
+По каждой теме: количество отзывов и средняя оценка.
+По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
+Без оценок и выводов." data-en="Review the reviews of the store on this page for the last 30 days. Don’t write or reply to anything.
+Group them by topic: service, fitting rooms, tills and queues, assortment and sizes, cleanliness, other.
+For each topic: number of reviews and average rating.
+For each topic, 1–2 short customer phrasings without author names.
+No assessments or conclusions.">Просмотри отзывы о магазине на этой странице за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
+Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
+По каждой теме: количество отзывов и средняя оценка.
+По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
+Без оценок и выводов.</div></div>
+    </article>
+</div>
+<div class="task-page" id="task-sites">
+    <article class="approach" id="tab-sites">
+      <span class="approach-tag" data-ru="Любой сайт" data-en="Any website">Любой сайт</span>
+      <h3 data-ru="Анализ сайтов конкурентов" data-en="Analysing competitor sites">Анализ сайтов конкурентов</h3>
+      <ol class="steps-mini"><li data-ru="Откройте сайт конкурента в Chrome" data-en="Open the competitor’s site in Chrome">Откройте сайт конкурента в Chrome</li><li data-ru="Перейдите в нужную категорию, например «Женщины → Пальто»" data-en="Go to the category you need, e.g. “Women → Coats”">Перейдите в нужную категорию, например «Женщины → Пальто»</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · цены, ассортимент, состав" data-en="Prompt · prices, assortment, composition">Промт · цены, ассортимент, состав</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри все товары в этой категории, прокрути страницу до конца.
+Открой карточку каждого товара: возьми цену, старую цену (если есть), цвета и состав. Затем вернись к списку.
+Ничего не добавляй в корзину и не входи в аккаунт.
+Собери таблицу: название — цена — старая цена — цвета — состав.
+Отдельно посчитай: сколько всего моделей, минимальная, средняя и максимальная цена, сколько товаров со скидкой, какие материалы встречаются чаще всего (по числу моделей).
+Только данные с сайта, без оценок и выводов." data-en="Review all products in this category, scroll the page to the end.
+Open each product card: take the price, old price (if any), colours and composition. Then go back to the list.
+Don’t add anything to the cart or sign in.
+Build a table: name — price — old price — colours — composition.
+Separately count: total number of models, minimum, average and maximum price, how many items are discounted, which materials appear most often (by number of models).
+Only data from the site, no assessments or conclusions.">Просмотри все товары в этой категории, прокрути страницу до конца.
+Открой карточку каждого товара: возьми цену, старую цену (если есть), цвета и состав. Затем вернись к списку.
+Ничего не добавляй в корзину и не входи в аккаунт.
+Собери таблицу: название — цена — старая цена — цвета — состав.
+Отдельно посчитай: сколько всего моделей, минимальная, средняя и максимальная цена, сколько товаров со скидкой, какие материалы встречаются чаще всего (по числу моделей).
+Только данные с сайта, без оценок и выводов.</div></div><div class="prompt"><div class="label"><span data-ru="Промт · сравнение с нами" data-en="Prompt · comparison with us">Промт · сравнение с нами</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открой эту же категорию на двух сайтах: [сайт 1] и [сайт 2]. Можно переходить в карточки товаров. Ничего не покупай и не входи в аккаунт.
+Собери таблицу по каждому сайту: количество моделей — минимальная, средняя, максимальная цена — доля товаров со скидкой — основные материалы по составу.
+Только данные с сайтов, без оценок и выводов." data-en="Open the same category on two sites: [site 1] and [site 2]. You may open product cards. Don’t buy anything or sign in.
+Build a table for each site: number of models — minimum, average, maximum price — share of discounted items — main materials by composition.
+Only data from the sites, no assessments or conclusions.">Открой эту же категорию на двух сайтах: [сайт 1] и [сайт 2]. Можно переходить в карточки товаров. Ничего не покупай и не входи в аккаунт.
+Собери таблицу по каждому сайту: количество моделей — минимальная, средняя, максимальная цена — доля товаров со скидкой — основные материалы по составу.
+Только данные с сайтов, без оценок и выводов.</div></div>
+    </article>
+</div>
+<div class="task-page only-area" id="task-teams">
+    <article class="approach only-area" id="tab-teams">
+      <span class="approach-tag" data-ru="Teams · веб" data-en="Teams · web">Teams · веб</span>
+      <h3 data-ru="Анализ чатов" data-en="Analysing chats">Анализ чатов</h3>
+      <a class="open" href="https://teams.microsoft.com" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть Teams в браузере" data-en="Open Teams in the browser">Открыть Teams в браузере</span></a>
+      <ol class="steps-mini"><li data-ru="Откройте Teams по ссылке в Chrome и войдите сами" data-en="Open Teams via the link in Chrome and sign in yourself">Откройте Teams по ссылке в Chrome и войдите сами</li><li data-ru="Откройте нужный чат или канал" data-en="Open the chat or channel you need">Откройте нужный чат или канал</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · задачи и вопросы" data-en="Prompt · tasks and questions">Промт · задачи и вопросы</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри сообщения в этом чате за последние 7 дней. Ничего не пиши и не отправляй.
+Собери таблицу: задача — кто поставил — кому — срок.
+Отдельно: вопросы без ответа.
+Только то, что есть в сообщениях, без оценок и выводов." data-en="Review the messages in this chat for the last 7 days. Don’t write or send anything.
+Build a table: task — set by — assigned to — deadline.
+Separately: unanswered questions.
+Only what is in the messages, no assessments or conclusions.">Просмотри сообщения в этом чате за последние 7 дней. Ничего не пиши и не отправляй.
+Собери таблицу: задача — кто поставил — кому — срок.
+Отдельно: вопросы без ответа.
+Только то, что есть в сообщениях, без оценок и выводов.</div></div><div class="prompt"><div class="label"><span data-ru="Промт · аналитика чата" data-en="Prompt · chat analytics">Промт · аналитика чата</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри сообщения в этом канале за последние 30 дней. Ничего не пиши и не отправляй.
+Посчитай и покажи таблицами:
+1. Количество сообщений по неделям.
+2. Темы, которые обсуждались чаще всего, — по числу сообщений.
+3. Поставленные задачи: сколько всего и по скольким в чате есть подтверждение выполнения.
+4. Вопросы, на которые нет ответа больше 2 дней.
+Только цифры и факты из сообщений, без оценок и выводов." data-en="Review the messages in this channel for the last 30 days. Don’t write or send anything.
+Count and show as tables:
+1. Number of messages per week.
+2. Most discussed topics — by number of messages.
+3. Tasks set: how many in total and how many have a completion confirmation in the chat.
+4. Questions with no reply for more than 2 days.
+Only numbers and facts from the messages, no assessments or conclusions.">Просмотри сообщения в этом канале за последние 30 дней. Ничего не пиши и не отправляй.
+Посчитай и покажи таблицами:
+1. Количество сообщений по неделям.
+2. Темы, которые обсуждались чаще всего, — по числу сообщений.
+3. Поставленные задачи: сколько всего и по скольким в чате есть подтверждение выполнения.
+4. Вопросы, на которые нет ответа больше 2 дней.
+Только цифры и факты из сообщений, без оценок и выводов.</div></div>
+    </article>
+</div>
+<div class="task-page only-area" id="task-outlook">
+    <article class="approach sage only-area" id="tab-outlook">
+      <span class="approach-tag" data-ru="Outlook · веб" data-en="Outlook · web">Outlook · веб</span>
+      <h3 data-ru="Анализ почты" data-en="Analysing email">Анализ почты</h3>
+      <a class="open" href="https://outlook.office.com/mail/" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть Outlook в браузере" data-en="Open Outlook in the browser">Открыть Outlook в браузере</span></a>
+      <ol class="steps-mini"><li data-ru="Откройте Outlook по ссылке в Chrome и войдите сами" data-en="Open Outlook via the link in Chrome and sign in yourself">Откройте Outlook по ссылке в Chrome и войдите сами</li><li data-ru="Откройте папку «Входящие» или нужную папку" data-en="Open your Inbox or the folder you need">Откройте папку «Входящие» или нужную папку</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · что от меня ждут" data-en="Prompt · what is expected of me">Промт · что от меня ждут</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри письма в этой папке за последние 3 дня. Ничего не отправляй, не удаляй и не перемещай.
+Собери таблицу: отправитель — тема — что от меня просят — срок.
+Отдельно: письма, где ждут моего ответа.
+Только факты из писем, без оценок и выводов." data-en="Review the emails in this folder for the last 3 days. Don’t send, delete or move anything.
+Build a table: sender — subject — what is asked of me — deadline.
+Separately: emails waiting for my reply.
+Only facts from the emails, no assessments or conclusions.">Просмотри письма в этой папке за последние 3 дня. Ничего не отправляй, не удаляй и не перемещай.
+Собери таблицу: отправитель — тема — что от меня просят — срок.
+Отдельно: письма, где ждут моего ответа.
+Только факты из писем, без оценок и выводов.</div></div>
+    <div class="prompt"><div class="label"><span data-ru="Промт · сортировка писем" data-en="Prompt · sorting emails">Промт · сортировка писем</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри письма во «Входящих» за последние 7 дней. Ничего не отправляй, не удаляй и не перемещай.
+Распредели их по группам и покажи таблицей (отправитель — тема — дата):
+1. Нужен мой ответ или действие.
+2. Есть срок — укажи срок.
+3. К сведению.
+4. Рассылки и уведомления.
+В каждой группе — от старых к новым. Без оценок и выводов." data-en="Review the emails in the Inbox for the last 7 days. Don’t send, delete or move anything.
+Sort them into groups and show as a table (sender — subject — date):
+1. Needs my reply or action.
+2. Has a deadline — show the deadline.
+3. For information.
+4. Newsletters and notifications.
+Within each group, oldest first. No assessments or conclusions.">Просмотри письма во «Входящих» за последние 7 дней. Ничего не отправляй, не удаляй и не перемещай.
+Распредели их по группам и покажи таблицей (отправитель — тема — дата):
+1. Нужен мой ответ или действие.
+2. Есть срок — укажи срок.
+3. К сведению.
+4. Рассылки и уведомления.
+В каждой группе — от старых к новым. Без оценок и выводов.</div></div>
+    </article>
+</div>
+<div class="task-page only-area" id="task-meet">
+    <article class="approach sage only-area" id="tab-meet">
+      <span class="approach-tag" data-ru="Chrome · Teams + Power BI" data-en="Chrome · Teams + Power BI">Chrome · Teams + Power BI</span>
+      <h3 data-ru="Подготовка к созвону с директорами или 1:1" data-en="Preparing for a directors’ call or 1:1">Подготовка к созвону с директорами или 1:1</h3>
+      <a class="open" href="https://teams.microsoft.com" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть Teams" data-en="Open Teams">Открыть Teams</span></a>
+      <ol class="steps-mini"><li data-ru="Откройте чат директоров зоны в Teams" data-en="Open the area directors’ chat in Teams">Откройте чат директоров зоны в Teams</li><li data-ru="В соседней вкладке — отчёт Power BI за неделю" data-en="In another tab — the Power BI report for the week">В соседней вкладке — отчёт Power BI за неделю</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · повестка" data-en="Prompt · agenda">Промт · повестка</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри этот чат за последние 7 дней и отчёт Power BI в соседней вкладке. Ничего не пиши и не отправляй.
+Составь повестку созвона по каждому магазину:
+1. Цифры недели — только факты и отклонения к плану.
+2. Открытые задачи из чата: задача — ответственный — срок.
+3. Вопросы без ответа.
+Добавь пустой блок «Мои вопросы директорам» — его заполню сам.
+Без оценок и выводов." data-en="Review this chat for the last 7 days and the Power BI report in the other tab. Don’t write or send anything.
+Build a call agenda for each store:
+1. Numbers of the week — facts and deviations vs plan only.
+2. Open tasks from the chat: task — owner — deadline.
+3. Unanswered questions.
+Add an empty block “My questions to the directors” — I will fill it in.
+No assessments or conclusions.">Просмотри этот чат за последние 7 дней и отчёт Power BI в соседней вкладке. Ничего не пиши и не отправляй.
+Составь повестку созвона по каждому магазину:
+1. Цифры недели — только факты и отклонения к плану.
+2. Открытые задачи из чата: задача — ответственный — срок.
+3. Вопросы без ответа.
+Добавь пустой блок «Мои вопросы директорам» — его заполню сам.
+Без оценок и выводов.</div></div>
+    </article>
+</div>
+<div class="task-page only-area" id="task-deck">
+    <article class="approach sage only-area" id="tab-deck">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Данные → презентация" data-en="Data → presentation">Данные → презентация</h3>
+      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
+      <ol class="steps-mini"><li data-ru="Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome" data-en="Gather the data: a Power BI export or the tables Claude collected in Chrome">Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome</li><li data-ru="Откройте claude.ai и прикрепите файл или вставьте таблицы" data-en="Open claude.ai and attach the file or paste the tables">Откройте claude.ai и прикрепите файл или вставьте таблицы</li><li data-ru="Вставьте промт шага 1, проверьте структуру и цифры" data-en="Paste the step 1 prompt, check the structure and numbers">Вставьте промт шага 1, проверьте структуру и цифры</li><li data-ru="Вставьте промт шага 2 — получите слайды" data-en="Paste the step 2 prompt to get the slides">Вставьте промт шага 2 — получите слайды</li><li data-ru="Заполните последний слайд сами: выводы и действия" data-en="Fill in the last slide yourself: conclusions and actions">Заполните последний слайд сами: выводы и действия</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Шаг 1 · структура" data-en="Step 1 · structure">Шаг 1 · структура</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот данные по зоне: [прикрепите файл или вставьте таблицы].
+Разложи их в структуру презентации на 5–7 слайдов.
+На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
+Порядок: итог по зоне → сравнение магазинов → отклонения от плана → детали по категориям.
+Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
+Не делай выводов и рекомендаций." data-en="Here is the area data: [attach a file or paste tables].
+Lay it out as a presentation structure of 5–7 slides.
+On each slide: a factual headline, 2–3 key numbers, period and data source.
+Order: area total → store comparison → deviations from plan → details by category.
+Leave the last slide as an empty template “My conclusions and actions: goal — action — deadline — metric” — I will fill it in myself.
+No conclusions or recommendations.">Вот данные по зоне: [прикрепите файл или вставьте таблицы].
+Разложи их в структуру презентации на 5–7 слайдов.
+На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
+Порядок: итог по зоне → сравнение магазинов → отклонения от плана → детали по категориям.
+Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
+Не делай выводов и рекомендаций.</div></div><div class="prompt"><div class="label"><span data-ru="Шаг 2 · слайды" data-en="Step 2 · slides">Шаг 2 · слайды</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Сделай презентацию по этой структуре.
+Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
+Стиль: спокойный, минималистичный, без декоративных элементов.
+Слайд с выводами и действиями оставь с пустыми полями." data-en="Build a presentation from this structure.
+One slide — one idea. Large numbers, minimal text, tables instead of paragraphs.
+Style: calm, minimalist, no decorative elements.
+Leave the conclusions and actions slide with empty fields.">Сделай презентацию по этой структуре.
+Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
+Стиль: спокойный, минималистичный, без декоративных элементов.
+Слайд с выводами и действиями оставь с пустыми полями.</div></div>
+      <div class="rule" data-ru="Claude раскладывает факты по слайдам. Выводы и действия — ваши." data-en="Claude arranges the facts into slides. Conclusions and actions are yours.">Claude раскладывает факты по слайдам. Выводы и действия — ваши.</div>
+    </article>
+</div>
+<div class="task-page only-store" id="task-deck-s">
+    <article class="approach sage only-store" id="tab-deck-s">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Данные → презентация" data-en="Data → presentation">Данные → презентация</h3>
+      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
+      <ol class="steps-mini"><li data-ru="Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome" data-en="Gather the data: a Power BI export or the tables Claude collected in Chrome">Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome</li><li data-ru="Откройте claude.ai и прикрепите файл или вставьте таблицы" data-en="Open claude.ai and attach the file or paste the tables">Откройте claude.ai и прикрепите файл или вставьте таблицы</li><li data-ru="Вставьте промт шага 1, проверьте структуру и цифры" data-en="Paste the step 1 prompt, check the structure and numbers">Вставьте промт шага 1, проверьте структуру и цифры</li><li data-ru="Вставьте промт шага 2 — получите слайды" data-en="Paste the step 2 prompt to get the slides">Вставьте промт шага 2 — получите слайды</li><li data-ru="Заполните последний слайд сами: выводы и действия" data-en="Fill in the last slide yourself: conclusions and actions">Заполните последний слайд сами: выводы и действия</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Шаг 1 · структура" data-en="Step 1 · structure">Шаг 1 · структура</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот данные по магазину: [прикрепите файл или вставьте таблицы].
+Разложи их в структуру презентации на 5–7 слайдов.
+На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
+Порядок: итог по магазину → отклонения от плана → детали по секциям и категориям.
+Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
+Не делай выводов и рекомендаций." data-en="Here is the store data: [attach a file or paste tables].
+Lay it out as a presentation structure of 5–7 slides.
+On each slide: a factual headline, 2–3 key numbers, period and data source.
+Order: store total → deviations from plan → details by section and category.
+Leave the last slide as an empty template “My conclusions and actions: goal — action — deadline — metric” — I will fill it in myself.
+No conclusions or recommendations.">Вот данные по магазину: [прикрепите файл или вставьте таблицы].
+Разложи их в структуру презентации на 5–7 слайдов.
+На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
+Порядок: итог по магазину → отклонения от плана → детали по секциям и категориям.
+Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
+Не делай выводов и рекомендаций.</div></div><div class="prompt"><div class="label"><span data-ru="Шаг 2 · слайды" data-en="Step 2 · slides">Шаг 2 · слайды</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Сделай презентацию по этой структуре.
+Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
+Стиль: спокойный, минималистичный, без декоративных элементов.
+Слайд с выводами и действиями оставь с пустыми полями." data-en="Build a presentation from this structure.
+One slide — one idea. Large numbers, minimal text, tables instead of paragraphs.
+Style: calm, minimalist, no decorative elements.
+Leave the conclusions and actions slide with empty fields.">Сделай презентацию по этой структуре.
+Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
+Стиль: спокойный, минималистичный, без декоративных элементов.
+Слайд с выводами и действиями оставь с пустыми полями.</div></div>
+      <div class="rule" data-ru="Claude раскладывает факты по слайдам. Выводы и действия — ваши." data-en="Claude arranges the facts into slides. Conclusions and actions are yours.">Claude раскладывает факты по слайдам. Выводы и действия — ваши.</div>
+    </article>
+</div>
+<div class="task-page" id="task-minutes">
+    <article class="approach sage" id="tab-minutes">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</h3>
+      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Вставьте свои заметки со встречи" data-en="Paste your meeting notes">Вставьте свои заметки со встречи</li><li data-ru="Добавьте промт и проверьте результат" data-en="Add the prompt and check the result">Добавьте промт и проверьте результат</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · протокол" data-en="Prompt · minutes">Промт · протокол</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот мои заметки со встречи: [вставьте].
+Оформи протокол: дата, участники (должности), что обсудили — кратко, принятые решения.
+Задачи — таблицей: задача — ответственный — срок.
+Если срок или ответственный не указаны — пиши «не указано», ничего не придумывай.
+Без оценок." data-en="Here are my meeting notes: [paste].
+Format them as minutes: date, attendees (roles), what was discussed — briefly, decisions made.
+Tasks as a table: task — owner — deadline.
+If a deadline or owner is missing, write “not specified” and don’t invent anything.
+No assessments.">Вот мои заметки со встречи: [вставьте].
+Оформи протокол: дата, участники (должности), что обсудили — кратко, принятые решения.
+Задачи — таблицей: задача — ответственный — срок.
+Если срок или ответственный не указаны — пиши «не указано», ничего не придумывай.
+Без оценок.</div></div>
+    </article>
+</div>
+<div class="task-page only-area" id="task-collection">
+    <article class="approach only-area" id="tab-collection">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</h3>
+      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы по новой коллекции" data-en="Attach the new collection materials">Прикрепите материалы по новой коллекции</li><li data-ru="Вставьте промт" data-en="Paste the prompt">Вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · шпаргалка для команд магазинов" data-en="Prompt · cheat sheet for store teams">Промт · шпаргалка для команд магазинов</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы по новой коллекции: [прикрепите].
+Сделай шпаргалку для команд магазинов на одну страницу — её можно разослать директорам зоны.
+Таблица: модель — состав — уход — с чем сочетать.
+Только то, что есть в материалах, ничего не добавляй от себя." data-en="Here are the new collection materials: [attach].
+Make a one-page cheat sheet for store teams that can be sent to the area directors.
+Table: model — composition — care — what to pair it with.
+Only what is in the materials, don’t add anything of your own.">Вот материалы по новой коллекции: [прикрепите].
+Сделай шпаргалку для команд магазинов на одну страницу — её можно разослать директорам зоны.
+Таблица: модель — состав — уход — с чем сочетать.
+Только то, что есть в материалах, ничего не добавляй от себя.</div></div>
+    </article>
+</div>
+<div class="task-page only-store" id="task-collection-s">
+    <article class="approach only-store" id="tab-collection-s">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</h3>
+      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы по новой коллекции" data-en="Attach the new collection materials">Прикрепите материалы по новой коллекции</li><li data-ru="Вставьте промт" data-en="Paste the prompt">Вставьте промт</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · шпаргалка для команды" data-en="Prompt · cheat sheet for the team">Промт · шпаргалка для команды</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы по новой коллекции: [прикрепите].
+Сделай шпаргалку для команды магазина на одну страницу.
+Таблица: модель — состав — уход — с чем сочетать.
+Только то, что есть в материалах, ничего не добавляй от себя." data-en="Here are the new collection materials: [attach].
+Make a one-page cheat sheet for the store team.
+Table: model — composition — care — what to pair it with.
+Only what is in the materials, don’t add anything of your own.">Вот материалы по новой коллекции: [прикрепите].
+Сделай шпаргалку для команды магазина на одну страницу.
+Таблица: модель — состав — уход — с чем сочетать.
+Только то, что есть в материалах, ничего не добавляй от себя.</div></div>
+    </article>
+</div>
+<div class="task-page only-store" id="task-future">
+  <div class="step-label" data-ru="Шаг 1 из 3" data-en="Step 1 of 3">Шаг 1 из 3</div>
+    <article class="approach only-store" id="tab-w0">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
       <h3 data-ru="Большая мечта" data-en="The big dream">Большая мечта</h3>
       <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Найдите спокойные 20 минут — это разговор, а не задача" data-en="Find a quiet 20 minutes — this is a conversation, not a task">Найдите спокойные 20 минут — это разговор, а не задача</li><li data-ru="Вставьте промт и отвечайте так, как есть" data-en="Paste the prompt and answer as it is">Вставьте промт и отвечайте так, как есть</li></ol>
@@ -442,41 +794,8 @@ Only then ask whether I want to put it on a timeline. If yes — help me choose 
 Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись.</div></div>
       <div class="rule" data-ru="Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша." data-en="No deadlines. The dream doesn’t have to be “work-related” or “realistic” — it is simply yours.">Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша.</div>
     </article>
-    <article class="approach panel only-area active" id="tab-w0-a">
-      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Большая мечта" data-en="The big dream">Большая мечта</h3>
-      <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Найдите спокойные 20 минут — это разговор, а не задача" data-en="Find a quiet 20 minutes — this is a conversation, not a task">Найдите спокойные 20 минут — это разговор, а не задача</li><li data-ru="Вставьте промт и отвечайте так, как есть" data-en="Paste the prompt and answer as it is">Вставьте промт и отвечайте так, как есть</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · разговор о мечте" data-en="Prompt · conversation about the dream">Промт · разговор о мечте</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
-Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
-Вопросы:
-1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
-2. Что в этой мечте для тебя самое главное? Почему она важна?
-3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
-4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
-5. Чем работа с зоной может приблизить тебя к ней?
-После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
-Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись." data-en="Help me talk about my big dream — without deadlines and without asking “is it realistic”.
-Rules: ask one question at a time and wait for my answer. Don’t judge the dream, don’t offer your own and don’t turn it into a plan unless I want to. Only questions and my words.
-Questions:
-1. If nothing held you back — what is your big dream? About work, about yourself, about what you want to create.
-2. What matters most to you in this dream? Why is it important?
-3. How will you know it has come true? What will you see and feel?
-4. What small part of this dream is already in your life or work now?
-5. How can your work with the area bring you closer to it?
-After my answers, sum up my dream in 2–3 sentences in my words and, separately, what matters most to me in it.
-Only then ask whether I want to put it on a timeline. If yes — help me choose one step for the coming month and one milestone for the year. If not — just stop.">Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
-Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
-Вопросы:
-1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
-2. Что в этой мечте для тебя самое главное? Почему она важна?
-3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
-4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
-5. Чем работа с зоной может приблизить тебя к ней?
-После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
-Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись.</div></div>
-      <div class="rule" data-ru="Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша." data-en="No deadlines. The dream doesn’t have to be “work-related” or “realistic” — it is simply yours.">Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша.</div>
-    </article>
-    <article class="approach panel only-store" id="tab-w1">
+  <div class="step-label" data-ru="Шаг 2 из 3" data-en="Step 2 of 3">Шаг 2 из 3</div>
+    <article class="approach only-store" id="tab-w1">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
       <h3 data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</h3>
       <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Вставьте промт и отвечайте на вопросы честно и своими словами" data-en="Paste the prompt and answer the questions honestly, in your own words">Вставьте промт и отвечайте на вопросы честно и своими словами</li><li data-ru="Сохраните итог — он понадобится во втором шаге" data-en="Save the result — you will need it in step two">Сохраните итог — он понадобится во втором шаге</li></ol>
@@ -515,7 +834,8 @@ At the end ask which small step I will start with this week.">Помоги мн�
 – разбей путь на небольшие шаги по кварталам.
 В конце спроси, с какого маленького шага я начну на этой неделе.</div></div>
     </article>
-    <article class="approach sage panel only-store" id="tab-w2">
+  <div class="step-label" data-ru="Шаг 3 из 3" data-en="Step 3 of 3">Шаг 3 из 3</div>
+    <article class="approach sage only-store" id="tab-w2">
       <span class="approach-tag" data-ru="Chrome · Power BI" data-en="Chrome · Power BI">Chrome · Power BI</span>
       <h3 data-ru="Где я сейчас" data-en="Where I am now">Где я сейчас</h3>
       <ol class="steps-mini"><li data-ru="Откройте отчёт RET_Sales_V3 в Chrome" data-en="Open the RET_Sales_V3 report in Chrome">Откройте отчёт RET_Sales_V3 в Chrome</li><li data-ru="Нажмите значок Claude" data-en="Click the Claude icon">Нажмите значок Claude</li><li data-ru="Вставьте промт и итог первого разговора" data-en="Paste the prompt and the result of the first conversation">Вставьте промт и итог первого разговора</li></ol>
@@ -551,7 +871,45 @@ At the end ask me 3 questions: what worked in our best month, what of it can be 
 Не оценивай цель и не предлагай, как её достичь.
 В конце задай мне 3 вопроса: что у нас получалось в лучший месяц, что из этого можно повторить, какой первый шаг сделаю с командой.</div></div>
     </article>
-    <article class="approach panel only-area" id="tab-w1-a">
+</div>
+<div class="task-page only-area" id="task-future-a">
+  <div class="step-label" data-ru="Шаг 1 из 3" data-en="Step 1 of 3">Шаг 1 из 3</div>
+    <article class="approach only-area" id="tab-w0-a">
+      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
+      <h3 data-ru="Большая мечта" data-en="The big dream">Большая мечта</h3>
+      <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Найдите спокойные 20 минут — это разговор, а не задача" data-en="Find a quiet 20 minutes — this is a conversation, not a task">Найдите спокойные 20 минут — это разговор, а не задача</li><li data-ru="Вставьте промт и отвечайте так, как есть" data-en="Paste the prompt and answer as it is">Вставьте промт и отвечайте так, как есть</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · разговор о мечте" data-en="Prompt · conversation about the dream">Промт · разговор о мечте</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
+Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
+Вопросы:
+1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
+2. Что в этой мечте для тебя самое главное? Почему она важна?
+3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
+4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
+5. Чем работа с зоной может приблизить тебя к ней?
+После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
+Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись." data-en="Help me talk about my big dream — without deadlines and without asking “is it realistic”.
+Rules: ask one question at a time and wait for my answer. Don’t judge the dream, don’t offer your own and don’t turn it into a plan unless I want to. Only questions and my words.
+Questions:
+1. If nothing held you back — what is your big dream? About work, about yourself, about what you want to create.
+2. What matters most to you in this dream? Why is it important?
+3. How will you know it has come true? What will you see and feel?
+4. What small part of this dream is already in your life or work now?
+5. How can your work with the area bring you closer to it?
+After my answers, sum up my dream in 2–3 sentences in my words and, separately, what matters most to me in it.
+Only then ask whether I want to put it on a timeline. If yes — help me choose one step for the coming month and one milestone for the year. If not — just stop.">Помоги мне поговорить о моей большой мечте — без сроков и без вопроса «реально ли это».
+Правила: задавай по одному вопросу и жди ответа. Не оценивай мечту, не предлагай свою и не переводи разговор в план, пока я сам не захочу. Только вопросы и мои слова.
+Вопросы:
+1. Если бы ничего не ограничивало — какая у тебя большая мечта? Про работу, про себя, про то, что хочется создать.
+2. Что в этой мечте для тебя самое главное? Почему она важна?
+3. Как ты поймёшь, что она сбылась? Что ты увидишь и почувствуешь?
+4. Какая маленькая часть этой мечты уже есть в твоей жизни или работе сейчас?
+5. Чем работа с зоной может приблизить тебя к ней?
+После ответов собери мою мечту в 2–3 предложения моими словами и отдельно — что в ней для меня главное.
+Только потом спроси, хочу ли я положить её на время. Если да — помоги выбрать один шаг на ближайший месяц и одну веху на год. Если нет — просто остановись.</div></div>
+      <div class="rule" data-ru="Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша." data-en="No deadlines. The dream doesn’t have to be “work-related” or “realistic” — it is simply yours.">Сроков нет. Мечта не обязана быть «рабочей» или «реальной» — она просто ваша.</div>
+    </article>
+  <div class="step-label" data-ru="Шаг 2 из 3" data-en="Step 2 of 3">Шаг 2 из 3</div>
+    <article class="approach only-area" id="tab-w1-a">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
       <h3 data-ru="Где я хочу быть" data-en="Where I want to be">Где я хочу быть</h3>
       <ol class="steps-mini"><li data-ru="Откройте claude.ai и начните новый чат" data-en="Open claude.ai and start a new chat">Откройте claude.ai и начните новый чат</li><li data-ru="Вставьте промт и отвечайте на вопросы честно и своими словами" data-en="Paste the prompt and answer the questions honestly, in your own words">Вставьте промт и отвечайте на вопросы честно и своими словами</li><li data-ru="Сохраните итог — он понадобится во втором шаге" data-en="Save the result — you will need it in step two">Сохраните итог — он понадобится во втором шаге</li></ol>
@@ -590,7 +948,8 @@ At the end ask which small step I will start with this week.">Помоги мн�
 – разбей путь на небольшие шаги по кварталам.
 В конце спроси, с какого маленького шага я начну на этой неделе.</div></div>
     </article>
-    <article class="approach sage panel only-area" id="tab-w2-a">
+  <div class="step-label" data-ru="Шаг 3 из 3" data-en="Step 3 of 3">Шаг 3 из 3</div>
+    <article class="approach sage only-area" id="tab-w2-a">
       <span class="approach-tag" data-ru="Chrome · Power BI" data-en="Chrome · Power BI">Chrome · Power BI</span>
       <h3 data-ru="Где я сейчас" data-en="Where I am now">Где я сейчас</h3>
       <ol class="steps-mini"><li data-ru="Откройте отчёт RET_Sales_V3 или RET_DS в Chrome" data-en="Open the RET_Sales_V3 or RET_DS report in Chrome">Откройте отчёт RET_Sales_V3 или RET_DS в Chrome</li><li data-ru="Нажмите значок Claude" data-en="Click the Claude icon">Нажмите значок Claude</li><li data-ru="Вставьте промт и итог первого разговора" data-en="Paste the prompt and the result of the first conversation">Вставьте промт и итог первого разговора</li></ol>
@@ -626,363 +985,54 @@ At the end ask me 3 questions: what worked for stores in their best month, whose
 Не оценивай цель и не предлагай, как её достичь.
 В конце задай мне 3 вопроса: что получалось у магазинов в их лучший месяц, чей опыт внутри зоны можно передать другим, какой первый шаг я сделаю с директорами.</div></div>
     </article>
-  </div>
-  <div class="rule" style="margin-top:12px" data-ru="Цель формулируете вы. Claude только задаёт вопросы, собирает ваши слова и показывает факты." data-en="You set the goal. Claude only asks questions, gathers your words and shows the facts.">Цель формулируете вы. Claude только задаёт вопросы, собирает ваши слова и показывает факты.</div>
-</section>
-
-<section class="section" id="mail" style="margin-top:28px">
-  <div class="section-head"><h2 data-ru="Готовые сценарии" data-en="Ready-made scenarios">Готовые сценарии</h2></div>
-  <div class="tabs" role="tablist"><button class="tab only-area active" data-tab="pbi" data-ru="Power BI" data-en="Power BI">Power BI</button><button class="tab only-area" data-tab="teams" data-ru="Teams" data-en="Teams">Teams</button><button class="tab only-area" data-tab="outlook" data-ru="Outlook" data-en="Outlook">Outlook</button><button class="tab only-area" data-tab="meet" data-ru="Созвон" data-en="Call prep">Созвон</button><button class="tab only-area" data-tab="reviews" data-ru="Отзывы" data-en="Reviews">Отзывы</button><button class="tab only-store" data-tab="reviews-s" data-ru="Отзывы" data-en="Reviews">Отзывы</button><button class="tab" data-tab="sites" data-ru="Сайты конкурентов" data-en="Competitor sites">Сайты конкурентов</button><button class="tab" data-tab="minutes" data-ru="Протокол" data-en="Minutes">Протокол</button><button class="tab only-area" data-tab="collection" data-ru="Коллекция" data-en="Collection">Коллекция</button><button class="tab only-store" data-tab="collection-s" data-ru="Коллекция" data-en="Collection">Коллекция</button><button class="tab only-area" data-tab="deck" data-ru="Презентация" data-en="Presentation">Презентация</button><button class="tab only-store" data-tab="deck-s" data-ru="Презентация" data-en="Presentation">Презентация</button></div>
-  <div>
-    <article class="approach panel only-area active" id="tab-pbi">
-      <span class="approach-tag" data-ru="Chrome · Power BI" data-en="Chrome · Power BI">Chrome · Power BI</span>
-      <h3 data-ru="Недельный обзор зоны" data-en="Weekly area review">Недельный обзор зоны</h3>
-      
-      <ol class="steps-mini"><li data-ru="Откройте отчёт Power BI в Chrome" data-en="Open the Power BI report in Chrome">Откройте отчёт Power BI в Chrome</li><li data-ru="Выберите магазины своей зоны и прошедшую неделю" data-en="Select your area’s stores and last week">Выберите магазины своей зоны и прошедшую неделю</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · факты недели" data-en="Prompt · facts of the week">Промт · факты недели</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Пройди по страницам этого отчёта. Можно переключать страницы и фильтры магазинов и периода. Ничего не выгружай и не меняй в настройках отчёта.
-Собери таблицу за прошедшую неделю по каждому магазину зоны и итог по зоне: продажи, план, % выполнения, трафик, конверсия, средний чек, UPT, выработка.
-Для каждого показателя: отклонение к плану, к прошлой неделе и к прошлому году.
-Отсортируй магазины по % выполнения плана.
-Отдельно: 3 самых больших отклонения — магазин, показатель, число.
-В конце задай мне 3 вопроса: какой результат по зоне я хочу к следующей неделе, на каком магазине сфокусируюсь и что сделаю вместе с его директором, как пойму, что сработало.
-Не называй причин, не давай оценок и рекомендаций." data-en="Go through the pages of this report. You may switch pages, store and period filters. Don’t export anything or change report settings.
-Build a table for last week for each store in the area plus the area total: sales, plan, % achieved, traffic, conversion, average ticket, UPT, productivity.
-For each metric: deviation vs plan, vs previous week and vs last year.
-Sort stores by % of plan achieved.
-Separately: the 3 largest deviations — store, metric, number.
-At the end ask me 3 questions: what result I want for the area by next week, which store I will focus on and what I will do together with its director, how I will know it worked.
-No causes, no assessments or recommendations.">Пройди по страницам этого отчёта. Можно переключать страницы и фильтры магазинов и периода. Ничего не выгружай и не меняй в настройках отчёта.
-Собери таблицу за прошедшую неделю по каждому магазину зоны и итог по зоне: продажи, план, % выполнения, трафик, конверсия, средний чек, UPT, выработка.
-Для каждого показателя: отклонение к плану, к прошлой неделе и к прошлому году.
-Отсортируй магазины по % выполнения плана.
-Отдельно: 3 самых больших отклонения — магазин, показатель, число.
-В конце задай мне 3 вопроса: какой результат по зоне я хочу к следующей неделе, на каком магазине сфокусируюсь и что сделаю вместе с его директором, как пойму, что сработало.
-Не называй причин, не давай оценок и рекомендаций.</div></div><div class="rule" data-ru="Claude показывает цифры и задаёт вопросы. Выводы и план — ваши." data-en="Claude shows the numbers and asks questions. Conclusions and the plan are yours.">Claude показывает цифры и задаёт вопросы. Выводы и план — ваши.</div>
-    </article>
-    <article class="approach panel only-area" id="tab-teams">
-      <span class="approach-tag" data-ru="Teams · веб" data-en="Teams · web">Teams · веб</span>
-      <h3 data-ru="Анализ чатов" data-en="Analysing chats">Анализ чатов</h3>
-      <a class="open" href="https://teams.microsoft.com" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть Teams в браузере" data-en="Open Teams in the browser">Открыть Teams в браузере</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте Teams по ссылке в Chrome и войдите сами" data-en="Open Teams via the link in Chrome and sign in yourself">Откройте Teams по ссылке в Chrome и войдите сами</li><li data-ru="Откройте нужный чат или канал" data-en="Open the chat or channel you need">Откройте нужный чат или канал</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · задачи и вопросы" data-en="Prompt · tasks and questions">Промт · задачи и вопросы</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри сообщения в этом чате за последние 7 дней. Ничего не пиши и не отправляй.
-Собери таблицу: задача — кто поставил — кому — срок.
-Отдельно: вопросы без ответа.
-Только то, что есть в сообщениях, без оценок и выводов." data-en="Review the messages in this chat for the last 7 days. Don’t write or send anything.
-Build a table: task — set by — assigned to — deadline.
-Separately: unanswered questions.
-Only what is in the messages, no assessments or conclusions.">Просмотри сообщения в этом чате за последние 7 дней. Ничего не пиши и не отправляй.
-Собери таблицу: задача — кто поставил — кому — срок.
-Отдельно: вопросы без ответа.
-Только то, что есть в сообщениях, без оценок и выводов.</div></div><div class="prompt"><div class="label"><span data-ru="Промт · аналитика чата" data-en="Prompt · chat analytics">Промт · аналитика чата</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри сообщения в этом канале за последние 30 дней. Ничего не пиши и не отправляй.
-Посчитай и покажи таблицами:
-1. Количество сообщений по неделям.
-2. Темы, которые обсуждались чаще всего, — по числу сообщений.
-3. Поставленные задачи: сколько всего и по скольким в чате есть подтверждение выполнения.
-4. Вопросы, на которые нет ответа больше 2 дней.
-Только цифры и факты из сообщений, без оценок и выводов." data-en="Review the messages in this channel for the last 30 days. Don’t write or send anything.
-Count and show as tables:
-1. Number of messages per week.
-2. Most discussed topics — by number of messages.
-3. Tasks set: how many in total and how many have a completion confirmation in the chat.
-4. Questions with no reply for more than 2 days.
-Only numbers and facts from the messages, no assessments or conclusions.">Просмотри сообщения в этом канале за последние 30 дней. Ничего не пиши и не отправляй.
-Посчитай и покажи таблицами:
-1. Количество сообщений по неделям.
-2. Темы, которые обсуждались чаще всего, — по числу сообщений.
-3. Поставленные задачи: сколько всего и по скольким в чате есть подтверждение выполнения.
-4. Вопросы, на которые нет ответа больше 2 дней.
-Только цифры и факты из сообщений, без оценок и выводов.</div></div>
-    </article>
-    <article class="approach sage panel only-area" id="tab-outlook">
-      <span class="approach-tag" data-ru="Outlook · веб" data-en="Outlook · web">Outlook · веб</span>
-      <h3 data-ru="Анализ почты" data-en="Analysing email">Анализ почты</h3>
-      <a class="open" href="https://outlook.office.com/mail/" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть Outlook в браузере" data-en="Open Outlook in the browser">Открыть Outlook в браузере</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте Outlook по ссылке в Chrome и войдите сами" data-en="Open Outlook via the link in Chrome and sign in yourself">Откройте Outlook по ссылке в Chrome и войдите сами</li><li data-ru="Откройте папку «Входящие» или нужную папку" data-en="Open your Inbox or the folder you need">Откройте папку «Входящие» или нужную папку</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · что от меня ждут" data-en="Prompt · what is expected of me">Промт · что от меня ждут</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри письма в этой папке за последние 3 дня. Ничего не отправляй, не удаляй и не перемещай.
-Собери таблицу: отправитель — тема — что от меня просят — срок.
-Отдельно: письма, где ждут моего ответа.
-Только факты из писем, без оценок и выводов." data-en="Review the emails in this folder for the last 3 days. Don’t send, delete or move anything.
-Build a table: sender — subject — what is asked of me — deadline.
-Separately: emails waiting for my reply.
-Only facts from the emails, no assessments or conclusions.">Просмотри письма в этой папке за последние 3 дня. Ничего не отправляй, не удаляй и не перемещай.
-Собери таблицу: отправитель — тема — что от меня просят — срок.
-Отдельно: письма, где ждут моего ответа.
-Только факты из писем, без оценок и выводов.</div></div>
-    <div class="prompt"><div class="label"><span data-ru="Промт · сортировка писем" data-en="Prompt · sorting emails">Промт · сортировка писем</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри письма во «Входящих» за последние 7 дней. Ничего не отправляй, не удаляй и не перемещай.
-Распредели их по группам и покажи таблицей (отправитель — тема — дата):
-1. Нужен мой ответ или действие.
-2. Есть срок — укажи срок.
-3. К сведению.
-4. Рассылки и уведомления.
-В каждой группе — от старых к новым. Без оценок и выводов." data-en="Review the emails in the Inbox for the last 7 days. Don’t send, delete or move anything.
-Sort them into groups and show as a table (sender — subject — date):
-1. Needs my reply or action.
-2. Has a deadline — show the deadline.
-3. For information.
-4. Newsletters and notifications.
-Within each group, oldest first. No assessments or conclusions.">Просмотри письма во «Входящих» за последние 7 дней. Ничего не отправляй, не удаляй и не перемещай.
-Распредели их по группам и покажи таблицей (отправитель — тема — дата):
-1. Нужен мой ответ или действие.
-2. Есть срок — укажи срок.
-3. К сведению.
-4. Рассылки и уведомления.
-В каждой группе — от старых к новым. Без оценок и выводов.</div></div>
-    </article>
-    <article class="approach sage panel only-area" id="tab-meet">
-      <span class="approach-tag" data-ru="Chrome · Teams + Power BI" data-en="Chrome · Teams + Power BI">Chrome · Teams + Power BI</span>
-      <h3 data-ru="Подготовка к созвону с директорами или 1:1" data-en="Preparing for a directors’ call or 1:1">Подготовка к созвону с директорами или 1:1</h3>
-      <a class="open" href="https://teams.microsoft.com" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть Teams" data-en="Open Teams">Открыть Teams</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте чат директоров зоны в Teams" data-en="Open the area directors’ chat in Teams">Откройте чат директоров зоны в Teams</li><li data-ru="В соседней вкладке — отчёт Power BI за неделю" data-en="In another tab — the Power BI report for the week">В соседней вкладке — отчёт Power BI за неделю</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · повестка" data-en="Prompt · agenda">Промт · повестка</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри этот чат за последние 7 дней и отчёт Power BI в соседней вкладке. Ничего не пиши и не отправляй.
-Составь повестку созвона по каждому магазину:
-1. Цифры недели — только факты и отклонения к плану.
-2. Открытые задачи из чата: задача — ответственный — срок.
-3. Вопросы без ответа.
-Добавь пустой блок «Мои вопросы директорам» — его заполню сам.
-Без оценок и выводов." data-en="Review this chat for the last 7 days and the Power BI report in the other tab. Don’t write or send anything.
-Build a call agenda for each store:
-1. Numbers of the week — facts and deviations vs plan only.
-2. Open tasks from the chat: task — owner — deadline.
-3. Unanswered questions.
-Add an empty block “My questions to the directors” — I will fill it in.
-No assessments or conclusions.">Просмотри этот чат за последние 7 дней и отчёт Power BI в соседней вкладке. Ничего не пиши и не отправляй.
-Составь повестку созвона по каждому магазину:
-1. Цифры недели — только факты и отклонения к плану.
-2. Открытые задачи из чата: задача — ответственный — срок.
-3. Вопросы без ответа.
-Добавь пустой блок «Мои вопросы директорам» — его заполню сам.
-Без оценок и выводов.</div></div>
-    </article>
-    <article class="approach panel only-area" id="tab-reviews">
-      <span class="approach-tag" data-ru="Chrome · 2GIS, Google Maps" data-en="Chrome · 2GIS, Google Maps">Chrome · 2GIS, Google Maps</span>
-      <h3 data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</h3>
-      
-      <ol class="steps-mini"><li data-ru="Откройте страницы магазинов зоны на 2GIS или Google Maps — каждый в своей вкладке" data-en="Open your area stores’ pages on 2GIS or Google Maps — each in its own tab">Откройте страницы магазинов зоны на 2GIS или Google Maps — каждый в своей вкладке</li><li data-ru="На каждой странице откройте раздел с отзывами" data-en="On each page open the reviews section">На каждой странице откройте раздел с отзывами</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · отзывы по темам" data-en="Prompt · reviews by topic">Промт · отзывы по темам</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри отзывы о магазинах в открытых вкладках за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
-Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
-Собери таблицу: магазин × тема — количество отзывов и средняя оценка.
-По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
-Без оценок и выводов." data-en="Review the reviews of the stores in the open tabs for the last 30 days. Don’t write or reply to anything.
-Group them by topic: service, fitting rooms, tills and queues, assortment and sizes, cleanliness, other.
-Build a table: store × topic — number of reviews and average rating.
-For each topic, 1–2 short customer phrasings without author names.
-No assessments or conclusions.">Просмотри отзывы о магазинах в открытых вкладках за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
-Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
-Собери таблицу: магазин × тема — количество отзывов и средняя оценка.
-По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
-Без оценок и выводов.</div></div>
-    </article>
-    <article class="approach panel only-store" id="tab-reviews-s">
-      <span class="approach-tag" data-ru="Chrome · 2GIS, Google Maps" data-en="Chrome · 2GIS, Google Maps">Chrome · 2GIS, Google Maps</span>
-      <h3 data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</h3>
-      
-      <ol class="steps-mini"><li data-ru="Откройте страницу своего магазина на 2GIS или Google Maps" data-en="Open your store’s page on 2GIS or Google Maps">Откройте страницу своего магазина на 2GIS или Google Maps</li><li data-ru="Откройте раздел с отзывами" data-en="Open the reviews section">Откройте раздел с отзывами</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · отзывы по темам" data-en="Prompt · reviews by topic">Промт · отзывы по темам</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри отзывы о магазине на этой странице за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
-Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
-По каждой теме: количество отзывов и средняя оценка.
-По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
-Без оценок и выводов." data-en="Review the reviews of the store on this page for the last 30 days. Don’t write or reply to anything.
-Group them by topic: service, fitting rooms, tills and queues, assortment and sizes, cleanliness, other.
-For each topic: number of reviews and average rating.
-For each topic, 1–2 short customer phrasings without author names.
-No assessments or conclusions.">Просмотри отзывы о магазине на этой странице за последние 30 дней. Ничего не пиши и не отвечай на отзывы.
-Сгруппируй их по темам: сервис, примерочные, кассы и очереди, ассортимент и размеры, чистота, другое.
-По каждой теме: количество отзывов и средняя оценка.
-По каждой теме 1–2 короткие формулировки покупателей без имён авторов.
-Без оценок и выводов.</div></div>
-    </article>
-    <article class="approach panel" id="tab-sites">
-      <span class="approach-tag" data-ru="Любой сайт" data-en="Any website">Любой сайт</span>
-      <h3 data-ru="Анализ сайтов конкурентов" data-en="Analysing competitor sites">Анализ сайтов конкурентов</h3>
-      <ol class="steps-mini"><li data-ru="Откройте сайт конкурента в Chrome" data-en="Open the competitor’s site in Chrome">Откройте сайт конкурента в Chrome</li><li data-ru="Перейдите в нужную категорию, например «Женщины → Пальто»" data-en="Go to the category you need, e.g. “Women → Coats”">Перейдите в нужную категорию, например «Женщины → Пальто»</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · цены, ассортимент, состав" data-en="Prompt · prices, assortment, composition">Промт · цены, ассортимент, состав</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Просмотри все товары в этой категории, прокрути страницу до конца.
-Открой карточку каждого товара: возьми цену, старую цену (если есть), цвета и состав. Затем вернись к списку.
-Ничего не добавляй в корзину и не входи в аккаунт.
-Собери таблицу: название — цена — старая цена — цвета — состав.
-Отдельно посчитай: сколько всего моделей, минимальная, средняя и максимальная цена, сколько товаров со скидкой, какие материалы встречаются чаще всего (по числу моделей).
-Только данные с сайта, без оценок и выводов." data-en="Review all products in this category, scroll the page to the end.
-Open each product card: take the price, old price (if any), colours and composition. Then go back to the list.
-Don’t add anything to the cart or sign in.
-Build a table: name — price — old price — colours — composition.
-Separately count: total number of models, minimum, average and maximum price, how many items are discounted, which materials appear most often (by number of models).
-Only data from the site, no assessments or conclusions.">Просмотри все товары в этой категории, прокрути страницу до конца.
-Открой карточку каждого товара: возьми цену, старую цену (если есть), цвета и состав. Затем вернись к списку.
-Ничего не добавляй в корзину и не входи в аккаунт.
-Собери таблицу: название — цена — старая цена — цвета — состав.
-Отдельно посчитай: сколько всего моделей, минимальная, средняя и максимальная цена, сколько товаров со скидкой, какие материалы встречаются чаще всего (по числу моделей).
-Только данные с сайта, без оценок и выводов.</div></div><div class="prompt"><div class="label"><span data-ru="Промт · сравнение с нами" data-en="Prompt · comparison with us">Промт · сравнение с нами</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открой эту же категорию на двух сайтах: [сайт 1] и [сайт 2]. Можно переходить в карточки товаров. Ничего не покупай и не входи в аккаунт.
-Собери таблицу по каждому сайту: количество моделей — минимальная, средняя, максимальная цена — доля товаров со скидкой — основные материалы по составу.
-Только данные с сайтов, без оценок и выводов." data-en="Open the same category on two sites: [site 1] and [site 2]. You may open product cards. Don’t buy anything or sign in.
-Build a table for each site: number of models — minimum, average, maximum price — share of discounted items — main materials by composition.
-Only data from the sites, no assessments or conclusions.">Открой эту же категорию на двух сайтах: [сайт 1] и [сайт 2]. Можно переходить в карточки товаров. Ничего не покупай и не входи в аккаунт.
-Собери таблицу по каждому сайту: количество моделей — минимальная, средняя, максимальная цена — доля товаров со скидкой — основные материалы по составу.
-Только данные с сайтов, без оценок и выводов.</div></div>
-    </article>
-    <article class="approach sage panel" id="tab-minutes">
-      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</h3>
-      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Вставьте свои заметки со встречи" data-en="Paste your meeting notes">Вставьте свои заметки со встречи</li><li data-ru="Добавьте промт и проверьте результат" data-en="Add the prompt and check the result">Добавьте промт и проверьте результат</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · протокол" data-en="Prompt · minutes">Промт · протокол</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот мои заметки со встречи: [вставьте].
-Оформи протокол: дата, участники (должности), что обсудили — кратко, принятые решения.
-Задачи — таблицей: задача — ответственный — срок.
-Если срок или ответственный не указаны — пиши «не указано», ничего не придумывай.
-Без оценок." data-en="Here are my meeting notes: [paste].
-Format them as minutes: date, attendees (roles), what was discussed — briefly, decisions made.
-Tasks as a table: task — owner — deadline.
-If a deadline or owner is missing, write “not specified” and don’t invent anything.
-No assessments.">Вот мои заметки со встречи: [вставьте].
-Оформи протокол: дата, участники (должности), что обсудили — кратко, принятые решения.
-Задачи — таблицей: задача — ответственный — срок.
-Если срок или ответственный не указаны — пиши «не указано», ничего не придумывай.
-Без оценок.</div></div>
-    </article>
-    <article class="approach panel only-area" id="tab-collection">
-      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</h3>
-      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы по новой коллекции" data-en="Attach the new collection materials">Прикрепите материалы по новой коллекции</li><li data-ru="Вставьте промт" data-en="Paste the prompt">Вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · шпаргалка для команд магазинов" data-en="Prompt · cheat sheet for store teams">Промт · шпаргалка для команд магазинов</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команд магазинов на одну страницу — её можно разослать директорам зоны.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя." data-en="Here are the new collection materials: [attach].
-Make a one-page cheat sheet for store teams that can be sent to the area directors.
-Table: model — composition — care — what to pair it with.
-Only what is in the materials, don’t add anything of your own.">Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команд магазинов на одну страницу — её можно разослать директорам зоны.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя.</div></div>
-    </article>
-    <article class="approach panel only-store" id="tab-collection-s">
-      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Шпаргалка по коллекции" data-en="Collection cheat sheet">Шпаргалка по коллекции</h3>
-      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
-      <ol class="steps-mini"><li data-ru="Откройте claude.ai" data-en="Open claude.ai">Откройте claude.ai</li><li data-ru="Прикрепите материалы по новой коллекции" data-en="Attach the new collection materials">Прикрепите материалы по новой коллекции</li><li data-ru="Вставьте промт" data-en="Paste the prompt">Вставьте промт</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Промт · шпаргалка для команды" data-en="Prompt · cheat sheet for the team">Промт · шпаргалка для команды</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команды магазина на одну страницу.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя." data-en="Here are the new collection materials: [attach].
-Make a one-page cheat sheet for the store team.
-Table: model — composition — care — what to pair it with.
-Only what is in the materials, don’t add anything of your own.">Вот материалы по новой коллекции: [прикрепите].
-Сделай шпаргалку для команды магазина на одну страницу.
-Таблица: модель — состав — уход — с чем сочетать.
-Только то, что есть в материалах, ничего не добавляй от себя.</div></div>
-    </article>
-    <article class="approach sage panel only-area" id="tab-deck">
-      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Данные → презентация" data-en="Data → presentation">Данные → презентация</h3>
-      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
-      <ol class="steps-mini"><li data-ru="Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome" data-en="Gather the data: a Power BI export or the tables Claude collected in Chrome">Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome</li><li data-ru="Откройте claude.ai и прикрепите файл или вставьте таблицы" data-en="Open claude.ai and attach the file or paste the tables">Откройте claude.ai и прикрепите файл или вставьте таблицы</li><li data-ru="Вставьте промт шага 1, проверьте структуру и цифры" data-en="Paste the step 1 prompt, check the structure and numbers">Вставьте промт шага 1, проверьте структуру и цифры</li><li data-ru="Вставьте промт шага 2 — получите слайды" data-en="Paste the step 2 prompt to get the slides">Вставьте промт шага 2 — получите слайды</li><li data-ru="Заполните последний слайд сами: выводы и действия" data-en="Fill in the last slide yourself: conclusions and actions">Заполните последний слайд сами: выводы и действия</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Шаг 1 · структура" data-en="Step 1 · structure">Шаг 1 · структура</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот данные по зоне: [прикрепите файл или вставьте таблицы].
-Разложи их в структуру презентации на 5–7 слайдов.
-На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
-Порядок: итог по зоне → сравнение магазинов → отклонения от плана → детали по категориям.
-Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
-Не делай выводов и рекомендаций." data-en="Here is the area data: [attach a file or paste tables].
-Lay it out as a presentation structure of 5–7 slides.
-On each slide: a factual headline, 2–3 key numbers, period and data source.
-Order: area total → store comparison → deviations from plan → details by category.
-Leave the last slide as an empty template “My conclusions and actions: goal — action — deadline — metric” — I will fill it in myself.
-No conclusions or recommendations.">Вот данные по зоне: [прикрепите файл или вставьте таблицы].
-Разложи их в структуру презентации на 5–7 слайдов.
-На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
-Порядок: итог по зоне → сравнение магазинов → отклонения от плана → детали по категориям.
-Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
-Не делай выводов и рекомендаций.</div></div><div class="prompt"><div class="label"><span data-ru="Шаг 2 · слайды" data-en="Step 2 · slides">Шаг 2 · слайды</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Сделай презентацию по этой структуре.
-Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
-Стиль: спокойный, минималистичный, без декоративных элементов.
-Слайд с выводами и действиями оставь с пустыми полями." data-en="Build a presentation from this structure.
-One slide — one idea. Large numbers, minimal text, tables instead of paragraphs.
-Style: calm, minimalist, no decorative elements.
-Leave the conclusions and actions slide with empty fields.">Сделай презентацию по этой структуре.
-Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
-Стиль: спокойный, минималистичный, без декоративных элементов.
-Слайд с выводами и действиями оставь с пустыми полями.</div></div>
-      <div class="rule" data-ru="Claude раскладывает факты по слайдам. Выводы и действия — ваши." data-en="Claude arranges the facts into slides. Conclusions and actions are yours.">Claude раскладывает факты по слайдам. Выводы и действия — ваши.</div>
-    </article>
-    <article class="approach sage panel only-store" id="tab-deck-s">
-      <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
-      <h3 data-ru="Данные → презентация" data-en="Data → presentation">Данные → презентация</h3>
-      <a class="open" href="https://claude.ai" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть claude.ai" data-en="Open claude.ai">Открыть claude.ai</span></a>
-      <ol class="steps-mini"><li data-ru="Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome" data-en="Gather the data: a Power BI export or the tables Claude collected in Chrome">Соберите данные: выгрузка из Power BI или таблицы, которые собрал Claude в Chrome</li><li data-ru="Откройте claude.ai и прикрепите файл или вставьте таблицы" data-en="Open claude.ai and attach the file or paste the tables">Откройте claude.ai и прикрепите файл или вставьте таблицы</li><li data-ru="Вставьте промт шага 1, проверьте структуру и цифры" data-en="Paste the step 1 prompt, check the structure and numbers">Вставьте промт шага 1, проверьте структуру и цифры</li><li data-ru="Вставьте промт шага 2 — получите слайды" data-en="Paste the step 2 prompt to get the slides">Вставьте промт шага 2 — получите слайды</li><li data-ru="Заполните последний слайд сами: выводы и действия" data-en="Fill in the last slide yourself: conclusions and actions">Заполните последний слайд сами: выводы и действия</li></ol>
-      <div class="prompt"><div class="label"><span data-ru="Шаг 1 · структура" data-en="Step 1 · structure">Шаг 1 · структура</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Вот данные по магазину: [прикрепите файл или вставьте таблицы].
-Разложи их в структуру презентации на 5–7 слайдов.
-На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
-Порядок: итог по магазину → отклонения от плана → детали по секциям и категориям.
-Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
-Не делай выводов и рекомендаций." data-en="Here is the store data: [attach a file or paste tables].
-Lay it out as a presentation structure of 5–7 slides.
-On each slide: a factual headline, 2–3 key numbers, period and data source.
-Order: store total → deviations from plan → details by section and category.
-Leave the last slide as an empty template “My conclusions and actions: goal — action — deadline — metric” — I will fill it in myself.
-No conclusions or recommendations.">Вот данные по магазину: [прикрепите файл или вставьте таблицы].
-Разложи их в структуру презентации на 5–7 слайдов.
-На каждом слайде: заголовок-факт, 2–3 ключевые цифры, период и источник данных.
-Порядок: итог по магазину → отклонения от плана → детали по секциям и категориям.
-Последний слайд оставь пустым шаблоном «Мои выводы и действия: цель — действие — срок — метрика» — его заполню сам.
-Не делай выводов и рекомендаций.</div></div><div class="prompt"><div class="label"><span data-ru="Шаг 2 · слайды" data-en="Step 2 · slides">Шаг 2 · слайды</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Сделай презентацию по этой структуре.
-Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
-Стиль: спокойный, минималистичный, без декоративных элементов.
-Слайд с выводами и действиями оставь с пустыми полями." data-en="Build a presentation from this structure.
-One slide — one idea. Large numbers, minimal text, tables instead of paragraphs.
-Style: calm, minimalist, no decorative elements.
-Leave the conclusions and actions slide with empty fields.">Сделай презентацию по этой структуре.
-Один слайд — одна мысль. Крупные цифры, минимум текста, таблицы вместо абзацев.
-Стиль: спокойный, минималистичный, без декоративных элементов.
-Слайд с выводами и действиями оставь с пустыми полями.</div></div>
-      <div class="rule" data-ru="Claude раскладывает факты по слайдам. Выводы и действия — ваши." data-en="Claude arranges the facts into slides. Conclusions and actions are yours.">Claude раскладывает факты по слайдам. Выводы и действия — ваши.</div>
-    </article>
-  </div>
-  <div class="rule" style="margin-top:16px;background:var(--white)" data-ru="Нашли промт, который хорошо сработал? Пришлите его — добавим в библиотеку на этой странице." data-en="Found a prompt that worked well? Send it in and we’ll add it to the library on this page.">Нашли промт, который хорошо сработал? Пришлите его — добавим в библиотеку на этой странице.</div>
-</section>
+</div>
 </div>
 
-<div class="view" id="view-install">
-<button class="back" data-view="tools" data-ru="← К инструкциям" data-en="← Back to instructions">← К инструкциям</button>
+<div class="view" id="view-builder">
 <section class="titleblock">
-  <h1 data-ru="Установка Claude in Chrome" data-en="Install Claude in Chrome">Установка Claude in Chrome</h1>
-  <p data-ru="Расширение ставится один раз — дальше Claude всегда под рукой в браузере." data-en="Install the extension once and Claude is always at hand in your browser.">Расширение ставится один раз — дальше Claude всегда под рукой в браузере.</p>
+  <h1 data-ru="Конструктор промта" data-en="Prompt builder">Конструктор промта</h1>
+  <p data-ru="Выберите результат — промт соберётся сам." data-en="Choose the result — the prompt builds itself.">Выберите результат — промт соберётся сам.</p>
 </section>
-
-<section class="section">
-  <div class="section-head"><h2 data-ru="1. Шаги установки" data-en="1. Installation steps">1. Шаги установки</h2></div>
-  <a class="cta" style="margin-top:0" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть в Chrome Web Store" data-en="Open in Chrome Web Store">Открыть в Chrome Web Store</span></a>
-  <p class="cta-note" data-ru="Открывайте в Google Chrome. Издатель — Anthropic." data-en="Open in Google Chrome. Publisher: Anthropic.">Открывайте в Google Chrome. Издатель — Anthropic.</p>
-  <div class="grid3" style="margin-top:16px">
-    <div class="card"><span class="n">01</span><h4 data-ru="Компьютер" data-en="A computer">Компьютер</h4><p data-ru="Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude." data-en="The extension works on a laptop or desktop. On your phone, use the web version or the Claude app.">Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude.</p></div>
-    <div class="card"><span class="n">02</span><h4>Google Chrome</h4><p data-ru="Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку." data-en="It has to be Chrome. If it isn’t on your work computer, submit a Help Desk request to install it.">Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку.</p></div>
-    <div class="card"><span class="n">03</span><h4 data-ru="Аккаунт Claude" data-en="A Claude account">Аккаунт Claude</h4><p data-ru="Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах." data-en="The same account you use on claude.ai. The extension is available on paid plans.">Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах.</p></div>
-  </div>
-  <div class="stage-list" style="margin-top:12px">
-    <article class="stage"><div class="stage-num">1</div><div><h3 data-ru="Установите" data-en="Install">Установите</h3><p data-ru="Нажмите «Установить», затем «Установить расширение»." data-en="Click “Add to Chrome”, then “Add extension”.">Нажмите «Установить», затем «Установить расширение».</p></div></article>
-    <article class="stage"><div class="stage-num">2</div><div><h3 data-ru="Закрепите значок" data-en="Pin the icon">Закрепите значок</h3><p data-ru="Значок пазла справа от адресной строки → булавка рядом с Claude." data-en="Puzzle icon next to the address bar → pin next to Claude.">Значок пазла справа от адресной строки → булавка рядом с Claude.</p></div></article>
-    <article class="stage"><div class="stage-num">3</div><div><h3 data-ru="Войдите" data-en="Sign in">Войдите</h3><p data-ru="Нажмите значок Claude и войдите в аккаунт." data-en="Click the Claude icon and sign in.">Нажмите значок Claude и войдите в аккаунт.</p></div></article>
-    <article class="stage"><div class="stage-num">4</div><div><h3 data-ru="Дайте доступ" data-en="Allow access">Дайте доступ</h3><p data-ru="Подтверждайте только рабочие сайты: Power BI и отчёты." data-en="Approve only work sites: Power BI and reports.">Подтверждайте только рабочие сайты: Power BI и отчёты.</p></div></article>
-    <article class="stage"><div class="stage-num">5</div><div><h3 data-ru="Проверьте" data-en="Test it">Проверьте</h3><p data-ru="Откройте любой сайт и напишите в панели:" data-en="Open any site and type in the panel:">Откройте любой сайт и напишите в панели:</p><div class="start-box"><div class="label" data-ru="Тестовый запрос" data-en="Test prompt">Тестовый запрос</div><span data-ru="Перечисли разделы меню на этой странице. Ничего не нажимай." data-en="List the menu sections on this page. Don’t click anything.">Перечисли разделы меню на этой странице. Ничего не нажимай.</span></div></div></article>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head"><h2 data-ru="2. Если не получилось" data-en="2. Troubleshooting">2. Если не получилось</h2></div>
-  <div class="fix">
-    <div><b data-ru="Нет кнопки «Установить»" data-en="No “Add to Chrome” button">Нет кнопки «Установить»</b><span data-ru="Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk." data-en="Open the link in Chrome. If Chrome is missing or installation is blocked, submit a Help Desk request.">Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk.</span></div>
-    <div><b data-ru="Нет значка Claude" data-en="No Claude icon">Нет значка Claude</b><span data-ru="Закрепите через пазл (шаг 2)." data-en="Pin it via the puzzle icon (step 2).">Закрепите через пазл (шаг 2).</span></div>
-    <div><b data-ru="Не входит" data-en="Can’t sign in">Не входит</b><span data-ru="Тот же аккаунт, что на claude.ai, с платным тарифом." data-en="Same account as on claude.ai, on a paid plan.">Тот же аккаунт, что на claude.ai, с платным тарифом.</span></div>
-    <div><b data-ru="Не видит страницу" data-en="Can’t see the page">Не видит страницу</b><span data-ru="Обновите страницу и дайте доступ." data-en="Reload the page and allow access.">Обновите страницу и дайте доступ.</span></div>
+<section class="section" id="builder">
+  
+  <div class="pb">
+    <div class="pb-steps">
+      <div class="pb-step pb-goal" data-part="0"><span class="n">01</span><h4 data-ru="Что хотите получить в итоге?" data-en="What do you want to get in the end?">Что хотите получить в итоге?</h4><div class="chips" id="pbGoal"></div><div class="pb-hint" id="pbHint"></div></div>
+      <div class="pb-rest" id="pbRest">
+      <div class="pb-step" data-part="1"><span class="n">02</span><h4 data-ru="Где и за какой период" data-en="Where and what period">Где и за какой период</h4>
+        <div class="chips" id="pbSource"></div>
+        <div class="pb-sub" data-ru="Период" data-en="Period">Период</div><div class="chips" id="pbPeriod"></div>
+        <div class="pb-sub" data-ru="Уточнение (необязательно)" data-en="Details (optional)">Уточнение (необязательно)</div><input type="text" id="pbScope" data-ph-ru="например: магазины зоны, категория «Пальто»" data-ph-en="e.g. area stores, “Coats” category" data-ph-store-ru="например: секция WOMAN, категория «Пальто»" data-ph-store-en="e.g. WOMAN section, “Coats” category" placeholder="например: магазины зоны, категория «Пальто»"></div>
+      <div class="pb-step" data-part="2"><span class="n">03</span><h4 data-ru="Что нельзя делать" data-en="What not to do">Что нельзя делать</h4><div class="chips" id="pbDont"></div></div>
+      <div class="pb-step" data-part="3"><span class="n">04</span><h4 data-ru="Что собрать" data-en="What to collect">Что собрать</h4><div class="chips" id="pbCollect"></div>
+        <div class="pb-sub" data-ru="Своё (необязательно)" data-en="Your own (optional)">Своё (необязательно)</div><input type="text" id="pbExtra" data-ph-ru="например: отдельно по каждому магазину" data-ph-en="e.g. separately for each store" placeholder="например: отдельно по каждому магазину"></div>
+      <div class="pb-step" data-part="4"><span class="n">05</span><h4 data-ru="Дополнительно" data-en="Extras">Дополнительно</h4><div class="chips" id="pbExtras"></div></div>
+      </div>
+    </div>
+    <div class="pb-out"><div class="label"><span data-ru="Ваш промт" data-en="Your prompt">Ваш промт</span><button class="copy" id="pbCopy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="pb-text" id="pbText"></div><button class="pb-reset" id="pbReset" data-ru="Сбросить" data-en="Reset">Сбросить</button></div>
   </div>
 </section>
+<div class="pb-bar" id="pbBar"><span data-ru="Промт готов" data-en="Prompt ready">Промт готов</span><button class="see" id="pbSee" data-ru="Показать" data-en="Show">Показать</button><button class="cp" id="pbCp" data-ru="Копировать" data-en="Copy">Копировать</button></div>
 </div>
 
-<div class="view" id="view-guide">
-<button class="back" data-view="tools" data-ru="← К инструкциям" data-en="← Back to instructions">← К инструкциям</button>
+<div class="view" id="view-learn">
 <section class="titleblock">
-  <h1 data-ru="Claude: веб и Chrome" data-en="Claude: web and Chrome">Claude: веб и Chrome</h1>
-  <p data-ru="Две версии — для разных задач. Аккаунт один." data-en="Two versions for different tasks. One account.">Две версии — для разных задач. Аккаунт один.</p>
+  <h1 data-ru="Обучение" data-en="Learning">Обучение</h1>
+  <p data-ru="Как работать с Claude так, чтобы цифры были точными, а решения — вашими." data-en="How to work with Claude so the numbers are accurate and the decisions are yours.">Как работать с Claude так, чтобы цифры были точными, а решения — вашими.</p>
+</section>
+<section class="section" >
+  <div class="section-head"><h2 data-ru="Как составить любой промт" data-en="How to write any prompt">Как составить любой промт</h2></div>
+  <div class="composer"><div class="label" data-ru="Промт собирается" data-en="Prompt being built">Промт собирается</div><div class="ctext" id="ctext"></div></div>
+  <div class="grid4"><div data-step="1"><span class="n">01</span><b data-ru="Где и за какой период" data-en="Where and what period">Где и за какой период</b><span data-ru="«в этом отчёте за прошлую неделю»" data-en="“in this report for last week”">«в этом отчёте за прошлую неделю»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Без рамки Claude возьмёт не ту страницу или данные за весь год. Чёткие границы — точные цифры." data-en="Without a frame Claude may take the wrong page or a whole year of data. Clear limits mean accurate numbers.">Без рамки Claude возьмёт не ту страницу или данные за весь год. Чёткие границы — точные цифры.</span></p></div><div data-step="2"><span class="n">02</span><b data-ru="Что нельзя делать" data-en="What not to do">Что нельзя делать</b><span data-ru="«ничего не выгружай и не меняй»" data-en="“don’t export or change anything”">«ничего не выгружай и не меняй»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Claude в Chrome умеет нажимать кнопки и отправлять. Запрет защищает от случайного письма, удаления или покупки." data-en="Claude in Chrome can click buttons and send. The restriction protects against an accidental email, deletion or purchase.">Claude в Chrome умеет нажимать кнопки и отправлять. Запрет защищает от случайного письма, удаления или покупки.</span></p></div><div data-step="3"><span class="n">03</span><b data-ru="Что собрать" data-en="What to collect">Что собрать</b><span data-ru="«продажи, план, отклонения»" data-en="“sales, plan, deviations”">«продажи, план, отклонения»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Конкретный список — нужные цифры, а не пересказ всего подряд. Такой результат легко сверить с отчётом." data-en="A specific list gives the numbers you need, not a retelling of everything. It is easy to check against the report.">Конкретный список — нужные цифры, а не пересказ всего подряд. Такой результат легко сверить с отчётом.</span></p></div><div data-step="4"><span class="n">04</span><b data-ru="В каком виде" data-en="In what format">В каком виде</b><span data-ru="«таблицей, без выводов»" data-en="“as a table, no conclusions”">«таблицей, без выводов»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Таблицу легко проверить и вставить в отчёт. «Без выводов» — чтобы решение оставалось за вами." data-en="A table is easy to check and paste into a report. “No conclusions” keeps the decision with you.">Таблицу легко проверить и вставить в отчёт. «Без выводов» — чтобы решение оставалось за вами.</span></p></div></div>
+  <div class="rule" data-ru="Хороший промт = где + что нельзя + что собрать + в каком виде." data-en="A good prompt = where + what not to do + what to collect + in what format.">Хороший промт = где + что нельзя + что собрать + в каком виде.</div>
+  <div class="approaches trust" style="margin-top:12px">
+    <article class="approach"><span class="approach-tag" data-ru="Почему без выводов" data-en="Why no conclusions">Почему без выводов</span><h3 data-ru="Цифрам — да, выводам — нет" data-en="Trust numbers, not conclusions">Цифрам — да, выводам — нет</h3><ul><li data-ru="Claude не знает контекста: акций, погоды, ремонта, смены персонала. Это знаете вы." data-en="Claude doesn’t know the context: promotions, weather, renovation, staff changes. You do.">Claude не знает контекста: акций, погоды, ремонта, смены персонала. Это знаете вы.</li><li data-ru="Он может ошибиться при чтении страницы: пропустить строку, не тот фильтр, неверно посчитать среднее." data-en="It can misread a page: skip a row, use the wrong filter, miscalculate an average.">Он может ошибиться при чтении страницы: пропустить строку, не тот фильтр, неверно посчитать среднее.</li><li data-ru="Неверный вывод звучит так же уверенно, как верный." data-en="A wrong conclusion sounds just as confident as a right one.">Неверный вывод звучит так же уверенно, как верный.</li><li data-ru="Решение и ответственность — ваши. Свой вывод вы сможете объяснить команде." data-en="The decision and responsibility are yours. You can explain your own conclusion to the team.">Решение и ответственность — ваши. Свой вывод вы сможете объяснить команде.</li></ul></article>
+    <article class="approach sage"><span class="approach-tag" data-ru="Как проверять" data-en="How to check">Как проверять</span><h3 data-ru="Доверяй, но сверяй" data-en="Trust, but verify">Доверяй, но сверяй</h3><ul><li data-ru="Сверьте 2–3 ключевые цифры с отчётом." data-en="Check 2–3 key numbers against the report.">Сверьте 2–3 ключевые цифры с отчётом.</li><li data-ru="Просите указывать источник каждой цифры: страница, фильтр, период." data-en="Ask for the source of every number: page, filter, period.">Просите указывать источник каждой цифры: страница, фильтр, период.</li><li data-ru="Если данных нет — пусть пишет «нет данных», а не угадывает." data-en="If data is missing, it should say “no data” rather than guess.">Если данных нет — пусть пишет «нет данных», а не угадывает.</li><li data-ru="Что-то выглядит странно — откройте источник и посмотрите сами." data-en="If something looks odd, open the source and look yourself.">Что-то выглядит странно — откройте источник и посмотрите сами.</li></ul></article>
+  </div>
 </section>
 
 <section class="section">
-  <div class="section-head"><h2 data-ru="1. Что для чего" data-en="1. Which one when">1. Что для чего</h2></div>
+  <div class="section-head"><h2 data-ru="Веб или Chrome" data-en="Web or Chrome">Веб или Chrome</h2></div>
   <div class="approaches">
     <article class="approach">
       <span class="approach-tag" data-ru="Веб · claude.ai" data-en="Web · claude.ai">Веб · claude.ai</span>
@@ -1006,23 +1056,62 @@ Leave the conclusions and actions slide with empty fields.">Сделай пре�
         <li data-ru="Пройти по нескольким вкладкам и свести всё в одну таблицу" data-en="Go through several tabs and combine everything into one table">Пройти по нескольким вкладкам и свести всё в одну таблицу</li>
       </ul>
       <p class="where" data-ru="Только Google Chrome на компьютере" data-en="Google Chrome on a computer only">Только Google Chrome на компьютере</p>
-      <button class="go" data-view="install" data-ru="Как установить" data-en="How to install">Как установить</button>
+      <button class="go" data-go="install" data-ru="Как установить" data-en="How to install">Как установить</button>
     </article>
   </div>
   <div class="rule" data-ru="Есть файл — веб. Данные только на экране — Chrome." data-en="Have a file — web. Data only on screen — Chrome.">Есть файл — веб. Данные только на экране — Chrome.</div>
 </section>
 
 <section class="section">
-  <div class="section-head"><h2 data-ru="2. Безопасность" data-en="2. Safety">2. Безопасность</h2></div>
+  <div class="section-head"><h2 data-ru="Безопасность" data-en="Safety">Безопасность</h2></div>
   <div class="grid3">
     <div class="card sage"><h4 data-ru="Пароли — сами" data-en="Passwords: yourself">Пароли — сами</h4><p data-ru="Не пишите пароли в чат." data-en="Never type passwords into the chat.">Не пишите пароли в чат.</p></div>
     <div class="card sage only-area"><h4 data-ru="Почта — только чтение" data-en="Email: read only">Почта — только чтение</h4><p data-ru="Письма отправляете сами. Что-то не так — стоп в панели." data-en="You send emails yourself. Something wrong — stop it from the panel.">Письма отправляете сами. Что-то не так — стоп в панели.</p></div><div class="card sage only-store"><h4 data-ru="Следите" data-en="Watch">Следите</h4><p data-ru="Claude работает у вас на глазах. Что-то не так — остановите кнопкой в панели." data-en="Claude works in front of you. Something wrong — stop it from the panel.">Claude работает у вас на глазах. Что-то не так — остановите кнопкой в панели.</p></div>
     <div class="card sage"><h4 data-ru="Без персданных" data-en="No personal data">Без персданных</h4><p data-ru="ФИО, телефоны, зарплаты — не собираем." data-en="No names, phones or salaries.">ФИО, телефоны, зарплаты — не собираем.</p></div>
   </div>
 </section>
+
+<section class="section"><div class="tiles"><button class="tile wide" data-go="install"><b data-ru="Установка Claude in Chrome" data-en="Install Claude in Chrome">Установка Claude in Chrome</b><span data-ru="5 шагов и что делать, если не получилось" data-en="5 steps and what to do if it fails">5 шагов и что делать, если не получилось</span></button></div></section>
 </div>
 
+<div class="view" id="view-install">
+<button class="back" data-go="" data-ru="← Все задачи" data-en="← All tasks">← Все задачи</button>
+<section class="titleblock">
+  <h1 data-ru="Установка Claude in Chrome" data-en="Install Claude in Chrome">Установка Claude in Chrome</h1>
+  <p data-ru="Расширение ставится один раз — дальше Claude всегда под рукой в браузере." data-en="Install the extension once and Claude is always at hand in your browser.">Расширение ставится один раз — дальше Claude всегда под рукой в браузере.</p>
+</section>
 
+<section class="section">
+  <div class="section-head"><h2 data-ru="Шаги установки" data-en="Installation steps">Шаги установки</h2></div>
+  <a class="cta" style="margin-top:0" href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener"><span class="dot"></span><span data-ru="Открыть в Chrome Web Store" data-en="Open in Chrome Web Store">Открыть в Chrome Web Store</span></a>
+  <p class="cta-note" data-ru="Открывайте в Google Chrome. Издатель — Anthropic." data-en="Open in Google Chrome. Publisher: Anthropic.">Открывайте в Google Chrome. Издатель — Anthropic.</p>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><span class="n">01</span><h4 data-ru="Компьютер" data-en="A computer">Компьютер</h4><p data-ru="Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude." data-en="The extension works on a laptop or desktop. On your phone, use the web version or the Claude app.">Расширение работает на ноутбуке или настольном компьютере. На телефоне можно пользоваться веб-версией или приложением Claude.</p></div>
+    <div class="card"><span class="n">02</span><h4>Google Chrome</h4><p data-ru="Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку." data-en="It has to be Chrome. If it isn’t on your work computer, submit a Help Desk request to install it.">Нужен именно Chrome. Если его нет на рабочем компьютере, оставьте заявку в Help Desk на установку.</p></div>
+    <div class="card"><span class="n">03</span><h4 data-ru="Аккаунт Claude" data-en="A Claude account">Аккаунт Claude</h4><p data-ru="Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах." data-en="The same account you use on claude.ai. The extension is available on paid plans.">Тот же аккаунт, что и на claude.ai. Расширение доступно на платных тарифах.</p></div>
+  </div>
+  <div class="stage-list" style="margin-top:12px">
+    <article class="stage"><div class="stage-num">1</div><div><h3 data-ru="Установите" data-en="Install">Установите</h3><p data-ru="Нажмите «Установить», затем «Установить расширение»." data-en="Click “Add to Chrome”, then “Add extension”.">Нажмите «Установить», затем «Установить расширение».</p></div></article>
+    <article class="stage"><div class="stage-num">2</div><div><h3 data-ru="Закрепите значок" data-en="Pin the icon">Закрепите значок</h3><p data-ru="Значок пазла справа от адресной строки → булавка рядом с Claude." data-en="Puzzle icon next to the address bar → pin next to Claude.">Значок пазла справа от адресной строки → булавка рядом с Claude.</p></div></article>
+    <article class="stage"><div class="stage-num">3</div><div><h3 data-ru="Войдите" data-en="Sign in">Войдите</h3><p data-ru="Нажмите значок Claude и войдите в аккаунт." data-en="Click the Claude icon and sign in.">Нажмите значок Claude и войдите в аккаунт.</p></div></article>
+    <article class="stage"><div class="stage-num">4</div><div><h3 data-ru="Дайте доступ" data-en="Allow access">Дайте доступ</h3><p data-ru="Подтверждайте только рабочие сайты: Power BI и отчёты." data-en="Approve only work sites: Power BI and reports.">Подтверждайте только рабочие сайты: Power BI и отчёты.</p></div></article>
+    <article class="stage"><div class="stage-num">5</div><div><h3 data-ru="Проверьте" data-en="Test it">Проверьте</h3><p data-ru="Откройте любой сайт и напишите в панели:" data-en="Open any site and type in the panel:">Откройте любой сайт и напишите в панели:</p><div class="start-box"><div class="label" data-ru="Тестовый запрос" data-en="Test prompt">Тестовый запрос</div><span data-ru="Перечисли разделы меню на этой странице. Ничего не нажимай." data-en="List the menu sections on this page. Don’t click anything.">Перечисли разделы меню на этой странице. Ничего не нажимай.</span></div></div></article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2 data-ru="Если не получилось" data-en="Troubleshooting">Если не получилось</h2></div>
+  <div class="fix">
+    <div><b data-ru="Нет кнопки «Установить»" data-en="No “Add to Chrome” button">Нет кнопки «Установить»</b><span data-ru="Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk." data-en="Open the link in Chrome. If Chrome is missing or installation is blocked, submit a Help Desk request.">Откройте ссылку в Chrome. Если Chrome нет или установка заблокирована — заявка в Help Desk.</span></div>
+    <div><b data-ru="Нет значка Claude" data-en="No Claude icon">Нет значка Claude</b><span data-ru="Закрепите через пазл (шаг 2)." data-en="Pin it via the puzzle icon (step 2).">Закрепите через пазл (шаг 2).</span></div>
+    <div><b data-ru="Не входит" data-en="Can’t sign in">Не входит</b><span data-ru="Тот же аккаунт, что на claude.ai, с платным тарифом." data-en="Same account as on claude.ai, on a paid plan.">Тот же аккаунт, что на claude.ai, с платным тарифом.</span></div>
+    <div><b data-ru="Не видит страницу" data-en="Can’t see the page">Не видит страницу</b><span data-ru="Обновите страницу и дайте доступ." data-en="Reload the page and allow access.">Обновите страницу и дайте доступ.</span></div>
+  </div>
+</section>
+<div style="margin-top:28px"><button class="cta" data-installed style="border:0;font:inherit;cursor:pointer"><span class="dot"></span><span data-ru="Готово, расширение установлено" data-en="Done, the extension is installed">Готово, расширение установлено</span></button></div>
+</div>
+
+<nav class="bottomnav"><button data-go="" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span data-ru="Задачи" data-en="Tasks">Задачи</span></button><button data-go="builder" data-nav="builder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h6"/></svg><span data-ru="Конструктор" data-en="Builder">Конструктор</span></button><button data-go="learn" data-nav="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg><span data-ru="Обучение" data-en="Learning">Обучение</span></button></nav>
 <footer ><span data-ru="Далее: правила работы с Claude для аналитики" data-en="Next: ground rules for analytics with Claude">Далее: правила работы с Claude для аналитики</span> · <button class="exit" onclick="lockGate()" data-ru="Сменить доступ" data-en="Switch access">Сменить доступ</button></footer>
 </div>
 
@@ -1032,9 +1121,21 @@ let LANG='ru';
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
 document.querySelectorAll('.prompt .copy').forEach(b=>b.onclick=async()=>{const txt=b.closest('.prompt').querySelector('.txt').textContent;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}toast(ok?(LANG==='ru'?'Скопировано':'Copied'):(LANG==='ru'?'Не удалось скопировать':'Copy failed'));if(ok){b.classList.add('done');b.textContent='✓';setTimeout(()=>{b.classList.remove('done');b.textContent=b.dataset[LANG]},1400)}});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const sec=b.closest('section');sec.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));sec.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+b.dataset.tab))});
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('.views .pillbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{const v=b.dataset.view;const cur=document.querySelector('.view.active').id.slice(5);showView(b.closest('.views')&&cur===v?'tools':v)});
-{const h=location.hash.slice(1);if(['install','guide','tools'].includes(h)&&h!=='tools')showView(h)}
+function route(){
+  let h=decodeURIComponent(location.hash.slice(1));let v=h||'home',t='';
+  if(h.startsWith('task/')){v='task';t=h.slice(5)}
+  if(!['home','task','builder','learn','install'].includes(v))v='home';
+  if(v==='task'){const pg=document.getElementById('task-'+t);if(!pg||getComputedStyle(pg).display==='none'&&pg.classList.contains('only-'+(ROLE==='area'?'store':'area'))){v='home'}else{document.querySelectorAll('.task-page').forEach(x=>x.classList.toggle('active',x===pg))}}
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));
+  const nav=v==='task'?'home':v;document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===nav));
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const to=b.dataset.go;if(('#'+to)===location.hash||(to===''&&!location.hash))route();else location.hash=to});
+window.addEventListener('hashchange',route);
+const IKEY='claude-guide-installed';
+function syncInstalled(){let v=false;try{v=localStorage.getItem(IKEY)==='1'}catch(e){}document.getElementById('installBanner').classList.toggle('hide',v)}
+document.querySelectorAll('[data-installed]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();try{localStorage.setItem(IKEY,'1')}catch(e2){}syncInstalled();toast(LANG==='ru'?'Отлично, можно начинать':'Great, you can start');if(location.hash==='#install')location.hash=''}));
+syncInstalled();
 const SEGS={ru:['Пройди по этому отчёту за прошлую неделю. ','Ничего не выгружай и не меняй настройки. ','Собери продажи, план и отклонения. ','Покажи таблицей, без выводов.'],
 en:['Go through this report for last week. ','Don’t export anything or change settings. ','Collect sales, plan and deviations. ','Show it as a table, no conclusions.']};
 let RUN=0;
@@ -1053,7 +1154,7 @@ function compose(){const id=++RUN,box=document.getElementById('ctext'),cells=doc
     box.querySelectorAll('.seg').forEach(x=>x.classList.remove('now'));cells.forEach(c=>c.classList.remove('on'));
     await wait(2600)}})()}
 function setupReveal(){
-  const sel='.view .section-head,.view .titleblock,.card,.stage,.approach:not(.panel),.fix div,.grid4 div,.rule,.composer,.tabs,.cta';
+  const sel='.tile,.banner,.view .section-head,.view .titleblock,.card,.stage,.approach:not(.panel),.fix div,.grid4 div,.rule,.composer,.tabs,.cta';
   const els=[...document.querySelectorAll(sel)];
   if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   els.forEach(el=>el.classList.add('reveal'));
@@ -1137,7 +1238,7 @@ function pbBind(){
   ['pbScope','pbExtra'].forEach(id=>document.getElementById(id).addEventListener('input',pbText));
   root.querySelectorAll('.pb-step').forEach(st=>{const on=v=>{st.classList.toggle('focus',v);document.querySelectorAll('#pbText span[data-part]').forEach(sp=>sp.classList.toggle('hl',v&&sp.dataset.part===st.dataset.part))};st.addEventListener('mouseenter',()=>on(true));st.addEventListener('mouseleave',()=>on(false));st.addEventListener('focusin',()=>on(true));st.addEventListener('focusout',()=>on(false))});
   document.getElementById('pbReset').onclick=()=>{document.getElementById('pbScope').value='';document.getElementById('pbExtra').value='';PBS={goal:null};pbRender()};
-  const bar=document.getElementById('pbBar'),out=document.querySelector('.pb-out');let inB=false,outV=false;const upd=()=>bar.classList.toggle('show',!!PBS.goal&&inB&&!outV&&document.getElementById('view-tools').classList.contains('active'));
+  const bar=document.getElementById('pbBar'),out=document.querySelector('.pb-out');let inB=false,outV=false;const upd=()=>bar.classList.toggle('show',!!PBS.goal&&inB&&!outV&&document.getElementById('view-builder').classList.contains('active'));
   if('IntersectionObserver' in window){new IntersectionObserver(e=>{inB=e[0].isIntersecting;upd()}).observe(root.querySelector('.pb-steps'));new IntersectionObserver(e=>{outV=e[0].isIntersecting;upd()}).observe(out)}
   document.getElementById('pbSee').onclick=()=>out.scrollIntoView({behavior:'smooth',block:'center'});
   document.getElementById('pbCp').onclick=()=>document.getElementById('pbCopy').click();
@@ -1147,7 +1248,7 @@ const H=(str,seed=7)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;
 const CODES={area:'mf4bc3i2bs',store:'18zzx5cpvby'},RKEY='claude-guide-role';
 let pick='';
 function fixTabs(){document.querySelectorAll('section').forEach(sec=>{const tabs=[...sec.querySelectorAll('.tab')];if(!tabs.length)return;const vis=t=>t.offsetParent!==null||getComputedStyle(t).display!=='none';const act=tabs.find(t=>t.classList.contains('active'));if(!act||getComputedStyle(act).display==='none'){const first=tabs.find(t=>getComputedStyle(t).display!=='none');if(first)first.click()}})}
-function applyRole(r){ROLE=r;document.body.dataset.role=r;document.body.classList.remove('locked');document.title=(LANG==='ru'?'Claude · ':'Claude · ')+(r==='area'?'Area Team':(LANG==='ru'?'Магазин':'Store'));fixTabs();PBS={goal:null};pbRender();try{localStorage.setItem(RKEY,r)}catch(e){}}
+function applyRole(r){ROLE=r;document.body.dataset.role=r;document.body.classList.remove('locked');document.title=(LANG==='ru'?'Claude · ':'Claude · ')+(r==='area'?'Area Team':(LANG==='ru'?'Магазин':'Store'));fixTabs();PBS={goal:null};pbRender();route();try{localStorage.setItem(RKEY,r)}catch(e){}}
 function lockGate(){document.body.classList.add('locked');delete document.body.dataset.role;const i=document.getElementById('pinInput');i.value='';setTimeout(()=>i.focus(),50);document.getElementById('pinBtn').disabled=true;document.getElementById('gateErr').textContent='';try{localStorage.removeItem(RKEY)}catch(e){}window.scrollTo(0,0)}
 function setupGate(){
   document.getElementById('pinInput').addEventListener('input',e=>{document.getElementById('pinBtn').disabled=!e.target.value;document.getElementById('gateErr').textContent=''});
