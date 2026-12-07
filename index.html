@@ -294,7 +294,7 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Подготовить" data-en="Prepare">Подготовить</div>
-  <div class="tiles"><button class="tile only-area" data-go="task/deck"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/deck-s"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile" data-go="task/minutes"><b data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-area" data-go="task/collection"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/collection-s"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button></div>
+  <div class="tiles"><button class="tile only-store" data-go="task/speech"><b data-ru="Подготовка к созвону" data-en="Call prep">Подготовка к созвону</b><span data-ru="Power BI · выступление · вопросы" data-en="Power BI · talk · questions">Power BI · выступление · вопросы</span></button><button class="tile only-area" data-go="task/speech-a"><b data-ru="Обзор отдела для созвона" data-en="Department review for the call">Обзор отдела для созвона</b><span data-ru="Power BI · обзор · вопросы магазинам" data-en="Power BI · review · questions to stores">Power BI · обзор · вопросы магазинам</span></button><button class="tile only-area" data-go="task/deck"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/deck-s"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile" data-go="task/minutes"><b data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-area" data-go="task/collection"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/collection-s"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button></div>
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Подумать о будущем" data-en="Think about the future">Подумать о будущем</div>
@@ -1165,6 +1165,172 @@ At the end ask me 3 questions: which scenario I take for the area, which store a
 Не советуй, какой сценарий выбрать, и не объясняй причины — только расчёт.
 Отдельно: сумма сценариев по магазинам против плана зоны.
 В конце задай мне 3 вопроса: какой сценарий я беру для зоны, с каким магазином и каким показателем начну, когда и как проверю прогресс вместе с директорами.</div></div><div class="rule" data-ru="Claude считает арифметику. Допущения и выбор сценария — ваши." data-en="Claude does the arithmetic. The assumptions and the choice of scenario are yours.">Claude считает арифметику. Допущения и выбор сценария — ваши.</div>
+    </article>
+</div>
+<div class="task-page only-store" id="task-speech">
+    <article class="approach">
+      <span class="approach-tag" data-ru="Шаг 1 · Chrome · Power BI" data-en="Step 1 · Chrome · Power BI">Шаг 1 · Chrome · Power BI</span>
+      <h3 data-ru="Факты недели" data-en="Facts of the week">Факты недели</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL, нужный отчёт" data-en="Open Power BI → the RETAIL app, the report you need">Откройте Power BI → приложение RETAIL, нужный отчёт</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li><li data-ru="Сверьте 2–3 цифры с отчётом" data-en="Check 2–3 numbers against the report">Сверьте 2–3 цифры с отчётом</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · факты" data-en="Prompt · facts">Промт · факты</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Мой магазин: [магазин]. Отдел: [например: детский]. Период: прошлая неделя.
+Можно переключать страницы и фильтры отчётов RET_Sales_V3, RET_DS и RET_Ranking. Ничего не выгружай и не меняй настройки.
+Собери факты:
+1. Отдел за неделю: выполнение плана в деньгах и единицах, к прошлому году, к прошлой неделе, средний чек, доля отдела в магазине.
+2. По каждому гендеру / бару отдела: продажи в единицах, к прошлому году и к прошлой неделе, ротация, сток.
+3. Категории с самым большим ростом и самым большим падением к прошлому году — по 3 в каждом гендере.
+4. Товары с флагами в ACTION (LOW ROTATION, NO FLOOR, END SOON) — сгруппируй по флагу.
+5. Продажи со скидкой: единицы и доля.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Без причин, оценок и выводов." data-en="My store: [store]. Department: [e.g. kids]. Period: last week.
+You may switch pages and filters in the RET_Sales_V3, RET_DS and RET_Ranking reports. Don’t export anything or change settings.
+Collect the facts:
+1. Department for the week: plan achievement in money and units, vs last year, vs last week, average ticket, department share of the store.
+2. For each gender / buyer group: unit sales, vs last year and vs last week, rotation, stock.
+3. Categories with the biggest growth and the biggest drop vs last year — 3 of each per gender.
+4. Items with ACTION flags (LOW ROTATION, NO FLOOR, END SOON) — grouped by flag.
+5. Discounted sales: units and share.
+Show as tables.
+For every number state the report page. If data is missing, write “no data”.
+No causes, assessments or conclusions.">Мой магазин: [магазин]. Отдел: [например: детский]. Период: прошлая неделя.
+Можно переключать страницы и фильтры отчётов RET_Sales_V3, RET_DS и RET_Ranking. Ничего не выгружай и не меняй настройки.
+Собери факты:
+1. Отдел за неделю: выполнение плана в деньгах и единицах, к прошлому году, к прошлой неделе, средний чек, доля отдела в магазине.
+2. По каждому гендеру / бару отдела: продажи в единицах, к прошлому году и к прошлой неделе, ротация, сток.
+3. Категории с самым большим ростом и самым большим падением к прошлому году — по 3 в каждом гендере.
+4. Товары с флагами в ACTION (LOW ROTATION, NO FLOOR, END SOON) — сгруппируй по флагу.
+5. Продажи со скидкой: единицы и доля.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Без причин, оценок и выводов.</div></div>
+    </article>
+    <article class="approach sage">
+      <span class="approach-tag" data-ru="Шаг 2 · тот же чат" data-en="Step 2 · same chat">Шаг 2 · тот же чат</span>
+      <h3 data-ru="Выступление на 2–3 минуты" data-en="A 2–3 minute talk">Выступление на 2–3 минуты</h3>
+      <ol class="steps-mini"><li data-ru="В том же чате вставьте второй промт" data-en="Paste the second prompt into the same chat">В том же чате вставьте второй промт</li><li data-ru="Заполните заметки в [ ] — это ваш взгляд из зала" data-en="Fill in your notes in the [ ] — your view from the shop floor">Заполните заметки в [ ] — это ваш взгляд из зала</li><li data-ru="Прочитайте выступление вслух один раз" data-en="Read the talk out loud once">Прочитайте выступление вслух один раз</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · выступление" data-en="Prompt · talk">Промт · выступление</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Помоги подготовить моё выступление на созвоне на 2–3 минуты.
+Возьми факты, которые ты собрал, и мои заметки:
+– что делали на прошлой неделе и что сработало: [ ]
+– проблемы с товаром (размеры, вариативность, покрытие зон): [ ]
+– поставки — пришло и ждём: [ ]
+– фокус и действия на эту неделю: [ ]
+– риски и что нужно от офиса: [ ]
+Собери выступление в таком порядке:
+1. Итог недели — 2–3 цифры.
+2. Что сработало — категории с ростом и что мы для этого сделали (только из моих заметок).
+3. Где минус и какие факты рядом: сток, размеры, ротация.
+4. Поставки.
+5. Фокус и действия на неделю.
+6. Риски и просьбы.
+Коротко, по пунктам, с цифрами. Причины и действия бери только из моих заметок — если пункт пустой, оставь [ваш комментарий]." data-en="Help me prepare a 2–3 minute talk for the call.
+Use the facts you collected and my notes:
+– what we did last week and what worked: [ ]
+– product issues (sizes, range, zone coverage): [ ]
+– deliveries — received and expected: [ ]
+– focus and actions for this week: [ ]
+– risks and what I need from the office: [ ]
+Build the talk in this order:
+1. Week result — 2–3 numbers.
+2. What worked — growing categories and what we did for it (only from my notes).
+3. Where it is negative and which facts sit next to it: stock, sizes, rotation.
+4. Deliveries.
+5. Focus and actions for the week.
+6. Risks and requests.
+Short, in bullets, with numbers. Take causes and actions only from my notes — if a point is empty, leave [your comment].">Помоги подготовить моё выступление на созвоне на 2–3 минуты.
+Возьми факты, которые ты собрал, и мои заметки:
+– что делали на прошлой неделе и что сработало: [ ]
+– проблемы с товаром (размеры, вариативность, покрытие зон): [ ]
+– поставки — пришло и ждём: [ ]
+– фокус и действия на эту неделю: [ ]
+– риски и что нужно от офиса: [ ]
+Собери выступление в таком порядке:
+1. Итог недели — 2–3 цифры.
+2. Что сработало — категории с ростом и что мы для этого сделали (только из моих заметок).
+3. Где минус и какие факты рядом: сток, размеры, ротация.
+4. Поставки.
+5. Фокус и действия на неделю.
+6. Риски и просьбы.
+Коротко, по пунктам, с цифрами. Причины и действия бери только из моих заметок — если пункт пустой, оставь [ваш комментарий].</div></div>
+    </article>
+    <article class="approach">
+      <span class="approach-tag" data-ru="Шаг 3 · тот же чат" data-en="Step 3 · same chat">Шаг 3 · тот же чат</span>
+      <h3 data-ru="Репетиция вопросов" data-en="Question rehearsal">Репетиция вопросов</h3>
+      <ol class="steps-mini"><li data-ru="В том же чате вставьте третий промт" data-en="Paste the third prompt into the same chat">В том же чате вставьте третий промт</li><li data-ru="Отвечайте так, как ответили бы на созвоне" data-en="Answer as you would on the call">Отвечайте так, как ответили бы на созвоне</li><li data-ru="Где не хватило цифры или срока — допишите в план" data-en="Where a number or deadline was missing — add it to your plan">Где не хватило цифры или срока — допишите в план</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · вопросы" data-en="Prompt · questions">Промт · вопросы</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Теперь представь, что ты area-менеджер на этом созвоне. По моим цифрам и выступлению задай мне 5 вопросов, которые он скорее всего задаст.
+Например: за счёт чего догоним план прошлой недели и сделаем заложенный прирост; как покрыта зона, где минус; что будем делать, если не придёт пополнение.
+Задавай по одному и жди моего ответа. После каждого ответа скажи только, хватает ли в нём цифры, действия и срока — без оценок по сути." data-en="Now imagine you are the area manager on this call. Based on my numbers and talk, ask me the 5 questions they are most likely to ask.
+For example: how will we catch up last week’s plan and deliver the planned growth; how is the zone with the drop covered; what will we do if the replenishment doesn’t arrive.
+Ask one at a time and wait for my answer. After each answer only say whether it has a number, an action and a deadline — no judgement on the substance.">Теперь представь, что ты area-менеджер на этом созвоне. По моим цифрам и выступлению задай мне 5 вопросов, которые он скорее всего задаст.
+Например: за счёт чего догоним план прошлой недели и сделаем заложенный прирост; как покрыта зона, где минус; что будем делать, если не придёт пополнение.
+Задавай по одному и жди моего ответа. После каждого ответа скажи только, хватает ли в нём цифры, действия и срока — без оценок по сути.</div></div><div class="rule" data-ru="Цифры собирает Claude. Что сработало, почему и что делаем — говорите вы." data-en="Claude collects the numbers. What worked, why and what we do — that’s yours to say.">Цифры собирает Claude. Что сработало, почему и что делаем — говорите вы.</div>
+    </article>
+</div>
+<div class="task-page only-area" id="task-speech-a">
+    <article class="approach">
+      <span class="approach-tag" data-ru="Шаг 1 · Chrome · Power BI" data-en="Step 1 · Chrome · Power BI">Шаг 1 · Chrome · Power BI</span>
+      <h3 data-ru="Факты по отделу" data-en="Department facts">Факты по отделу</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL, нужный отчёт" data-en="Open Power BI → the RETAIL app, the report you need">Откройте Power BI → приложение RETAIL, нужный отчёт</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li><li data-ru="Сверьте 2–3 цифры с отчётом" data-en="Check 2–3 numbers against the report">Сверьте 2–3 цифры с отчётом</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · факты" data-en="Prompt · facts">Промт · факты</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Отдел: [например: детский]. Период: прошлая неделя и месяц с начала.
+Можно переключать страницы и фильтры отчётов RET_Sales_V3, RET_DS, RET_Ranking и RET_Factor_Analysis. Ничего не выгружай и не меняй настройки.
+Собери факты по отделу для зоны и каждого магазина:
+1. Неделя и месяц: к плану, к бюджету, к прогнозу, к прошлому году.
+2. Место каждого магазина в рейтинге по единицам и как оно изменилось к прошлой неделе.
+3. Продажи со скидкой: единицы и доля.
+4. По каждому гендеру / бару: к прошлому году и к прошлой неделе, доля в блоке, ротация, сток и транзит.
+5. Бары и категории в минусе к прошлому году.
+6. Изменения в топе продаж к прошлой неделе: что вошло, что выпало.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Без причин, оценок и выводов." data-en="Department: [e.g. kids]. Period: last week and month to date.
+You may switch pages and filters in the RET_Sales_V3, RET_DS, RET_Ranking and RET_Factor_Analysis reports. Don’t export anything or change settings.
+Collect department facts for the area and each store:
+1. Week and month: vs plan, vs budget, vs forecast, vs last year.
+2. Each store’s ranking position by units and how it changed vs last week.
+3. Discounted sales: units and share.
+4. For each gender / buyer group: vs last year and vs last week, share in block, rotation, stock and transit.
+5. Buyer groups and categories negative vs last year.
+6. Changes in the top sellers vs last week: what came in, what dropped out.
+Show as tables.
+For every number state the report page. If data is missing, write “no data”.
+No causes, assessments or conclusions.">Отдел: [например: детский]. Период: прошлая неделя и месяц с начала.
+Можно переключать страницы и фильтры отчётов RET_Sales_V3, RET_DS, RET_Ranking и RET_Factor_Analysis. Ничего не выгружай и не меняй настройки.
+Собери факты по отделу для зоны и каждого магазина:
+1. Неделя и месяц: к плану, к бюджету, к прогнозу, к прошлому году.
+2. Место каждого магазина в рейтинге по единицам и как оно изменилось к прошлой неделе.
+3. Продажи со скидкой: единицы и доля.
+4. По каждому гендеру / бару: к прошлому году и к прошлой неделе, доля в блоке, ротация, сток и транзит.
+5. Бары и категории в минусе к прошлому году.
+6. Изменения в топе продаж к прошлой неделе: что вошло, что выпало.
+Покажи таблицами.
+Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Без причин, оценок и выводов.</div></div>
+    </article>
+    <article class="approach sage">
+      <span class="approach-tag" data-ru="Шаг 2 · тот же чат" data-en="Step 2 · same chat">Шаг 2 · тот же чат</span>
+      <h3 data-ru="Обзор и вопросы магазинам" data-en="Review and questions for stores">Обзор и вопросы магазинам</h3>
+      <ol class="steps-mini"><li data-ru="В том же чате вставьте второй промт" data-en="Paste the second prompt into the same chat">В том же чате вставьте второй промт</li><li data-ru="Заполните заметки в [ ]" data-en="Fill in your notes in the [ ]">Заполните заметки в [ ]</li><li data-ru="Вопросы магазинам задайте на созвоне — ответы и экшн-план за ними" data-en="Ask the stores the questions on the call — the answers and action plan are theirs">Вопросы магазинам задайте на созвоне — ответы и экшн-план за ними</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · обзор" data-en="Prompt · review">Промт · обзор</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Помоги подготовить мой обзор отдела на созвоне.
+Возьми собранные факты и мои заметки:
+– что важно подсветить: [ ]
+– поставки и новинки этой недели: [ ]
+– на чём фокус этой недели: [ ]
+Собери обзор: итог → рейтинг → скидка → гендеры по порядку (цифры и проблемные места) → обувь и аксессуары → изменения в топе.
+В конце — по 1–2 вопроса каждому магазину по его самым большим отклонениям, например: за счёт чего догоните план и сделаете заложенный прирост; как покрыта зона в минусе.
+Коротко, по пунктам. Причины бери только из моих заметок." data-en="Help me prepare my department review for the call.
+Use the collected facts and my notes:
+– what is important to highlight: [ ]
+– deliveries and new items this week: [ ]
+– what this week’s focus is: [ ]
+Build the review: result → ranking → discount → genders in order (numbers and problem spots) → shoes and accessories → changes in the top.
+At the end — 1–2 questions for each store on its largest deviations, e.g.: how will you catch up the plan and deliver the planned growth; how is the negative zone covered.
+Short, in bullets. Take causes only from my notes.">Помоги подготовить мой обзор отдела на созвоне.
+Возьми собранные факты и мои заметки:
+– что важно подсветить: [ ]
+– поставки и новинки этой недели: [ ]
+– на чём фокус этой недели: [ ]
+Собери обзор: итог → рейтинг → скидка → гендеры по порядку (цифры и проблемные места) → обувь и аксессуары → изменения в топе.
+В конце — по 1–2 вопроса каждому магазину по его самым большим отклонениям, например: за счёт чего догоните план и сделаете заложенный прирост; как покрыта зона в минусе.
+Коротко, по пунктам. Причины бери только из моих заметок.</div></div><div class="rule" data-ru="Цифры собирает Claude. Выводы и вопросы к магазинам — ваши." data-en="Claude collects the numbers. Conclusions and questions to stores are yours.">Цифры собирает Claude. Выводы и вопросы к магазинам — ваши.</div>
     </article>
 </div>
 </div>
