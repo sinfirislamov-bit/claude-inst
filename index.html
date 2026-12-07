@@ -282,7 +282,7 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 <section class="section group" style="margin-top:16px"><div class="tiles"><button class="tile wide howto-tile" data-go="howto"><b data-ru="Как самому составить промт" data-en="How to write a prompt yourself">Как самому составить промт</b><span data-ru="Где · что нельзя · что собрать · в каком виде" data-en="Where · what not to do · what to collect · in what format">Где · что нельзя · что собрать · в каком виде</span></button></div></section>
 <section class="section group">
   <div class="group-title" data-ru="Разобраться в цифрах" data-en="Make sense of the numbers">Разобраться в цифрах</div>
-  <div class="tiles"><button class="tile only-area" data-go="task/pbi"><b data-ru="Обзор зоны" data-en="Area review">Обзор зоны</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-week"><b data-ru="Неделя магазина" data-en="Store week">Неделя магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-rank"><b data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-factor"><b data-ru="Из чего продажи" data-en="What made up sales">Из чего продажи</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-area" data-go="task/r-ds"><b data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-pl"><b data-ru="P&L магазина" data-en="Store P&L">P&L магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button></div>
+  <div class="tiles"><button class="tile only-area" data-go="task/pbi"><b data-ru="Обзор зоны" data-en="Area review">Обзор зоны</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-week"><b data-ru="Неделя магазина" data-en="Store week">Неделя магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-rank"><b data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-factor"><b data-ru="Из чего продажи" data-en="What made up sales">Из чего продажи</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-area" data-go="task/r-ds"><b data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-pl"><b data-ru="P&L магазина" data-en="Store P&L">P&L магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-store" data-go="task/forecast"><b data-ru="Прогноз выручки" data-en="Revenue forecast">Прогноз выручки</b><span data-ru="Power BI · сценарии" data-en="Power BI · scenarios">Power BI · сценарии</span></button><button class="tile only-area" data-go="task/forecast-a"><b data-ru="Прогноз выручки зоны" data-en="Area revenue forecast">Прогноз выручки зоны</b><span data-ru="Power BI · сценарии" data-en="Power BI · scenarios">Power BI · сценарии</span></button></div>
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Покупатели и рынок" data-en="Customers and market">Покупатели и рынок</div>
@@ -999,6 +999,136 @@ At the end ask me 3 questions: what worked for stores in their best month, whose
 Покажи таблицей и укажи страницу отчёта для каждой цифры.
 Не оценивай цель и не предлагай, как её достичь.
 В конце задай мне 3 вопроса: что получалось у магазинов в их лучший месяц, чей опыт внутри зоны можно передать другим, какой первый шаг я сделаю с директорами.</div></div>
+    </article>
+</div>
+<div class="task-page only-store" id="task-forecast">
+    <article class="approach">
+      <span class="approach-tag" data-ru="Шаг 1 · Chrome · Power BI" data-en="Step 1 · Chrome · Power BI">Шаг 1 · Chrome · Power BI</span>
+      <h3 data-ru="База для прогноза" data-en="Forecast base">База для прогноза</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL → отчёт RET_Sales_V3" data-en="Open Power BI → the RETAIL app → report RET_Sales_V3">Откройте Power BI → приложение RETAIL → отчёт RET_Sales_V3</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li><li data-ru="Сверьте 2–3 цифры с отчётом" data-en="Check 2–3 numbers against the report">Сверьте 2–3 цифры с отчётом</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · база" data-en="Prompt · base">Промт · база</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_Sales_V3. Мой магазин: [магазин]. Можно переключать страницы KPI и Details, фильтр Store и даты. Ничего не выгружай и не меняй настройки.
+Собери базу для планирования на [период, например: декабрь]:
+1. План (MP) на период, сколько уже сделано и остаток плана — в деньгах и в среднем на каждый оставшийся день.
+2. Последние 4 недели по неделям: Sales, Visitors, CR%, UPT, ASP.
+3. Тот же период прошлого года: Sales, Visitors, CR%, UPT, ASP.
+4. План и факт по секциям WOMAN, MAN, KIDS, HOME.
+Покажи таблицами. Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Не делай прогнозов и выводов." data-en="Report RET_Sales_V3 is open. My store: [store]. You may switch the KPI and Details pages, the Store filter and dates. Don’t export anything or change settings.
+Collect the planning base for [period, e.g. December]:
+1. Plan (MP) for the period, how much is done and what remains — in money and on average per remaining day.
+2. The last 4 weeks, by week: Sales, Visitors, CR%, UPT, ASP.
+3. The same period last year: Sales, Visitors, CR%, UPT, ASP.
+4. Plan and actual by section WOMAN, MAN, KIDS, HOME.
+Show as tables. For every number state the report page. If data is missing, write “no data”.
+No forecasts or conclusions.">Открыт отчёт RET_Sales_V3. Мой магазин: [магазин]. Можно переключать страницы KPI и Details, фильтр Store и даты. Ничего не выгружай и не меняй настройки.
+Собери базу для планирования на [период, например: декабрь]:
+1. План (MP) на период, сколько уже сделано и остаток плана — в деньгах и в среднем на каждый оставшийся день.
+2. Последние 4 недели по неделям: Sales, Visitors, CR%, UPT, ASP.
+3. Тот же период прошлого года: Sales, Visitors, CR%, UPT, ASP.
+4. План и факт по секциям WOMAN, MAN, KIDS, HOME.
+Покажи таблицами. Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Не делай прогнозов и выводов.</div></div>
+    </article>
+    <article class="approach sage">
+      <span class="approach-tag" data-ru="Шаг 2 · тот же чат" data-en="Step 2 · same chat">Шаг 2 · тот же чат</span>
+      <h3 data-ru="Сценарии" data-en="Scenarios">Сценарии</h3>
+      <ol class="steps-mini"><li data-ru="В том же чате вставьте второй промт" data-en="Paste the second prompt into the same chat">В том же чате вставьте второй промт</li><li data-ru="Впишите свои допущения в скобки [ ] — сезон, акции и праздники вы знаете лучше Claude" data-en="Fill in your assumptions in the [ ] — you know the season, promotions and holidays better than Claude">Впишите свои допущения в скобки [ ] — сезон, акции и праздники вы знаете лучше Claude</li><li data-ru="Проверьте формулы и выберите сценарий сами" data-en="Check the formulas and choose the scenario yourself">Проверьте формулы и выберите сценарий сами</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · сценарии" data-en="Prompt · scenarios">Промт · сценарии</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="На основе собранной базы посчитай:
+1. Сколько нужно продавать в день до конца периода, чтобы закрыть план.
+2. Выручка = Visitors × CR% × UPT × ASP. Какое значение каждого показателя нужно для плана, если остальные три останутся на уровне последних 4 недель.
+3. Три сценария по моим допущениям:
+– осторожный: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– базовый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– смелый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+Для каждого — выручка на период и разница с планом.
+Покажи формулы расчёта, чтобы я мог проверить.
+Не советуй, какой сценарий выбрать, и не объясняй причины — только расчёт.
+В конце задай мне 3 вопроса: какой сценарий я беру, какой один показатель буду двигать первым и какими действиями, когда и как проверю прогресс." data-en="Based on the collected base, calculate:
+1. How much I need to sell per day until the end of the period to hit the plan.
+2. Revenue = Visitors × CR% × UPT × ASP. What value of each metric is needed for the plan if the other three stay at the last-4-weeks level.
+3. Three scenarios based on my assumptions:
+– cautious: traffic [ ], CR% [ ], UPT [ ], ASP [ ]
+– base: traffic [ ], CR% [ ], UPT [ ], ASP [ ]
+– bold: traffic [ ], CR% [ ], UPT [ ], ASP [ ]
+For each — revenue for the period and the difference vs plan.
+Show the calculation formulas so I can check them.
+Don’t advise which scenario to pick and don’t explain causes — only the calculation.
+At the end ask me 3 questions: which scenario I take, which one metric I will move first and with what actions, when and how I will check progress.">На основе собранной базы посчитай:
+1. Сколько нужно продавать в день до конца периода, чтобы закрыть план.
+2. Выручка = Visitors × CR% × UPT × ASP. Какое значение каждого показателя нужно для плана, если остальные три останутся на уровне последних 4 недель.
+3. Три сценария по моим допущениям:
+– осторожный: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– базовый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– смелый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+Для каждого — выручка на период и разница с планом.
+Покажи формулы расчёта, чтобы я мог проверить.
+Не советуй, какой сценарий выбрать, и не объясняй причины — только расчёт.
+В конце задай мне 3 вопроса: какой сценарий я беру, какой один показатель буду двигать первым и какими действиями, когда и как проверю прогресс.</div></div><div class="rule" data-ru="Claude считает арифметику. Допущения и выбор сценария — ваши." data-en="Claude does the arithmetic. The assumptions and the choice of scenario are yours.">Claude считает арифметику. Допущения и выбор сценария — ваши.</div>
+    </article>
+</div>
+<div class="task-page only-area" id="task-forecast-a">
+    <article class="approach">
+      <span class="approach-tag" data-ru="Шаг 1 · Chrome · Power BI" data-en="Step 1 · Chrome · Power BI">Шаг 1 · Chrome · Power BI</span>
+      <h3 data-ru="База для прогноза" data-en="Forecast base">База для прогноза</h3>
+      <ol class="steps-mini"><li data-ru="Откройте Power BI → приложение RETAIL → отчёт RET_Sales_V3" data-en="Open Power BI → the RETAIL app → report RET_Sales_V3">Откройте Power BI → приложение RETAIL → отчёт RET_Sales_V3</li><li data-ru="Нажмите значок Claude и вставьте промт" data-en="Click the Claude icon and paste the prompt">Нажмите значок Claude и вставьте промт</li><li data-ru="Сверьте 2–3 цифры с отчётом" data-en="Check 2–3 numbers against the report">Сверьте 2–3 цифры с отчётом</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · база" data-en="Prompt · base">Промт · база</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="Открыт отчёт RET_Sales_V3. Моя зона: [магазины зоны]. Можно переключать страницы KPI и Details, фильтр Store и даты. Ничего не выгружай и не меняй настройки.
+Собери базу для планирования на [период, например: декабрь] по каждому магазину зоны и итог по зоне:
+1. План (MP) на период, сколько уже сделано и остаток плана — в деньгах и в среднем на каждый оставшийся день.
+2. Последние 4 недели по неделям: Sales, Visitors, CR%, UPT, ASP.
+3. Тот же период прошлого года: Sales, Visitors, CR%, UPT, ASP.
+Покажи таблицами. Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Не делай прогнозов и выводов." data-en="Report RET_Sales_V3 is open. My area: [area stores]. You may switch the KPI and Details pages, the Store filter and dates. Don’t export anything or change settings.
+Collect the planning base for [period, e.g. December] for each store in the area and the area total:
+1. Plan (MP) for the period, how much is done and what remains — in money and on average per remaining day.
+2. The last 4 weeks, by week: Sales, Visitors, CR%, UPT, ASP.
+3. The same period last year: Sales, Visitors, CR%, UPT, ASP.
+Show as tables. For every number state the report page. If data is missing, write “no data”.
+No forecasts or conclusions.">Открыт отчёт RET_Sales_V3. Моя зона: [магазины зоны]. Можно переключать страницы KPI и Details, фильтр Store и даты. Ничего не выгружай и не меняй настройки.
+Собери базу для планирования на [период, например: декабрь] по каждому магазину зоны и итог по зоне:
+1. План (MP) на период, сколько уже сделано и остаток плана — в деньгах и в среднем на каждый оставшийся день.
+2. Последние 4 недели по неделям: Sales, Visitors, CR%, UPT, ASP.
+3. Тот же период прошлого года: Sales, Visitors, CR%, UPT, ASP.
+Покажи таблицами. Для каждой цифры укажи страницу отчёта. Если данных нет — пиши «нет данных».
+Не делай прогнозов и выводов.</div></div>
+    </article>
+    <article class="approach sage">
+      <span class="approach-tag" data-ru="Шаг 2 · тот же чат" data-en="Step 2 · same chat">Шаг 2 · тот же чат</span>
+      <h3 data-ru="Сценарии" data-en="Scenarios">Сценарии</h3>
+      <ol class="steps-mini"><li data-ru="В том же чате вставьте второй промт" data-en="Paste the second prompt into the same chat">В том же чате вставьте второй промт</li><li data-ru="Впишите свои допущения в скобки [ ] — сезон, акции и праздники вы знаете лучше Claude" data-en="Fill in your assumptions in the [ ] — you know the season, promotions and holidays better than Claude">Впишите свои допущения в скобки [ ] — сезон, акции и праздники вы знаете лучше Claude</li><li data-ru="Проверьте формулы и выберите сценарий сами" data-en="Check the formulas and choose the scenario yourself">Проверьте формулы и выберите сценарий сами</li></ol>
+      <div class="prompt"><div class="label"><span data-ru="Промт · сценарии" data-en="Prompt · scenarios">Промт · сценарии</span><button class="copy" data-ru="Копировать" data-en="Copy">Копировать</button></div><div class="txt" data-ru="На основе собранной базы посчитай по каждому магазину и по зоне:
+1. Сколько нужно продавать в день до конца периода, чтобы закрыть план.
+2. Выручка = Visitors × CR% × UPT × ASP. Какое значение каждого показателя нужно для плана, если остальные три останутся на уровне последних 4 недель.
+3. Три сценария по моим допущениям:
+– осторожный: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– базовый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– смелый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+Для каждого — выручка на период и разница с планом.
+Покажи формулы расчёта, чтобы я мог проверить.
+Не советуй, какой сценарий выбрать, и не объясняй причины — только расчёт.
+Отдельно: сумма сценариев по магазинам против плана зоны.
+В конце задай мне 3 вопроса: какой сценарий я беру для зоны, с каким магазином и каким показателем начну, когда и как проверю прогресс вместе с директорами." data-en="Based on the collected base, calculate for each store and for the area:
+1. How much needs to be sold per day until the end of the period to hit the plan.
+2. Revenue = Visitors × CR% × UPT × ASP. What value of each metric is needed for the plan if the other three stay at the last-4-weeks level.
+3. Three scenarios based on my assumptions:
+– cautious: traffic [ ], CR% [ ], UPT [ ], ASP [ ]
+– base: traffic [ ], CR% [ ], UPT [ ], ASP [ ]
+– bold: traffic [ ], CR% [ ], UPT [ ], ASP [ ]
+For each — revenue for the period and the difference vs plan.
+Show the calculation formulas so I can check them.
+Don’t advise which scenario to pick and don’t explain causes — only the calculation.
+Separately: the sum of store scenarios vs the area plan.
+At the end ask me 3 questions: which scenario I take for the area, which store and which metric I start with, when and how I will check progress together with the directors.">На основе собранной базы посчитай по каждому магазину и по зоне:
+1. Сколько нужно продавать в день до конца периода, чтобы закрыть план.
+2. Выручка = Visitors × CR% × UPT × ASP. Какое значение каждого показателя нужно для плана, если остальные три останутся на уровне последних 4 недель.
+3. Три сценария по моим допущениям:
+– осторожный: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– базовый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+– смелый: трафик [ ], CR% [ ], UPT [ ], ASP [ ]
+Для каждого — выручка на период и разница с планом.
+Покажи формулы расчёта, чтобы я мог проверить.
+Не советуй, какой сценарий выбрать, и не объясняй причины — только расчёт.
+Отдельно: сумма сценариев по магазинам против плана зоны.
+В конце задай мне 3 вопроса: какой сценарий я беру для зоны, с каким магазином и каким показателем начну, когда и как проверю прогресс вместе с директорами.</div></div><div class="rule" data-ru="Claude считает арифметику. Допущения и выбор сценария — ваши." data-en="Claude does the arithmetic. The assumptions and the choice of scenario are yours.">Claude считает арифметику. Допущения и выбор сценария — ваши.</div>
     </article>
 </div>
 </div>
