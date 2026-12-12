@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Claude</title>
 <style>
-:root{--ink:#262522;--muted:#8a867b;--yellow:#fee951;--yellow-soft:#f4ec9a;--card:rgba(224,221,206,.82);--card-sage:rgba(213,218,193,.85);--white:rgba(255,255,255,.58);--line:rgba(38,37,34,.1);--shadow:0 12px 32px rgba(76,82,56,.09);--font:"Medeo Sans","Media Sans","Mediasans","Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{--ink:#1c1c1a;--muted:#8e8d89;--yellow:#eaa97e;--yellow-soft:#f3e4d8;--card:#f5f5f3;--card-sage:#efeeea;--white:rgba(255,255,255,.75);--line:rgba(28,28,26,.09);--shadow:0 1px 2px rgba(70,45,25,.04);--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--accent:#c8652a;--panel:#eeeeec;--panel-shadow:0 30px 80px rgba(70,45,25,.18),0 2px 6px rgba(70,45,25,.06);--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);line-height:1.45;font-family:var(--font);font-weight:400;background:linear-gradient(180deg,#e6ebe9 0%,#efeee7 40%,#e2e6d4 100%) fixed;min-height:100vh;overflow-x:hidden}
 button{font:inherit;cursor:pointer}
@@ -254,12 +254,145 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
   .cta{width:100%;justify-content:center;min-height:52px}
   .stage{grid-template-columns:40px 1fr;padding:16px;border-radius:26px}.stage-num{width:40px;height:40px}.stage h3{font-size:20px}
 }
+
+/* ===== theme v3 ===== */
+body{background:radial-gradient(120% 80% at 15% 0%,#d8c1a6 0%,transparent 55%),radial-gradient(90% 70% at 100% 10%,#c7a58c 0%,transparent 60%),radial-gradient(120% 90% at 60% 100%,#b98f78 0%,transparent 60%),#cdb39c fixed;-webkit-font-smoothing:antialiased}
+svg.ic{width:26px;height:26px;flex:none}
+.brand-mark{width:auto;height:auto;border-radius:0;background:none;animation:none;display:inline-flex}
+.brand-mark svg{width:40px;height:26px;display:block}
+.brand-mark svg circle{transform-origin:33px 19px;animation:breathe 3.2s ease-in-out infinite}
+/* shared component reshaping */
+.approach,.card,.stage,.pb-step,.pb-out,.composer,.gate-card,.banner,.fix div,.grid4 div,.prompt,.rule,.start-box,.tile,.toast,.pb-bar{border-radius:6px}
+.pillbtn,.tab,.chip,.copy,.cta,.open,.go,.back,.exit,.pin input,.pin button,.banner button,.tabs,.role,.howto-tile,.pb-reset{border-radius:4px}
+.tabs{padding:3px}
+.copy.done{background:var(--accent);color:#fff}
+.cta,.open,.go{box-shadow:none}
+.cta .dot,.open .dot{background:var(--accent)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,101,42,.45)}50%{box-shadow:0 0 0 6px rgba(200,101,42,0)}}
+.rule{background:var(--yellow-soft)}
+.stage-num{background:transparent;color:var(--accent);font-size:15px;width:auto;height:auto;border-radius:0;place-items:start}
+.steps-mini li::marker{color:var(--accent)}
+.prompt{background:#fbfbfa}
+.chip{background:#fff}.chip.on{background:var(--ink)}
+.chip.lock{background:var(--yellow-soft)}
+.group-title{text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.gate-card{background:var(--panel) var(--noise);box-shadow:var(--panel-shadow)}
+.gate-card .brand{gap:12px}
+/* layout: sidebar + main panel */
+@media(min-width:861px){
+  .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);column-gap:18px;align-items:start;max-width:1260px;padding:48px 28px 60px}
+  .topbar{grid-column:1;grid-row:1/span 9;position:sticky;top:48px;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:0;background:var(--panel) var(--noise);border-radius:6px;box-shadow:var(--panel-shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .topbar .brand{flex-direction:column;align-items:flex-start;gap:56px;padding:34px 32px 30px;font-weight:400;font-size:24px;letter-spacing:-.015em;line-height:1.15}
+  .topbar .brand>span:not(.brand-mark){display:block}
+  .brand-name small{display:block;color:var(--muted)}
+  .views{display:flex!important;flex-direction:column;margin:0!important;gap:0;border-top:1px solid var(--line)}
+  .views .pillbtn{display:flex;align-items:center;gap:24px;width:100%;padding:21px 32px;background:transparent;border-radius:0;font-size:21px;letter-spacing:-.01em;color:#3b3b38;text-align:left}
+  .views .pillbtn+.pillbtn{border-top:1px solid var(--line)}
+  .views .pillbtn::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:auto;opacity:0;transform:scale(.3);transition:.3s var(--ease)}
+  .views .pillbtn.active{background:transparent;color:var(--ink)}
+  .views .pillbtn.active::after{opacity:1;transform:none}
+  .views .pillbtn:not(.active):hover{background:rgba(255,255,255,.45)}
+  .langs{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 22px 14px 32px;border-top:1px solid var(--line)}
+  .langs .exit{margin-right:auto;padding:6px 0}
+  .langs .pillbtn{background:transparent;padding:6px 8px;color:var(--muted);font-size:14px}
+  .langs .pillbtn.active{background:transparent;color:var(--ink)}
+  .view{grid-column:2}
+  .view.active{background:var(--panel) var(--noise);border-radius:6px;box-shadow:var(--panel-shadow);padding:44px 48px 52px;min-height:calc(100vh - 160px)}
+  footer{grid-column:2;margin-top:18px;padding:0 6px;color:rgba(28,28,26,.55)}
+  footer .exit{display:none}
+}
+/* titles */
+.titleblock{padding:0}
+.titleblock h1{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em;line-height:1.08}
+.titleblock p{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.025em;line-height:1.08;margin-top:0;max-width:none}
+.section-head h2{font-size:clamp(22px,2.2vw,28px)}
+/* task rows instead of tiles */
+.tiles{display:block;border-top:1px solid var(--line)}
+.tile{flex-direction:row;align-items:center;gap:22px;width:100%;min-height:0;padding:18px 4px;background:transparent;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);transition:background .25s var(--ease),padding .25s var(--ease)}
+.tile b{font-size:21px;letter-spacing:-.01em}
+.tile span{margin:0 0 0 auto;white-space:nowrap}
+.tile::after{content:"→";color:var(--muted);margin-left:16px;transition:transform .25s var(--ease),color .25s}
+@media(hover:hover){.tile:hover{transform:none;box-shadow:none;background:rgba(255,255,255,.5);padding-left:14px}.tile:hover::after{transform:translateX(4px);color:var(--accent)}}
+.tile.own{border:0;border-bottom:1px solid var(--line)}
+.tile.own b{color:var(--muted)}
+.group{margin-top:36px}
+.group-title{margin:0 0 8px}
+/* how-to button */
+.howto-tile,.tile.howto-tile{display:inline-flex;width:auto;padding:13px 18px;background:var(--ink);color:#fff;border:0;gap:12px;align-items:center}
+.howto-tile b{font-size:15px}.howto-tile span{display:none}
+.howto-tile::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.howto-tile::after{display:none}
+@media(hover:hover){.tile.howto-tile:hover{padding:13px 18px;background:#33332f}}
+section.group:has(.howto-tile) .tiles{border:0}
+/* banner */
+.banner{background:#f7f7f5;font-size:15px}
+.banner button{background:transparent;color:var(--ink);padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+.banner button.ghost{background:transparent;color:var(--muted)}
+/* content inside the main panel: flatter */
+.view .approach{background:#f7f7f5;box-shadow:none}
+.view .approach.sage{background:#f2f1ed}
+.approach-tag{background:transparent;padding:0;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--muted)}
+.approach h3{font-size:clamp(24px,2.4vw,30px);margin-top:10px}
+.card,.stage,.fix div,.grid4 div,.pb-step{background:#f7f7f5;box-shadow:none}
+.pb-goal{background:#f2f1ed}
+.grid4 div.on{background:var(--yellow-soft)}
+.composer{background:var(--ink)}
+.ctext .seg.now{background:var(--yellow);color:var(--ink)}
+.pb-text span.hl{background:var(--yellow);color:var(--ink)}
+.pb-out .copy{background:var(--accent);color:#fff}.pb-out .copy.done{background:#fff;color:var(--ink)}
+.view .back{background:transparent;padding:0;color:var(--muted);font-size:15px}
+.view .back:hover{color:var(--ink)}
+.step-label{color:var(--accent)}
+@media(hover:hover){.card:hover,.stage:hover,.fix div:hover{transform:none;box-shadow:none;background:#fbfbfa}}
+/* mobile */
+@media(max-width:860px){
+  .wrap{padding:12px 12px calc(98px + env(safe-area-inset-bottom))}
+  .topbar{margin:0 0 12px;padding:16px 18px;background:var(--panel) var(--noise);border-radius:6px;box-shadow:var(--panel-shadow);backdrop-filter:none;-webkit-backdrop-filter:none;position:sticky;top:8px}
+  .topbar .brand{gap:12px;font-size:17px;line-height:1.15}
+  .brand-name small{display:block;color:var(--muted)}
+  .langs .pillbtn{background:transparent;padding:6px 6px;min-height:0;color:var(--muted)}
+  .langs .pillbtn.active{background:transparent;color:var(--ink)}
+  .view.active{background:var(--panel) var(--noise);border-radius:6px;box-shadow:var(--panel-shadow);padding:26px 20px 30px}
+  .bottomnav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--panel) var(--noise);border:0;border-radius:6px;box-shadow:0 18px 50px rgba(70,45,25,.28);padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .bottomnav button{border-radius:0;padding:11px 0 9px;color:#5a5955;position:relative}
+  .bottomnav button+button{border-left:1px solid var(--line)}
+  .bottomnav button.active{background:transparent;color:var(--ink)}
+  .bottomnav button.active::after{content:"";position:absolute;top:8px;right:calc(50% - 20px);width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .bottomnav svg.ic{width:22px;height:22px}
+  .pb-bar{border-radius:6px!important}
+  .tile{gap:14px;padding:16px 2px}.tile b{font-size:17px}.tile span{display:none}.tile::after{margin-left:auto}
+  .tile svg.ic{width:22px;height:22px}
+  .titleblock h1,.titleblock p{font-size:28px}
+  .howto-tile,.tile.howto-tile{width:100%;justify-content:flex-start}
+}
 </style>
 </head>
 <body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-grid" viewBox="0 0 28 28"><g fill="currentColor"><rect x="3" y="3" width="9" height="9" rx="1"/><rect x="16" y="3" width="9" height="9" rx="1"/><rect x="3" y="16" width="9" height="9" rx="1"/><rect x="16" y="16" width="9" height="9" rx="1"/></g></symbol>
+<symbol id="i-build" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 8h18M5 14h12M5 20h7"/></g><circle cx="21" cy="20" r="3" fill="currentColor"/></symbol>
+<symbol id="i-learn" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M3 7c4-2 8-2 11 1v15c-3-3-7-3-11-1z"/><path d="M25 7c-4-2-8-2-11 1v15c3-3 7-3 11-1z"/></g></symbol>
+<symbol id="i-week" viewBox="0 0 28 28"><g fill="currentColor"><rect x="4" y="15" width="4" height="9" rx="1"/><rect x="12" y="9" width="4" height="15" rx="1"/><rect x="20" y="4" width="4" height="20" rx="1"/></g></symbol>
+<symbol id="i-rank" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-7 5 5 8-9"/><path d="M18 9h6v6"/></g></symbol>
+<symbol id="i-factor" viewBox="0 0 28 28"><g fill="currentColor"><circle cx="7" cy="7" r="3.2"/><circle cx="21" cy="7" r="3.2"/><circle cx="7" cy="21" r="3.2"/><circle cx="21" cy="21" r="3.2"/><circle cx="14" cy="14" r="3.2"/></g></symbol>
+<symbol id="i-forecast" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 23h20"/><path d="M5 18l5-4 4 3 9-8"/></g><circle cx="23" cy="9" r="2.6" fill="currentColor"/></symbol>
+<symbol id="i-pl" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 4v20M7 4h8a5.5 5.5 0 010 11H7"/></g></symbol>
+<symbol id="i-net" viewBox="0 0 28 28"><g fill="currentColor"><rect x="4" y="4" width="6" height="20" rx="1"/><rect x="12" y="10" width="6" height="14" rx="1"/><rect x="20" y="14" width="4" height="10" rx="1"/></g></symbol>
+<symbol id="i-zone" viewBox="0 0 28 28"><g fill="currentColor"><circle cx="8" cy="8" r="4"/><circle cx="20" cy="8" r="4"/><circle cx="14" cy="20" r="4"/></g></symbol>
+<symbol id="i-star" viewBox="0 0 28 28"><path fill="currentColor" d="M14 3l3.2 7 7.6.8-5.7 5.1 1.6 7.5L14 19.6 7.3 23.4l1.6-7.5L3.2 10.8l7.6-.8z"/></symbol>
+<symbol id="i-site" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="5" width="20" height="18" rx="2"/><path d="M4 11h20"/></g></symbol>
+<symbol id="i-chat" viewBox="0 0 28 28"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M4 5h20v14H12l-6 5v-5H4z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="3" y="6" width="22" height="16" rx="1.5"/><path d="M4 8l10 7 10-7"/></g></symbol>
+<symbol id="i-flow" viewBox="0 0 28 28"><g fill="currentColor"><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="19" y="3" width="6" height="6" rx="1"/><rect x="19" y="19" width="6" height="6" rx="1"/></g><path d="M9 14h4V6h6M13 14v8h6" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l5 5v15H7z"/><path d="M11 15h7M11 19h5"/></g></symbol>
+<symbol id="i-deck" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="3" y="5" width="22" height="14" rx="1.5"/><path d="M14 19v5M9 24h10"/></g></symbol>
+<symbol id="i-dream" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M14 8v6l4 3"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 6v16M6 14h16"/></g></symbol>
+<symbol id="i-dl" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v13M8 11l6 6 6-6M5 23h18"/></g></symbol>
+</defs></svg>
 <div class="gate" id="gate">
   <div class="gate-card" id="gateCard">
-    <div class="brand"><span class="brand-mark"></span><span>Claude</span></div>
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="1" y="2" width="22" height="22" rx="3" fill="#1c1c1a"/><circle cx="33" cy="19" r="5.5" fill="#c8652a"/></svg></span><span>Claude</span></div>
     <h1 data-ru="Вход" data-en="Sign in">Вход</h1>
     <p data-ru="Введите код доступа." data-en="Enter your access code.">Введите код доступа.</p>
     <form class="pin" id="pinForm" autocomplete="off"><input id="pinInput" type="password" inputmode="numeric" maxlength="8" data-ph-ru="Код" data-ph-en="Code" placeholder="Код" autofocus><button id="pinBtn" disabled data-ru="Войти" data-en="Enter">Войти</button></form>
@@ -268,40 +401,40 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
 </div>
 <div class="wrap">
 <header class="topbar">
-  <div class="brand" data-go="" role="button" tabindex="0" style="cursor:pointer"><span class="brand-mark"></span><span class="only-area">Claude · Area Team</span><span class="only-store" data-ru="Claude · Магазин" data-en="Claude · Store">Claude · Магазин</span></div>
-  <nav class="views"><button class="pillbtn" data-go="" data-nav="home" data-ru="Задачи" data-en="Tasks">Задачи</button><button class="pillbtn" data-go="builder" data-nav="builder" data-ru="Конструктор" data-en="Builder">Конструктор</button><button class="pillbtn" data-go="learn" data-nav="learn" data-ru="Обучение" data-en="Learning">Обучение</button></nav>
+  <div class="brand" data-go="" role="button" tabindex="0" style="cursor:pointer"><span class="brand-mark"><svg viewBox="0 0 40 26" aria-hidden="true"><rect x="1" y="2" width="22" height="22" rx="3" fill="#1c1c1a"/><circle cx="33" cy="19" r="5.5" fill="#c8652a"/></svg></span><span class="brand-name">Claude<small class="only-area">Area Team</small><small class="only-store" data-ru="Магазин" data-en="Store">Магазин</small></span></div>
+  <nav class="views"><button class="pillbtn" data-go="" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-ru="Задачи" data-en="Tasks">Задачи</span></button><button class="pillbtn" data-go="builder" data-nav="builder"><svg class="ic" aria-hidden="true"><use href="#i-build"/></svg><span data-ru="Конструктор" data-en="Builder">Конструктор</span></button><button class="pillbtn" data-go="learn" data-nav="learn"><svg class="ic" aria-hidden="true"><use href="#i-learn"/></svg><span data-ru="Обучение" data-en="Learning">Обучение</span></button></nav>
   <div class="langs"><button class="exit" id="exitBtn" data-ru="Сменить доступ" data-en="Switch access">Сменить доступ</button><button class="pillbtn active" id="langRu">RU</button><button class="pillbtn" id="langEn">EN</button></div>
 </header>
 
 <div class="view active" id="view-home">
 <section class="titleblock">
   <h1 data-ru="Что хотите сделать?" data-en="What do you want to do?">Что хотите сделать?</h1>
-  <p data-ru="Выберите задачу — внутри шаги и готовый промт." data-en="Pick a task — inside are the steps and a ready prompt.">Выберите задачу — внутри шаги и готовый промт.</p>
+  <p data-ru="Шаги и готовый промт." data-en="Steps and a ready prompt.">Шаги и готовый промт.</p>
 </section>
 <div class="banner" id="installBanner"><span data-ru="Сначала установите расширение Claude в Chrome" data-en="First install the Claude extension in Chrome">Сначала установите расширение Claude в Chrome</span><span class="banner-actions"><button data-go="install" data-ru="Как установить" data-en="How to install">Как установить</button><button class="ghost" data-installed data-ru="Уже установлено" data-en="Already installed">Уже установлено</button></span></div>
 <section class="section group" style="margin-top:16px"><div class="tiles"><button class="tile wide howto-tile" data-go="howto"><b data-ru="Как самому составить промт" data-en="How to write a prompt yourself">Как самому составить промт</b><span data-ru="Где · что нельзя · что собрать · в каком виде" data-en="Where · what not to do · what to collect · in what format">Где · что нельзя · что собрать · в каком виде</span></button></div></section>
 <section class="section group">
   <div class="group-title" data-ru="Разобраться в цифрах" data-en="Make sense of the numbers">Разобраться в цифрах</div>
-  <div class="tiles"><button class="tile only-area" data-go="task/pbi"><b data-ru="Обзор зоны" data-en="Area review">Обзор зоны</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-week"><b data-ru="Неделя магазина" data-en="Store week">Неделя магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-rank"><b data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-factor"><b data-ru="Из чего продажи" data-en="What made up sales">Из чего продажи</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-area" data-go="task/r-ds"><b data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-pl"><b data-ru="P&L магазина" data-en="Store P&L">P&L магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-store" data-go="task/forecast"><b data-ru="Прогноз выручки" data-en="Revenue forecast">Прогноз выручки</b><span data-ru="Power BI · сценарии" data-en="Power BI · scenarios">Power BI · сценарии</span></button><button class="tile only-area" data-go="task/forecast-a"><b data-ru="Прогноз выручки зоны" data-en="Area revenue forecast">Прогноз выручки зоны</b><span data-ru="Power BI · сценарии" data-en="Power BI · scenarios">Power BI · сценарии</span></button></div>
+  <div class="tiles"><button class="tile only-area" data-go="task/pbi"><svg class="ic" aria-hidden="true"><use href="#i-zone"/></svg><b data-ru="Обзор зоны" data-en="Area review">Обзор зоны</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-week"><svg class="ic" aria-hidden="true"><use href="#i-week"/></svg><b data-ru="Неделя магазина" data-en="Store week">Неделя магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-rank"><svg class="ic" aria-hidden="true"><use href="#i-rank"/></svg><b data-ru="Хиты и аутсайдеры" data-en="Hits and outsiders">Хиты и аутсайдеры</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-factor"><svg class="ic" aria-hidden="true"><use href="#i-factor"/></svg><b data-ru="Из чего продажи" data-en="What made up sales">Из чего продажи</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-area" data-go="task/r-ds"><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><b data-ru="Магазин vs сеть" data-en="Store vs network">Магазин vs сеть</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile" data-go="task/r-pl"><svg class="ic" aria-hidden="true"><use href="#i-pl"/></svg><b data-ru="P&L магазина" data-en="Store P&L">P&L магазина</b><span data-ru="Power BI" data-en="Power BI">Power BI</span></button><button class="tile only-store" data-go="task/forecast"><svg class="ic" aria-hidden="true"><use href="#i-forecast"/></svg><b data-ru="Прогноз выручки" data-en="Revenue forecast">Прогноз выручки</b><span data-ru="Power BI · сценарии" data-en="Power BI · scenarios">Power BI · сценарии</span></button><button class="tile only-area" data-go="task/forecast-a"><svg class="ic" aria-hidden="true"><use href="#i-forecast"/></svg><b data-ru="Прогноз выручки зоны" data-en="Area revenue forecast">Прогноз выручки зоны</b><span data-ru="Power BI · сценарии" data-en="Power BI · scenarios">Power BI · сценарии</span></button></div>
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Покупатели и рынок" data-en="Customers and market">Покупатели и рынок</div>
-  <div class="tiles"><button class="tile only-area" data-go="task/reviews"><b data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</b><span data-ru="2GIS · Google Maps" data-en="2GIS · Google Maps">2GIS · Google Maps</span></button><button class="tile only-store" data-go="task/reviews-s"><b data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</b><span data-ru="2GIS · Google Maps" data-en="2GIS · Google Maps">2GIS · Google Maps</span></button><button class="tile" data-go="task/sites"><b data-ru="Сайты конкурентов" data-en="Competitor sites">Сайты конкурентов</b><span data-ru="Сайт" data-en="Website">Сайт</span></button></div>
+  <div class="tiles"><button class="tile only-area" data-go="task/reviews"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</b><span data-ru="2GIS · Google Maps" data-en="2GIS · Google Maps">2GIS · Google Maps</span></button><button class="tile only-store" data-go="task/reviews-s"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b data-ru="Отзывы покупателей" data-en="Customer reviews">Отзывы покупателей</b><span data-ru="2GIS · Google Maps" data-en="2GIS · Google Maps">2GIS · Google Maps</span></button><button class="tile" data-go="task/sites"><svg class="ic" aria-hidden="true"><use href="#i-site"/></svg><b data-ru="Сайты конкурентов" data-en="Competitor sites">Сайты конкурентов</b><span data-ru="Сайт" data-en="Website">Сайт</span></button></div>
 </section>
 <section class="section group only-area">
   <div class="group-title" data-ru="Почта и команда" data-en="Email and team">Почта и команда</div>
-  <div class="tiles"><button class="tile only-area" data-go="task/teams"><b data-ru="Задачи из Teams" data-en="Tasks from Teams">Задачи из Teams</b><span data-ru="Teams" data-en="Teams">Teams</span></button><button class="tile only-area" data-go="task/outlook"><b data-ru="Почта" data-en="Email">Почта</b><span data-ru="Outlook" data-en="Outlook">Outlook</span></button><button class="tile only-area" data-go="task/meet"><b data-ru="Созвон с директорами" data-en="Directors’ call">Созвон с директорами</b><span data-ru="Teams + Power BI" data-en="Teams + Power BI">Teams + Power BI</span></button></div>
+  <div class="tiles"><button class="tile only-area" data-go="task/teams"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><b data-ru="Задачи из Teams" data-en="Tasks from Teams">Задачи из Teams</b><span data-ru="Teams" data-en="Teams">Teams</span></button><button class="tile only-area" data-go="task/outlook"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><b data-ru="Почта" data-en="Email">Почта</b><span data-ru="Outlook" data-en="Outlook">Outlook</span></button><button class="tile only-area" data-go="task/meet"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg><b data-ru="Созвон с директорами" data-en="Directors’ call">Созвон с директорами</b><span data-ru="Teams + Power BI" data-en="Teams + Power BI">Teams + Power BI</span></button></div>
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Подготовить" data-en="Prepare">Подготовить</div>
-  <div class="tiles"><button class="tile only-store" data-go="task/speech"><b data-ru="Подготовка к созвону" data-en="Call prep">Подготовка к созвону</b><span data-ru="Power BI · выступление · вопросы" data-en="Power BI · talk · questions">Power BI · выступление · вопросы</span></button><button class="tile only-area" data-go="task/speech-a"><b data-ru="Обзор отдела для созвона" data-en="Department review for the call">Обзор отдела для созвона</b><span data-ru="Power BI · обзор · вопросы магазинам" data-en="Power BI · review · questions to stores">Power BI · обзор · вопросы магазинам</span></button><button class="tile only-area" data-go="task/deck"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/deck-s"><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile" data-go="task/minutes"><b data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-area" data-go="task/collection"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/collection-s"><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button></div>
+  <div class="tiles"><button class="tile only-store" data-go="task/speech"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg><b data-ru="Подготовка к созвону" data-en="Call prep">Подготовка к созвону</b><span data-ru="Power BI · выступление · вопросы" data-en="Power BI · talk · questions">Power BI · выступление · вопросы</span></button><button class="tile only-area" data-go="task/speech-a"><svg class="ic" aria-hidden="true"><use href="#i-flow"/></svg><b data-ru="Обзор отдела для созвона" data-en="Department review for the call">Обзор отдела для созвона</b><span data-ru="Power BI · обзор · вопросы магазинам" data-en="Power BI · review · questions to stores">Power BI · обзор · вопросы магазинам</span></button><button class="tile only-area" data-go="task/deck"><svg class="ic" aria-hidden="true"><use href="#i-deck"/></svg><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/deck-s"><svg class="ic" aria-hidden="true"><use href="#i-deck"/></svg><b data-ru="Презентация" data-en="Presentation">Презентация</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile" data-go="task/minutes"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b data-ru="Протокол встречи" data-en="Meeting minutes">Протокол встречи</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-area" data-go="task/collection"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button><button class="tile only-store" data-go="task/collection-s"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b data-ru="Памятка для команды" data-en="Memo for the team">Памятка для команды</b><span data-ru="claude.ai" data-en="claude.ai">claude.ai</span></button></div>
 </section>
 <section class="section group">
   <div class="group-title" data-ru="Подумать о будущем" data-en="Think about the future">Подумать о будущем</div>
-  <div class="tiles"><button class="tile only-store wide" data-go="task/future"><b data-ru="Большая мечта → где я сейчас" data-en="Big dream → where I am now">Большая мечта → где я сейчас</b><span data-ru="3 разговора" data-en="3 conversations">3 разговора</span></button><button class="tile only-area wide" data-go="task/future-a"><b data-ru="Большая мечта → где я сейчас" data-en="Big dream → where I am now">Большая мечта → где я сейчас</b><span data-ru="3 разговора" data-en="3 conversations">3 разговора</span></button></div>
+  <div class="tiles"><button class="tile only-store wide" data-go="task/future"><svg class="ic" aria-hidden="true"><use href="#i-dream"/></svg><b data-ru="Большая мечта → где я сейчас" data-en="Big dream → where I am now">Большая мечта → где я сейчас</b><span data-ru="3 разговора" data-en="3 conversations">3 разговора</span></button><button class="tile only-area wide" data-go="task/future-a"><svg class="ic" aria-hidden="true"><use href="#i-dream"/></svg><b data-ru="Большая мечта → где я сейчас" data-en="Big dream → where I am now">Большая мечта → где я сейчас</b><span data-ru="3 разговора" data-en="3 conversations">3 разговора</span></button></div>
 </section>
 <section class="section group">
-  <div class="tiles"><button class="tile own wide" data-go="builder"><b data-ru="+ Собрать свой промт" data-en="+ Build your own prompt">+ Собрать свой промт</b><span data-ru="Конструктор: формат, источник, что собрать" data-en="Builder: format, source, what to collect">Конструктор: формат, источник, что собрать</span></button></div>
+  <div class="tiles"><button class="tile own wide" data-go="builder"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><b data-ru="+ Собрать свой промт" data-en="+ Build your own prompt">+ Собрать свой промт</b><span data-ru="Конструктор: формат, источник, что собрать" data-en="Builder: format, source, what to collect">Конструктор: формат, источник, что собрать</span></button></div>
 </section>
 </div>
 
@@ -316,7 +449,7 @@ footer{margin-top:40px;padding-top:16px;color:var(--muted);font-size:14px}
   <div class="grid4"><div data-step="1"><span class="n">01</span><b data-ru="Где и за какой период" data-en="Where and what period">Где и за какой период</b><span data-ru="«в этом отчёте за прошлую неделю»" data-en="“in this report for last week”">«в этом отчёте за прошлую неделю»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Без рамки Claude возьмёт не ту страницу или данные за весь год. Чёткие границы — точные цифры." data-en="Without a frame Claude may take the wrong page or a whole year of data. Clear limits mean accurate numbers.">Без рамки Claude возьмёт не ту страницу или данные за весь год. Чёткие границы — точные цифры.</span></p></div><div data-step="2"><span class="n">02</span><b data-ru="Что нельзя делать" data-en="What not to do">Что нельзя делать</b><span data-ru="«ничего не выгружай и не меняй»" data-en="“don’t export or change anything”">«ничего не выгружай и не меняй»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Claude в Chrome умеет нажимать кнопки и отправлять. Запрет защищает от случайного письма, удаления или покупки." data-en="Claude in Chrome can click buttons and send. The restriction protects against an accidental email, deletion or purchase.">Claude в Chrome умеет нажимать кнопки и отправлять. Запрет защищает от случайного письма, удаления или покупки.</span></p></div><div data-step="3"><span class="n">03</span><b data-ru="Что собрать" data-en="What to collect">Что собрать</b><span data-ru="«продажи, план, отклонения»" data-en="“sales, plan, deviations”">«продажи, план, отклонения»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Конкретный список — нужные цифры, а не пересказ всего подряд. Такой результат легко сверить с отчётом." data-en="A specific list gives the numbers you need, not a retelling of everything. It is easy to check against the report.">Конкретный список — нужные цифры, а не пересказ всего подряд. Такой результат легко сверить с отчётом.</span></p></div><div data-step="4"><span class="n">04</span><b data-ru="В каком виде" data-en="In what format">В каком виде</b><span data-ru="«таблицей, без выводов»" data-en="“as a table, no conclusions”">«таблицей, без выводов»</span><p class="why"><span data-ru="Зачем" data-en="Why">Зачем</span> <span data-ru="Таблицу легко проверить и вставить в отчёт. «Без выводов» — чтобы решение оставалось за вами." data-en="A table is easy to check and paste into a report. “No conclusions” keeps the decision with you.">Таблицу легко проверить и вставить в отчёт. «Без выводов» — чтобы решение оставалось за вами.</span></p></div></div>
   <div class="rule" data-ru="Хороший промт = где + что нельзя + что собрать + в каком виде." data-en="A good prompt = where + what not to do + what to collect + in what format.">Хороший промт = где + что нельзя + что собрать + в каком виде.</div>
 </section>
-<section class="section group"><div class="tiles"><button class="tile own wide" data-go="builder"><b data-ru="+ Собрать свой промт" data-en="+ Build your own prompt">+ Собрать свой промт</b><span data-ru="Конструктор соберёт промт по этим четырём пунктам" data-en="The builder puts the prompt together from these four points">Конструктор соберёт промт по этим четырём пунктам</span></button></div></section>
+<section class="section group"><div class="tiles"><button class="tile own wide" data-go="builder"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><b data-ru="+ Собрать свой промт" data-en="+ Build your own prompt">+ Собрать свой промт</b><span data-ru="Конструктор соберёт промт по этим четырём пунктам" data-en="The builder puts the prompt together from these four points">Конструктор соберёт промт по этим четырём пунктам</span></button></div></section>
 </div>
 <div class="view" id="view-task">
 <button class="back" data-go="" data-ru="← Все задачи" data-en="← All tasks">← Все задачи</button>
@@ -1338,7 +1471,7 @@ Short, in bullets. Take causes only from my notes.">Помоги подгото�
 <div class="view" id="view-builder">
 <section class="titleblock">
   <h1 data-ru="Конструктор промта" data-en="Prompt builder">Конструктор промта</h1>
-  <p data-ru="Выберите результат — промт соберётся сам." data-en="Choose the result — the prompt builds itself.">Выберите результат — промт соберётся сам.</p>
+  <p data-ru="Промт соберётся сам." data-en="The prompt builds itself.">Промт соберётся сам.</p>
 </section>
 <section class="section" id="builder">
   
@@ -1365,7 +1498,7 @@ Short, in bullets. Take causes only from my notes.">Помоги подгото�
 <div class="view" id="view-learn">
 <section class="titleblock">
   <h1 data-ru="Обучение" data-en="Learning">Обучение</h1>
-  <p data-ru="Как работать с Claude так, чтобы цифры были точными, а решения — вашими." data-en="How to work with Claude so the numbers are accurate and the decisions are yours.">Как работать с Claude так, чтобы цифры были точными, а решения — вашими.</p>
+  <p data-ru="Цифры точные, решения ваши." data-en="Accurate numbers, your decisions.">Цифры точные, решения ваши.</p>
 </section>
 <section class="section" >
   <div class="section-head"><h2 data-ru="Можно ли доверять Claude" data-en="Can you trust Claude">Можно ли доверять Claude</h2></div>
@@ -1415,7 +1548,7 @@ Short, in bullets. Take causes only from my notes.">Помоги подгото�
   </div>
 </section>
 
-<section class="section"><div class="tiles"><button class="tile wide" data-go="install"><b data-ru="Установка Claude in Chrome" data-en="Install Claude in Chrome">Установка Claude in Chrome</b><span data-ru="5 шагов и что делать, если не получилось" data-en="5 steps and what to do if it fails">5 шагов и что делать, если не получилось</span></button></div></section>
+<section class="section"><div class="tiles"><button class="tile wide" data-go="install"><svg class="ic" aria-hidden="true"><use href="#i-dl"/></svg><b data-ru="Установка Claude in Chrome" data-en="Install Claude in Chrome">Установка Claude in Chrome</b><span data-ru="5 шагов и что делать, если не получилось" data-en="5 steps and what to do if it fails">5 шагов и что делать, если не получилось</span></button></div></section>
 </div>
 
 <div class="view" id="view-install">
@@ -1455,7 +1588,7 @@ Short, in bullets. Take causes only from my notes.">Помоги подгото�
 <div style="margin-top:28px"><button class="cta" data-installed style="border:0;font:inherit;cursor:pointer"><span class="dot"></span><span data-ru="Готово, расширение установлено" data-en="Done, the extension is installed">Готово, расширение установлено</span></button></div>
 </div>
 
-<nav class="bottomnav"><button data-go="" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span data-ru="Задачи" data-en="Tasks">Задачи</span></button><button data-go="builder" data-nav="builder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h6"/></svg><span data-ru="Конструктор" data-en="Builder">Конструктор</span></button><button data-go="learn" data-nav="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg><span data-ru="Обучение" data-en="Learning">Обучение</span></button></nav>
+<nav class="bottomnav"><button data-go="" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span data-ru="Задачи" data-en="Tasks">Задачи</span></button><button data-go="builder" data-nav="builder"><svg class="ic" aria-hidden="true"><use href="#i-build"/></svg><span data-ru="Конструктор" data-en="Builder">Конструктор</span></button><button data-go="learn" data-nav="learn"><svg class="ic" aria-hidden="true"><use href="#i-learn"/></svg><span data-ru="Обучение" data-en="Learning">Обучение</span></button></nav>
 <footer ><span data-ru="Далее: правила работы с Claude для аналитики" data-en="Next: ground rules for analytics with Claude">Далее: правила работы с Claude для аналитики</span> · <button class="exit" onclick="lockGate()" data-ru="Сменить доступ" data-en="Switch access">Сменить доступ</button></footer>
 </div>
 
